@@ -11,6 +11,10 @@ final class ItemKeyTests: XCTestCase {
         XCTAssertEqual(ItemKey.normalize("Rice  5kg"), "rice")
     }
 
+    func testNormalizeStripsPluralPcToken() {
+        XCTAssertEqual(ItemKey.normalize("Eggs 12pcs"), "eggs")
+    }
+
     func testResolveMatchesDifferentSizes() {
         let essentials = Category(id: CategoryID.essentials.rawValue, name: CategoryID.essentials.displayName)
         let overrides = [Override(itemKey: "shampoo", category: essentials)]

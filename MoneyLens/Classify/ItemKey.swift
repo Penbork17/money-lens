@@ -1,7 +1,7 @@
 import Foundation
 
 enum ItemKey {
-    private static let sizePattern = #"\d+\s*(ml|l|g|kg|pc|pcs|oz)"#
+    private static let sizePattern = #"\d+\s*(?:pcs|pc|kg|ml|oz|l|g)(?![a-z])"#
 
     static func normalize(_ name: String) -> String {
         let lowered = name.lowercased()
