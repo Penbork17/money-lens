@@ -13,6 +13,9 @@ targets:
     platform: iOS
     deploymentTarget: "17.0"
     sources: [MoneyLens]
+    settings:
+      base:
+        COREML_CODEGEN_LANGUAGE: None
     info:
       path: MoneyLens/Info.plist
       properties:
