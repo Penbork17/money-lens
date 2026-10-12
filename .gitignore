@@ -1,4 +1,5 @@
 .superpowers/
+*.xcodeproj/
 .DS_Store
 build/
 DerivedData/

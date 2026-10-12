@@ -97,13 +97,13 @@ Training/
 **Interfaces:**
 - Produces: `Theme.color.ink/accent/mint/base`, `Theme.space(_:) -> CGFloat`, `Theme.radius`, `Jost.body/title` `Font` values.
 
-- [ ] **Step 1: Create the Xcode project.** iOS App, SwiftUI, name `MoneyLens`, bundle `com.moneylens.app`, min deployment iOS 17.0, check "Use SwiftData". Add an XCTest target `MoneyLensTests`.
-- [ ] **Step 2: `git init`, add `.gitignore` (`*.xcuserstate`, `build/`, `DerivedData/`). Commit the empty project.**
+- [ ] **Step 1: Create `project.yml` (XcodeGen)** at repo root: app target `MoneyLens` (bundle `com.moneylens.app`, `deploymentTarget: iOS 17.0`, sources `MoneyLens/`, Jost fonts listed under `UIAppFonts`), and a test target `MoneyLensTests` (sources `MoneyLensTests/`, hosted by the app). Run `xcodegen generate`. The generated `MoneyLens.xcodeproj` is git-ignored; `project.yml` is the source of truth.
+- [ ] **Step 2: The repo is already initialized with `.gitignore`.** Commit `project.yml` and the source/test files you create.
 - [ ] **Step 3: Add Jost fonts** to `Resources/`, register them in `Info.plist` under `UIAppFonts`, and add `Font.custom("Jost-Regular"...)`/`"Jost-SemiBold"`.
 - [ ] **Step 4: Implement `Theme`** — `enum Theme { enum color }` with the four hex colors; `enum space` with only `8/16/24/32`; `radius` one value (a moderate, non-pill radius, e.g. 10).
 - [ ] **Step 5: Implement `LaunchView`** — logo mark (a shape, not an emoji) + "Money Lens" in Jost. No spinner.
 - [ ] **Step 6: Test** — write `MoneyLensTests/ThemeTests.swift::testSpacingScaleIsEightPoint` asserting `space(2) == 16` and `space(1) == 8`.
-- [ ] **Step 7: Run** `xcodebuild test -scheme MoneyLens -destination 'platform=iOS Simulator,name=iPhone 15' -only-testing:MoneyLensTests/ThemeTests`. Expected: PASS.
+- [ ] **Step 7: Run** `xcodebuild test -scheme MoneyLens -destination 'platform=iOS Simulator,name=iPhone 17 Pro' -only-testing:MoneyLensTests/ThemeTests`. Expected: PASS.
 - [ ] **Step 8: Commit** — `feat: project skeleton, design tokens, launch view`.
 
 ---
@@ -432,7 +432,7 @@ func testRotateNoOpWhenKeepingIsZero()       // 0 == keep forever
 - [ ] **Step 2: Accessibility** — all touch targets ≥44pt; color contrast ≥4.5:1 on `base`; accessible labels on icon-only controls.
 - [ ] **Step 3: Design audit** — confirm zero emojis, zero badges, zero border cards, no gradients, no tailwind blue, one bold element per view, no heading tabs, correct Jost roles.
 - [ ] **Step 4: Safe-area audit** on iPhone SE and Pro Max; confirm no horizontal scroll anywhere.
-- [ ] **Step 5: Run the full suite** `xcodebuild test -scheme MoneyLens -destination 'platform=iOS Simulator,name=iPhone 15'`. Expected: all PASS.
+- [ ] **Step 5: Run the full suite** `xcodebuild test -scheme MoneyLens -destination 'platform=iOS Simulator,name=iPhone 17 Pro'`. Expected: all PASS.
 - [ ] **Step 6: Commit** — `polish: states, accessibility, design audit`.
 
 ---
