@@ -1,0 +1,46 @@
+name: MoneyLens
+options:
+  bundleIdPrefix: com.moneylens
+  deploymentTarget:
+    iOS: 17.0
+settings:
+  base:
+    PRODUCT_BUNDLE_IDENTIFIER: com.moneylens.app
+    SWIFT_VERSION: 5.9
+targets:
+  MoneyLens:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources: [MoneyLens]
+    info:
+      path: MoneyLens/Info.plist
+      properties:
+        UILaunchStoryboardName: LaunchScreen
+        UIAppFonts:
+          - Jost[wght].ttf
+    scheme:
+      testTargets:
+        - MoneyLensTests
+  MoneyLensTests:
+    type: bundle.unit-test
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources: [MoneyLensTests]
+    dependencies:
+      - target: MoneyLens
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+schemeTemplates:
+  MoneyLens:
+    build:
+      targets:
+        MoneyLens: all
+        MoneyLensTests: [test]
+    test:
+      targets: [MoneyLensTests]
+      config: Debug
+schemes:
+  MoneyLens:
+    templates: [MoneyLens]
