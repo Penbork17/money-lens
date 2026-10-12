@@ -151,7 +151,10 @@ struct ReviewView: View {
     }
     
     private func handleCategoryChange(item: LineItem, oldCategory: Category?, newCategory: Category?) {
-        let classifier = ClassifierService(classifier: CoreMLItemClassifier(), overrides: [])
+        let classifier = ClassifierService(
+            classifier: CoreMLItemClassifier.loadFromBundle() ?? FallbackItemClassifier(),
+            overrides: []
+        )
         let classified = classifier.category(for: item.name)
         let newBuiltInID = newCategory?.builtInID
         let oldBuiltInID = oldCategory?.builtInID
