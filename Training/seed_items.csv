@@ -1,0 +1,2498 @@
+item_id,text,category
+0001,Rice,groceries
+0002,Well Milled Rice,groceries
+0003,Sinandomeng Rice,groceries
+0004,Jasmine Rice,groceries
+0005,Dinorado Rice,groceries
+0006,Brown Rice,groceries
+0007,Glutinous Rice,groceries
+0008,NFA Rice,groceries
+0009,Angelica Rice,groceries
+0010,Champion Rice,groceries
+0011,Ganador Rice,groceries
+0012,Cooking Oil,groceries
+0013,Palm Cooking Oil,groceries
+0014,Canola Cooking Oil,groceries
+0015,Vegetable Oil,groceries
+0016,Corn Oil,groceries
+0017,Coconut Oil,groceries
+0018,Olive Oil,groceries
+0019,Minola Cooking Oil,groceries
+0020,Baguio Oil,groceries
+0021,Soy Sauce,groceries
+0022,Toyo,groceries
+0023,Silver Swan Soy Sauce,groceries
+0024,Datu Puti Soy Sauce,groceries
+0025,Vinegar,groceries
+0026,Datu Puti Vinegar,groceries
+0027,Sukang Paombong,groceries
+0028,Cane Vinegar,groceries
+0029,Fish Sauce,groceries
+0030,Patis,groceries
+0031,Rufina Patis,groceries
+0032,Canned Sardines,groceries
+0033,555 Sardines,groceries
+0034,Ligo Sardines,groceries
+0035,Mega Sardines,groceries
+0036,Century Tuna,groceries
+0037,555 Tuna,groceries
+0038,Argentina Corned Beef,groceries
+0039,Purefoods Corned Beef,groceries
+0040,Highland Corned Beef,groceries
+0041,Libby's Corned Beef,groceries
+0042,Beef Loaf,groceries
+0043,Maling Luncheon Meat,groceries
+0044,Spam,groceries
+0045,Corned Tuna,groceries
+0046,Tuna Flakes,groceries
+0047,Instant Noodles,groceries
+0048,Lucky Me Pancit Canton,groceries
+0049,Lucky Me Beef Mami,groceries
+0050,Nissin Cup Noodles,groceries
+0051,Payless Xtra Big,groceries
+0052,Quickchow Pancit Canton,groceries
+0053,Maggi Noodles,groceries
+0054,Indomie Mi Goreng,groceries
+0055,Instant Mami,groceries
+0056,Spaghetti Noodles,groceries
+0057,Pancit Bihon,groceries
+0058,Pancit Canton Noodles,groceries
+0059,Misua,groceries
+0060,Vermicelli,groceries
+0061,Macaroni,groceries
+0062,Elbow Macaroni,groceries
+0063,Spaghetti Sauce,groceries
+0064,Del Monte Spaghetti Sauce,groceries
+0065,Italian Spaghetti Sauce,groceries
+0066,Tomato Sauce,groceries
+0067,Banana Ketchup,groceries
+0068,UFC Banana Ketchup,groceries
+0069,Jufran Banana Ketchup,groceries
+0070,Tomato Ketchup,groceries
+0071,Del Monte Ketchup,groceries
+0072,Heinz Ketchup,groceries
+0073,Mayonnaise,groceries
+0074,Lady's Choice Mayonnaise,groceries
+0075,Best Foods Mayonnaise,groceries
+0076,Sandwich Spread,groceries
+0077,Mustard,groceries
+0078,Bread,groceries
+0079,Pandesal,groceries
+0080,Tasty Bread,groceries
+0081,Gardenia White Bread,groceries
+0082,Pinoy Tasty,groceries
+0083,Whole Wheat Bread,groceries
+0084,Wheat Bread,groceries
+0085,Monay,groceries
+0086,Ensaymada,groceries
+0087,Pan de Coco,groceries
+0088,Spanish Bread,groceries
+0089,Baguette,groceries
+0090,Hamburger Buns,groceries
+0091,Hotdog Buns,groceries
+0092,Evaporated Milk,groceries
+0093,Alaska Evaporated Milk,groceries
+0094,Angel Evaporated Milk,groceries
+0095,Carnation Evaporated Milk,groceries
+0096,Condensed Milk,groceries
+0097,Alaska Condensada,groceries
+0098,Liberty Condensada,groceries
+0099,Angel Condensada,groceries
+0100,Powdered Milk,groceries
+0101,Bear Brand Powdered Milk,groceries
+0102,Nido Powdered Milk,groceries
+0103,Birch Tree Powdered Milk,groceries
+0104,Fresh Milk,groceries
+0105,Alaska Fresh Milk,groceries
+0106,Magnolia Fresh Milk,groceries
+0107,Chocolate Milk,groceries
+0108,Chuckie Chocolate Milk,groceries
+0109,Yakult,groceries
+0110,Yogurt,groceries
+0111,Nestle Yogurt,groceries
+0112,Instant Coffee,groceries
+0113,Nescafe Classic,groceries
+0114,Nescafe 3in1,groceries
+0115,Kopiko,groceries
+0116,Kopiko Black,groceries
+0117,Kopiko Blanca,groceries
+0118,Great Taste Coffee,groceries
+0119,Great Taste Granules,groceries
+0120,San Mig Coffee,groceries
+0121,Kape Barako,groceries
+0122,Ground Coffee,groceries
+0123,Brewed Coffee,groceries
+0124,3in1 Coffee Mix,groceries
+0125,Lipton Tea,groceries
+0126,C2 Green Tea,groceries
+0127,Milk Tea Sachet,groceries
+0128,Iced Tea Powder,groceries
+0129,Tang Powdered Juice,groceries
+0130,Tang Orange,groceries
+0131,Eight O'Clock Juice,groceries
+0132,Zest-O Juice,groceries
+0133,Del Monte Pineapple Juice,groceries
+0134,Sunkist Orange Juice,groceries
+0135,Minute Maid,groceries
+0136,Softdrinks,groceries
+0137,Coca-Cola,groceries
+0138,Coke Sakto,groceries
+0139,Coca-Cola Zero,groceries
+0140,Sprite,groceries
+0141,Royal Tru-Orange,groceries
+0142,Royal Tru-Lemon,groceries
+0143,Mountain Dew,groceries
+0144,Pepsi,groceries
+0145,Pepsi Max,groceries
+0146,7Up,groceries
+0147,Mirinda,groceries
+0148,Sarsi,groceries
+0149,RC Cola,groceries
+0150,Pop Cola,groceries
+0151,Coke Mismo,groceries
+0152,Bottled Water,groceries
+0153,Mineral Water,groceries
+0154,Wilkins Distilled Water,groceries
+0155,Absolute Distilled Water,groceries
+0156,Summit Water,groceries
+0157,Nature's Spring Water,groceries
+0158,Purified Water,groceries
+0159,Sparkling Water,groceries
+0160,Chips,groceries
+0161,Piattos,groceries
+0162,Nova Multigrain Snacks,groceries
+0163,Chippy,groceries
+0164,Boy Bawang,groceries
+0165,Clover Chips,groceries
+0166,Cheetos,groceries
+0167,Doritos,groceries
+0168,Pringles,groceries
+0169,Oishi Prawn Crackers,groceries
+0170,Kwek-Kwek Crackers,groceries
+0171,Tortillos,groceries
+0172,Cracklings,groceries
+0173,Chicharon,groceries
+0174,Chicharon Bulaklak,groceries
+0175,Skyflakes,groceries
+0176,Fita,groceries
+0177,Rebisco Crackers,groceries
+0178,Hansel,groceries
+0179,Cream-O,groceries
+0180,Oreo,groceries
+0181,Graham Crackers,groceries
+0182,Nips,groceries
+0183,Butter Cookies,groceries
+0184,Choco Mallows,groceries
+0185,Marie Biscuit,groceries
+0186,Magic Flakes,groceries
+0187,White Rabbit Candy,groceries
+0188,Mentos,groceries
+0189,Maxx Candy,groceries
+0190,Vicks VapoDrops,groceries
+0191,Halls,groceries
+0192,Gummy Bears,groceries
+0193,Chocolates,groceries
+0194,Goya Chocolate,groceries
+0195,Cloud 9,groceries
+0196,Choc Nut,groceries
+0197,Flat Tops,groceries
+0198,Hershey's Kisses,groceries
+0199,Cadbury Dairy Milk,groceries
+0200,Kit Kat,groceries
+0201,Snickers,groceries
+0202,M&M's,groceries
+0203,Boy Bawang Cornick,groceries
+0204,Nagaraya Crackers,groceries
+0205,Mixed Nuts,groceries
+0206,Pili Nuts,groceries
+0207,Cashew Nuts,groceries
+0208,Salted Peanuts,groceries
+0209,Sugar,groceries
+0210,White Sugar,groceries
+0211,Brown Sugar,groceries
+0212,Refined Sugar,groceries
+0213,Muscovado,groceries
+0214,Confectioner's Sugar,groceries
+0215,Cocoa Powder,groceries
+0216,Milo,groceries
+0217,Milo Sachet,groceries
+0218,Ovaltine,groceries
+0219,Chocolate Drink Powder,groceries
+0220,Swiss Miss,groceries
+0221,Flour,groceries
+0222,All Purpose Flour,groceries
+0223,Bread Flour,groceries
+0224,Cake Flour,groceries
+0225,Cornstarch,groceries
+0226,Baking Powder,groceries
+0227,Baking Soda,groceries
+0228,Yeast,groceries
+0229,Gelatin,groceries
+0230,Vanilla Extract,groceries
+0231,Condensed Filled Milk,groceries
+0232,Salt,groceries
+0233,Iodized Salt,groceries
+0234,Rock Salt,groceries
+0235,Black Pepper,groceries
+0236,Ground Pepper,groceries
+0237,Magic Sarap,groceries
+0238,Ajinomoto,groceries
+0239,MSG,groceries
+0240,Vetsin,groceries
+0241,Seasoning Mix,groceries
+0242,Sinigang Mix,groceries
+0243,Adobo Mix,groceries
+0244,Menudo Mix,groceries
+0245,Ginataang Mix,groceries
+0246,Palabok Mix,groceries
+0247,Kare Kare Mix,groceries
+0248,Beef Nilaga Mix,groceries
+0249,Chicken Sotanghon Mix,groceries
+0250,Sardines in Tomato Sauce,groceries
+0251,Mackerel,groceries
+0252,Bangus in Oil,groceries
+0253,Century Bangus,groceries
+0254,Tuyo,groceries
+0255,Dried Fish,groceries
+0256,Dilis,groceries
+0257,Dried Squid,groceries
+0258,Pusit,groceries
+0259,Bagoong,groceries
+0260,Ginamos,groceries
+0261,Shrimp Paste,groceries
+0262,Anchovies,groceries
+0263,Peanut Butter,groceries
+0264,Skippy Peanut Butter,groceries
+0265,Lily's Peanut Butter,groceries
+0266,Coconut Jam,groceries
+0267,Ube Halaya,groceries
+0268,Strawberry Jam,groceries
+0269,Fruit Preserves,groceries
+0270,Honey,groceries
+0271,Nutella,groceries
+0272,Coffee Creamer,groceries
+0273,Creamer,groceries
+0274,Hotdog,groceries
+0275,Purefoods Hotdog,groceries
+0276,TJ Hotdog,groceries
+0277,CDO Hotdog,groceries
+0278,Chicken Nuggets,groceries
+0279,Chicken Skin,groceries
+0280,Sliced Luncheon Meat,groceries
+0281,Bacon,groceries
+0282,Ham,groceries
+0283,Sausage,groceries
+0284,Longganisa,groceries
+0285,Tocino,groceries
+0286,Corned Beef Hash,groceries
+0287,Frozen Siomai,groceries
+0288,Frozen Dumplings,groceries
+0289,Frozen Meatballs,groceries
+0290,Fish Balls,groceries
+0291,Squid Balls,groceries
+0292,Kikiam,groceries
+0293,Frozen Pizza,groceries
+0294,Ice Cream,groceries
+0295,Selecta Ice Cream,groceries
+0296,Magnolia Ice Cream,groceries
+0297,Nestle Ice Cream,groceries
+0298,Gelatin Powder,groceries
+0299,Gulaman,groceries
+0300,Sago,groceries
+0301,Tapioca Pearls,groceries
+0302,Corn Flakes,groceries
+0303,Koko Krunch,groceries
+0304,Milo Cereal,groceries
+0305,Honey Stars,groceries
+0306,Oatmeal,groceries
+0307,Quaker Oats,groceries
+0308,Rolled Oats,groceries
+0309,Granola,groceries
+0310,Oyster Sauce,groceries
+0311,Lee Kum Kee Oyster Sauce,groceries
+0312,Hoisin Sauce,groceries
+0313,Sweet Chili Sauce,groceries
+0314,Hot Sauce,groceries
+0315,Tabasco,groceries
+0316,Bread Crumbs,groceries
+0317,Panko,groceries
+0318,Gravy Mix,groceries
+0319,Broth Cubes,groceries
+0320,Knorr Cubes,groceries
+0321,Maggi Magic Cubes,groceries
+0322,Fruit Cocktail,groceries
+0323,Del Monte Fruit Cocktail,groceries
+0324,Peach Halves,groceries
+0325,Pineapple Chunks,groceries
+0326,Kaong,groceries
+0327,Nata de Coco,groceries
+0328,Macapuno,groceries
+0329,Bagoong Alamang,groceries
+0330,Tinapang Bangus,groceries
+0331,Chicken Spread,groceries
+0332,Tuna Spread,groceries
+0333,Lakatan Banana,produce
+0334,Saba Banana,produce
+0335,Cavendish Banana,produce
+0336,Apple,produce
+0337,Fuji Apple,produce
+0338,Red Delicious Apple,produce
+0339,Orange,produce
+0340,Ponkan,produce
+0341,Dalandan,produce
+0342,Kalamansi,produce
+0343,Lemon,produce
+0344,Lime,produce
+0345,Mango,produce
+0346,Carabao Mango,produce
+0347,Papaya,produce
+0348,Watermelon,produce
+0349,Melon,produce
+0350,Cantaloupe,produce
+0351,Pineapple,produce
+0352,Grapes,produce
+0353,Strawberry,produce
+0354,Blueberry,produce
+0355,Kiwi,produce
+0356,Avocado,produce
+0357,Pear,produce
+0358,Peach,produce
+0359,Plum,produce
+0360,Cherry,produce
+0361,Lychee,produce
+0362,Rambutan,produce
+0363,Lanzones,produce
+0364,Mangosteen,produce
+0365,Durian,produce
+0366,Jackfruit,produce
+0367,Marang,produce
+0368,Atis,produce
+0369,Guyabano,produce
+0370,Chico,produce
+0371,Santol,produce
+0372,Sineguelas,produce
+0373,Guava,produce
+0374,Star Apple,produce
+0375,Macopa,produce
+0376,Duhat,produce
+0377,Aratiles,produce
+0378,Balimbing,produce
+0379,Kamias,produce
+0380,Pili Fruit,produce
+0381,Coconut,produce
+0382,Buko,produce
+0383,Cabbage,produce
+0384,Pechay,produce
+0385,Petsay Tagalog,produce
+0386,Kangkong,produce
+0387,Spinach,produce
+0388,Alugbati,produce
+0389,Malunggay,produce
+0390,Saluyot,produce
+0391,Mustasa,produce
+0392,Ampalaya,produce
+0393,Eggplant,produce
+0394,Talong,produce
+0395,Squash,produce
+0396,Kalabasa,produce
+0397,Sitaw,produce
+0398,String Beans,produce
+0399,Baguio Beans,produce
+0400,Winged Beans,produce
+0401,Sigarilyas,produce
+0402,Okra,produce
+0403,Upo,produce
+0404,Patola,produce
+0405,Sayote,produce
+0406,Chayote,produce
+0407,Carrots,produce
+0408,Potato,produce
+0409,Sweet Potato,produce
+0410,Kamote,produce
+0411,Gabi,produce
+0412,Taro,produce
+0413,Onion,produce
+0414,Red Onion,produce
+0415,White Onion,produce
+0416,Garlic,produce
+0417,Ginger,produce
+0418,Luya,produce
+0419,Turmeric,produce
+0420,Luyang Dilaw,produce
+0421,Tomato,produce
+0422,Kamatis,produce
+0423,Cucumber,produce
+0424,Pipino,produce
+0425,Radish,produce
+0426,Labanos,produce
+0427,Celery,produce
+0428,Leeks,produce
+0429,Spring Onion,produce
+0430,Bell Pepper,produce
+0431,Green Bell Pepper,produce
+0432,Red Bell Pepper,produce
+0433,Chili,produce
+0434,Siling Labuyo,produce
+0435,Siling Haba,produce
+0436,Broccoli,produce
+0437,Cauliflower,produce
+0438,Lettuce,produce
+0439,Romaine Lettuce,produce
+0440,Iceberg Lettuce,produce
+0441,Corn,produce
+0442,Sweet Corn,produce
+0443,Mushroom,produce
+0444,Oyster Mushroom,produce
+0445,Button Mushroom,produce
+0446,Bean Sprouts,produce
+0447,Togue,produce
+0448,Seaweed,produce
+0449,Asparagus,produce
+0450,Pork Belly,produce
+0451,Liempo,produce
+0452,Pork Chop,produce
+0453,Pork Kasim,produce
+0454,Pork Ribs,produce
+0455,Ground Pork,produce
+0456,Pork Shoulder,produce
+0457,Whole Chicken,produce
+0458,Chicken Breast,produce
+0459,Chicken Thigh,produce
+0460,Chicken Leg,produce
+0461,Chicken Wings,produce
+0462,Chicken Drumstick,produce
+0463,Ground Chicken,produce
+0464,Beef,produce
+0465,Beef Brisket,produce
+0466,Beef Shank,produce
+0467,Beef Steak Cut,produce
+0468,Ground Beef,produce
+0469,Beef Ribs,produce
+0470,Beef Tenderloin,produce
+0471,Kalitiran,produce
+0472,Goat Meat,produce
+0473,Lamb,produce
+0474,Tilapia,produce
+0475,Bangus,produce
+0476,Galunggong,produce
+0477,Tulingan,produce
+0478,Tamban,produce
+0479,Maya-Maya,produce
+0480,Lapu-Lapu,produce
+0481,Salmon,produce
+0482,Tuna,produce
+0483,Tanigue,produce
+0484,Alumahan,produce
+0485,Hasa-Hasa,produce
+0486,Matambaka,produce
+0487,Dulong,produce
+0488,Squid,produce
+0489,Hipon,produce
+0490,Shrimp,produce
+0491,Sugpo,produce
+0492,Prawns,produce
+0493,Alimasag,produce
+0494,Crab,produce
+0495,Alimango,produce
+0496,Tahong,produce
+0497,Mussels,produce
+0498,Talaba,produce
+0499,Oysters,produce
+0500,Halaan,produce
+0501,Clams,produce
+0502,Lato,produce
+0503,Egg,produce
+0504,Chicken Egg,produce
+0505,Duck Egg,produce
+0506,Balut,produce
+0507,Salted Egg,produce
+0508,Itlog na Maalat,produce
+0509,Century Egg,produce
+0510,Quail Egg,produce
+0511,Tofu,produce
+0512,Tokwa,produce
+0513,Taho,produce
+0514,Jollibee Chickenjoy,dining
+0515,Jollibee Spaghetti,dining
+0516,Jollibee Yumburger,dining
+0517,Jollibee Burger Steak,dining
+0518,Jollibee Palabok,dining
+0519,Jollibee Peach Mango Pie,dining
+0520,Jollibee Jolly Hotdog,dining
+0521,McDonald's Big Mac,dining
+0522,McDonald's McChicken,dining
+0523,McDonald's Fries,dining
+0524,McDonald's Sundae,dining
+0525,McDonald's Happy Meal,dining
+0526,Chowking Lauriat,dining
+0527,Chowking Siopao,dining
+0528,Chowking Halo-Halo,dining
+0529,Chowking Chao Fan,dining
+0530,Chowking Beef Mami,dining
+0531,Greenwich Pizza,dining
+0532,Greenwich Lasagna,dining
+0533,Greenwich Pasta,dining
+0534,Shakey's Pizza,dining
+0535,Shakey's Chicken,dining
+0536,Pizza Hut Pizza,dining
+0537,Pizza Hut Pan Pizza,dining
+0538,Domino's Pizza,dining
+0539,Yellow Cab Pizza,dining
+0540,Papa John's Pizza,dining
+0541,Sbarro Pasta,dining
+0542,Kenny Rogers Roasters,dining
+0543,Bonchon Chicken,dining
+0544,KFC Fried Chicken,dining
+0545,KFC Hot Shots,dining
+0546,Popeyes Chicken,dining
+0547,Mang Inasal Chicken Inasal,dining
+0548,Mang Inasal Pecho,dining
+0549,Andok's Litson Manok,dining
+0550,Baliwag Litson Manok,dining
+0551,Sr. Pedro Litson Manok,dining
+0552,Chooks to Go,dining
+0553,Goldilocks Cake,dining
+0554,Goldilocks Polvoron,dining
+0555,Goldilocks Mamon,dining
+0556,Red Ribbon Cake,dining
+0557,Red Ribbon Ensaymada,dining
+0558,Conti's Cake,dining
+0559,Mary Grace Cake,dining
+0560,Purple Oven Cake,dining
+0561,Breadtalk Bread,dining
+0562,Breadtalk Floss,dining
+0563,Tous Les Jours Bread,dining
+0564,Starbucks Latte,dining
+0565,Starbucks Frappuccino,dining
+0566,Starbucks Cappuccino,dining
+0567,Seattle's Best Coffee,dining
+0568,Coffee Bean Latte,dining
+0569,Bo's Coffee,dining
+0570,Figaro Coffee,dining
+0571,CBTL Mocha,dining
+0572,Dunkin Donuts Coffee,dining
+0573,Dunkin Donuts Donut,dining
+0574,Krispy Kreme Donut,dining
+0575,J.Co Donut,dining
+0576,Mister Donut,dining
+0577,Chatime Milk Tea,dining
+0578,Serenitea Milk Tea,dining
+0579,Gong Cha Milk Tea,dining
+0580,Coco Milk Tea,dining
+0581,Tiger Sugar Milk Tea,dining
+0582,Macao Imperial Tea,dining
+0583,Dakasi Milk Tea,dining
+0584,Infinitea Milk Tea,dining
+0585,Quickly Milk Tea,dining
+0586,Zagu Shake,dining
+0587,Bubble Tea,dining
+0588,Happy Lemon,dining
+0589,Salted Caramel Milk Tea,dining
+0590,Wintermelon Milk Tea,dining
+0591,Halo-Halo,dining
+0592,Razon's Halo-Halo,dining
+0593,Mais Con Yelo,dining
+0594,Sago't Gulaman,dining
+0595,Leche Flan,dining
+0596,Bibingka,dining
+0597,Puto Bumbong,dining
+0598,Kakanin,dining
+0599,Palitaw,dining
+0600,Sapin-Sapin,dining
+0601,Kutsinta,dining
+0602,Puto,dining
+0603,Pichi-Pichi,dining
+0604,Biko,dining
+0605,Bibingkang Malagkit,dining
+0606,Turon,dining
+0607,Lumpia,dining
+0608,Lumpiang Shanghai,dining
+0609,Pancit Malabon,dining
+0610,Pancit Palabok,dining
+0611,Pancit Bihon Guisado,dining
+0612,Pancit Canton Guisado,dining
+0613,Batchoy,dining
+0614,La Paz Batchoy,dining
+0615,Bulalo,dining
+0616,Sinigang na Baboy,dining
+0617,Sinigang na Hipon,dining
+0618,Adobo Rice Bowl,dining
+0619,Lechon Kawali,dining
+0620,Crispy Pata,dining
+0621,Sisig,dining
+0622,Pork Sisig,dining
+0623,Chicken Sisig,dining
+0624,Kare-Kare,dining
+0625,Kaldereta,dining
+0626,Menudo,dining
+0627,Afritada,dining
+0628,Mechado,dining
+0629,Bicol Express,dining
+0630,Laing,dining
+0631,Pinakbet,dining
+0632,Dinuguan,dining
+0633,Papaitan,dining
+0634,Beef Tapa,dining
+0635,Chicken Adobo,dining
+0636,Pork Barbecue,dining
+0637,Chicken Barbecue,dining
+0638,Isaw,dining
+0639,Betamax,dining
+0640,Pork BBQ Stick,dining
+0641,Kwek-Kwek,dining
+0642,Tempura,dining
+0643,Siomai,dining
+0644,Siopao,dining
+0645,Buchi,dining
+0646,Tikoy,dining
+0647,Dimsum,dining
+0648,Xiao Long Bao,dining
+0649,Hakaw,dining
+0650,Dumplings,dining
+0651,Shoyu Ramen,dining
+0652,Tonkotsu Ramen,dining
+0653,Miso Ramen,dining
+0654,Pad Thai,dining
+0655,Nasi Goreng,dining
+0656,Fried Rice,dining
+0657,Yang Chow Fried Rice,dining
+0658,Garlic Rice,dining
+0659,Silog,dining
+0660,Tapsilog,dining
+0661,Longsilog,dining
+0662,Tosilog,dining
+0663,Bacsilog,dining
+0664,Cornsilog,dining
+0665,Chicksilog,dining
+0666,Bangsilog,dining
+0667,Hotsilog,dining
+0668,Spamsilog,dining
+0669,Breakfast Meal,dining
+0670,Chicken Sandwich,dining
+0671,Tuna Sandwich,dining
+0672,Club Sandwich,dining
+0673,BLT Sandwich,dining
+0674,Egg Sandwich,dining
+0675,Ham and Cheese Sandwich,dining
+0676,Burger,dining
+0677,Cheeseburger,dining
+0678,Double Cheeseburger,dining
+0679,Chicken Burger,dining
+0680,Fish Burger,dining
+0681,Hotdog Sandwich,dining
+0682,French Fries,dining
+0683,Onion Rings,dining
+0684,Nachos,dining
+0685,Mozzarella Sticks,dining
+0686,Buffalo Wings,dining
+0687,Tacos,dining
+0688,Burrito,dining
+0689,Quesadilla,dining
+0690,Shawarma,dining
+0691,Kebab,dining
+0692,Gyros,dining
+0693,Doner,dining
+0694,Pita,dining
+0695,Falafel,dining
+0696,Korean BBQ,dining
+0697,Samgyupsal,dining
+0698,Bibimbap,dining
+0699,Sushi,dining
+0700,Sashimi,dining
+0701,Maki,dining
+0702,Tempura Shrimp,dining
+0703,Teriyaki Chicken,dining
+0704,Ramen Bowl,dining
+0705,Gyoza,dining
+0706,Takoyaki,dining
+0707,Okonomiyaki,dining
+0708,Bibingka Espesyal,dining
+0709,Puto Pao,dining
+0710,Maja Blanca,dining
+0711,Cassava Cake,dining
+0712,Ube Cake,dining
+0713,Sans Rival,dining
+0714,Brazo de Mercedes,dining
+0715,Yema,dining
+0716,Pastillas,dining
+0717,Otap,dining
+0718,Barquillos,dining
+0719,Binangkal,dining
+0720,Okoy,dining
+0721,Ukoy,dining
+0722,Ginataang Bilo-Bilo,dining
+0723,Ginataang Halo-Halo,dining
+0724,Minatamis na Saging,dining
+0725,Banana Cue,dining
+0726,Kamote Cue,dining
+0727,Turon Saging,dining
+0728,Maruya,dining
+0729,Tamales,dining
+0730,Empanada,dining
+0731,Ilocos Empanada,dining
+0732,Espasol,dining
+0733,Suman,dining
+0734,Cake Slice,dining
+0735,Cheesecake Slice,dining
+0736,Chocolate Cake,dining
+0737,Carrot Cake,dining
+0738,Red Velvet Cake,dining
+0739,Tiramisu,dining
+0740,Blueberry Cheesecake,dining
+0741,Brownies,dining
+0742,Cookies,dining
+0743,Chocolate Chip Cookie,dining
+0744,Cupcake,dining
+0745,Muffin,dining
+0746,Silvanas,dining
+0747,Soft-serve Ice Cream,dining
+0748,Milkshake,dining
+0749,Frappe,dining
+0750,Smoothie,dining
+0751,Slushie,dining
+0752,Italian Soda,dining
+0753,Fruit Shake,dining
+0754,Buko Juice,dining
+0755,Guyabano Shake,dining
+0756,Mango Shake,dining
+0757,Avocado Shake,dining
+0758,Samalamig,dining
+0759,Buko Pandan,dining
+0760,Creamy Halo-Halo,dining
+0761,Fresh Lumpia,dining
+0762,Vegetable Lumpia,dining
+0763,Shampoo,essentials
+0764,Head & Shoulders Shampoo,essentials
+0765,Palmolive Shampoo,essentials
+0766,Sunsilk Shampoo,essentials
+0767,Pantene Shampoo,essentials
+0768,Dove Shampoo,essentials
+0769,Clear Shampoo,essentials
+0770,Cream Silk Conditioner,essentials
+0771,Sunsilk Conditioner,essentials
+0772,Pantene Conditioner,essentials
+0773,Dove Conditioner,essentials
+0774,Nizoral Shampoo,essentials
+0775,Selsun Blue Shampoo,essentials
+0776,Baby Shampoo,essentials
+0777,Johnson's Baby Shampoo,essentials
+0778,Hair Conditioner,essentials
+0779,Leave-on Conditioner,essentials
+0780,Hair Spa,essentials
+0781,Hair Gel,essentials
+0782,Hair Wax,essentials
+0783,Pomade,essentials
+0784,Hair Mousse,essentials
+0785,Hair Spray,essentials
+0786,Hair Serum,essentials
+0787,Argan Oil,essentials
+0788,Coconut Hair Oil,essentials
+0789,Shampoo Sachet,essentials
+0790,Conditioner Sachet,essentials
+0791,Bath Soap,essentials
+0792,Safeguard Soap,essentials
+0793,Palmolive Soap,essentials
+0794,Dove Soap,essentials
+0795,Ivory Soap,essentials
+0796,Camay Soap,essentials
+0797,Bioderm Soap,essentials
+0798,Kojic Soap,essentials
+0799,Papaya Soap,essentials
+0800,Likas Papaya Soap,essentials
+0801,Silka Papaya Soap,essentials
+0802,Beauty Bar,essentials
+0803,Body Wash,essentials
+0804,Palmolive Body Wash,essentials
+0805,Dove Body Wash,essentials
+0806,Shower Gel,essentials
+0807,Loofah,essentials
+0808,Bath Sponge,essentials
+0809,Facial Wash,essentials
+0810,Pond's Facial Wash,essentials
+0811,Cetaphil Cleanser,essentials
+0812,Celeteque Facial Wash,essentials
+0813,Master Facial Wash,essentials
+0814,Eskinol Facial Wash,essentials
+0815,Nivea Facial Wash,essentials
+0816,Facial Cleanser,essentials
+0817,Facial Toner,essentials
+0818,Eskinol Toner,essentials
+0819,Pond's Toner,essentials
+0820,Makeup Remover,essentials
+0821,Micellar Water,essentials
+0822,Toothpaste,essentials
+0823,Colgate Toothpaste,essentials
+0824,Close Up Toothpaste,essentials
+0825,Oral-B Toothpaste,essentials
+0826,Sensodyne Toothpaste,essentials
+0827,Crest Toothpaste,essentials
+0828,Charcoal Toothpaste,essentials
+0829,Kids Toothpaste,essentials
+0830,Toothbrush,essentials
+0831,Colgate Toothbrush,essentials
+0832,Oral-B Toothbrush,essentials
+0833,Electric Toothbrush Head,essentials
+0834,Dental Floss,essentials
+0835,Mouthwash,essentials
+0836,Listerine Mouthwash,essentials
+0837,Betadine Mouthwash,essentials
+0838,Deodorant,essentials
+0839,Rexona Deodorant,essentials
+0840,Dove Deodorant,essentials
+0841,Nivea Deodorant,essentials
+0842,Axe Deodorant,essentials
+0843,Body Spray,essentials
+0844,Roll-on Deodorant,essentials
+0845,Tawas,essentials
+0846,Alum Deodorant,essentials
+0847,Antiperspirant,essentials
+0848,Foot Spray,essentials
+0849,Foot Powder,essentials
+0850,Sanitary Napkin,essentials
+0851,Whisper Sanitary Napkin,essentials
+0852,Modess Sanitary Napkin,essentials
+0853,Always Sanitary Pad,essentials
+0854,Sofia Sanitary Napkin,essentials
+0855,Panty Liner,essentials
+0856,Tampon,essentials
+0857,Feminine Wash,essentials
+0858,Lactacyd Feminine Wash,essentials
+0859,pH Care Feminine Wash,essentials
+0860,Gynepro,essentials
+0861,Baby Diapers,essentials
+0862,Pampers Diapers,essentials
+0863,Huggies Diapers,essentials
+0864,Drypers Diapers,essentials
+0865,EQ Diapers,essentials
+0866,Baby Wipes,essentials
+0867,Baby Powder,essentials
+0868,Johnson's Baby Powder,essentials
+0869,Baby Lotion,essentials
+0870,Johnson's Baby Lotion,essentials
+0871,Baby Oil,essentials
+0872,Baby Soap,essentials
+0873,Baby Bath,essentials
+0874,Baby Cologne,essentials
+0875,Baby Bench Cologne,essentials
+0876,Cotton Buds,essentials
+0877,Cotton Balls,essentials
+0878,Baby Bottle,essentials
+0879,Pacifier,essentials
+0880,Nipple,essentials
+0881,Teether,essentials
+0882,Infant Formula,essentials
+0883,Nan Formula,essentials
+0884,Similac Formula,essentials
+0885,Enfamil Formula,essentials
+0886,Pediasure,essentials
+0887,Lactum,essentials
+0888,Bonna,essentials
+0889,Baby Cereal,essentials
+0890,Gerber Cereal,essentials
+0891,Cerelac,essentials
+0892,Razor,essentials
+0893,Gillette Razor,essentials
+0894,Shaving Cream,essentials
+0895,Shaving Foam,essentials
+0896,After Shave,essentials
+0897,Tweezers,essentials
+0898,Nail Cutter,essentials
+0899,Nail File,essentials
+0900,Cotton Pads,essentials
+0901,Q-tips,essentials
+0902,Ear Cleaner,essentials
+0903,Cologne,essentials
+0904,Bench Cologne,essentials
+0905,Perfume,essentials
+0906,Bench Perfume,essentials
+0907,Body Mist,essentials
+0908,Aficionado Cologne,essentials
+0909,Penshoppe Perfume,essentials
+0910,Eau de Toilette,essentials
+0911,Lipstick,essentials
+0912,Maybelline Lipstick,essentials
+0913,Liquid Foundation,essentials
+0914,Face Powder,essentials
+0915,Concealer,essentials
+0916,Mascara,essentials
+0917,Eyeliner,essentials
+0918,Eyebrow Pencil,essentials
+0919,Blush,essentials
+0920,Eyeshadow,essentials
+0921,Nail Polish,essentials
+0922,Lip Balm,essentials
+0923,Face Primer,essentials
+0924,BB Cream,essentials
+0925,CC Cream,essentials
+0926,Makeup Sponge,essentials
+0927,Nail Polish Remover,essentials
+0928,Cuticle Oil,essentials
+0929,False Eyelashes,essentials
+0930,Eyebrow Razor,essentials
+0931,Lotion,essentials
+0932,Nivea Lotion,essentials
+0933,Vaseline Lotion,essentials
+0934,Jergens Lotion,essentials
+0935,Palmolive Lotion,essentials
+0936,Body Lotion,essentials
+0937,Hand Cream,essentials
+0938,Sunscreen,essentials
+0939,Beach Hut Sunscreen,essentials
+0940,Belo Sunscreen,essentials
+0941,Facial Moisturizer,essentials
+0942,Day Cream,essentials
+0943,Night Cream,essentials
+0944,Face Serum,essentials
+0945,Vitamin C Serum,essentials
+0946,Kojic Cream,essentials
+0947,Whitening Cream,essentials
+0948,Aloe Vera Gel,essentials
+0949,Petroleum Jelly,essentials
+0950,Vaseline Petroleum Jelly,essentials
+0951,Lip Moisturizer,essentials
+0952,Face Mask,essentials
+0953,Clay Mask,essentials
+0954,Sheet Mask,essentials
+0955,Pimple Patch,essentials
+0956,Acne Treatment,essentials
+0957,Toner Pads,essentials
+0958,Face Mist,essentials
+0959,Hand Sanitizer,essentials
+0960,Ethyl Alcohol,essentials
+0961,Isopropyl Alcohol,essentials
+0962,Green Cross Alcohol,essentials
+0963,Rubbing Alcohol,essentials
+0964,Wet Wipes,essentials
+0965,Antibacterial Wipes,essentials
+0966,Pocket Tissues,essentials
+0967,Handkerchief,essentials
+0968,Hair Color,essentials
+0969,Hair Dye,essentials
+0970,Hair Bleach,essentials
+0971,Rebonding Cream,essentials
+0972,Hair Relaxer,essentials
+0973,Hair Net,essentials
+0974,Hair Clip,essentials
+0975,Hair Tie,essentials
+0976,Hair Band,essentials
+0977,Hair Pins,essentials
+0978,Bobby Pins,essentials
+0979,Comb,essentials
+0980,Hair Brush,essentials
+0981,Wide Tooth Comb,essentials
+0982,Menstrual Cup,essentials
+0983,Intimate Wash,essentials
+0984,Laundry Detergent,household
+0985,Tide Detergent,household
+0986,Ariel Detergent,household
+0987,Surf Detergent,household
+0988,Downy Fabric Conditioner,household
+0989,Comfort Fabric Conditioner,household
+0990,Breeze Detergent,household
+0991,Champion Detergent,household
+0992,Powder Detergent,household
+0993,Liquid Detergent,household
+0994,Tide Liquid Detergent,household
+0995,Laundry Bar,household
+0996,Perla Laundry Soap,household
+0997,Champion Laundry Bar,household
+0998,Zonrox Bleach,household
+0999,Bleach,household
+1000,Clorox Bleach,household
+1001,Color Safe Bleach,household
+1002,Stain Remover,household
+1003,Spot Remover,household
+1004,Fabric Softener,household
+1005,Detergent Sachet,household
+1006,Downy Sachet,household
+1007,Laundry Sanitizer,household
+1008,Dishwashing Liquid,household
+1009,Joy Dishwashing Liquid,household
+1010,Axion Dishwashing Paste,household
+1011,Smart Dishwashing Paste,household
+1012,Dishwashing Bar,household
+1013,Sponge,household
+1014,Scrub Pad,household
+1015,Steel Wool,household
+1016,Dish Drainer,household
+1017,Dish Rack,household
+1018,Floor Cleaner,household
+1019,Lysol Floor Cleaner,household
+1020,Domex Floor Cleaner,household
+1021,Toilet Bowl Cleaner,household
+1022,Domex Toilet Cleaner,household
+1023,Bowl Brush,household
+1024,Toilet Brush,household
+1025,Mop,household
+1026,Mop Head,household
+1027,Broom,household
+1028,Walis Tambo,household
+1029,Walis Tingting,household
+1030,Dustpan,household
+1031,Dust Mop,household
+1032,Microfiber Cloth,household
+1033,Rag,household
+1034,Cleaning Cloth,household
+1035,Glass Cleaner,household
+1036,Window Cleaner,household
+1037,Lysol Spray,household
+1038,Disinfectant Spray,household
+1039,Air Freshener,household
+1040,Glade Air Freshener,household
+1041,Ambi Pur,household
+1042,Room Spray,household
+1043,Insecticide,household
+1044,Baygon Insecticide,household
+1045,Raid Insecticide,household
+1046,Mosquito Coil,household
+1047,Katol,household
+1048,Mosquito Repellent,household
+1049,Insect Repellent Lotion,household
+1050,Rat Poison,household
+1051,Roach Killer,household
+1052,Ant Killer,household
+1053,Fly Swatter,household
+1054,Trash Bag,household
+1055,Garbage Bag,household
+1056,Plastic Bag,household
+1057,Ziplock Bag,household
+1058,Food Container,household
+1059,Airtight Container,household
+1060,Plastic Wrap,household
+1061,Cling Wrap,household
+1062,Aluminum Foil,household
+1063,Parchment Paper,household
+1064,Wax Paper,household
+1065,Paper Towel,household
+1066,Kitchen Towel,household
+1067,Tissue Roll,household
+1068,Toilet Paper,household
+1069,Bathroom Tissue,household
+1070,Facial Tissue,household
+1071,Paper Napkin,household
+1072,Dinner Napkin,household
+1073,Plastic Straw,household
+1074,Paper Straw,household
+1075,Disposable Cup,household
+1076,Paper Cup,household
+1077,Disposable Plate,household
+1078,Paper Plate,household
+1079,Plastic Utensils,household
+1080,Disposable Spoon,household
+1081,Disposable Fork,household
+1082,Toothpick,household
+1083,BBQ Stick,household
+1084,Matches,household
+1085,Lighter,household
+1086,Lighter Refill,household
+1087,AA Battery,household
+1088,AAA Battery,household
+1089,Energizer Battery,household
+1090,Eveready Battery,household
+1091,9V Battery,household
+1092,Coin Battery,household
+1093,Flashlight,household
+1094,Emergency Light,household
+1095,Candle,household
+1096,Match Box,household
+1097,Gas Lighter,household
+1098,Charcoal,household
+1099,Uling,household
+1100,Firewood,household
+1101,LPG Tank,household
+1102,Gasul,household
+1103,Kalan,household
+1104,Stove Burner,household
+1105,Spice Rack,household
+1106,Chopping Board,household
+1107,Cutting Board,household
+1108,Kitchen Knife,household
+1109,Bread Knife,household
+1110,Paring Knife,household
+1111,Scissors,household
+1112,Peeler,household
+1113,Grater,household
+1114,Can Opener,household
+1115,Bottle Opener,household
+1116,Corkscrew,household
+1117,Whisk,household
+1118,Spatula,household
+1119,Ladle,household
+1120,Turner,household
+1121,Tong,household
+1122,Colander,household
+1123,Strainer,household
+1124,Sieve,household
+1125,Funnel,household
+1126,Measuring Cup,household
+1127,Measuring Spoon,household
+1128,Mixing Bowl,household
+1129,Pitcher,household
+1130,Water Pitcher,household
+1131,Tumbler,household
+1132,Mug,household
+1133,Drinking Glass,household
+1134,Plate,household
+1135,Bowl,household
+1136,Spoon,household
+1137,Fork,household
+1138,Chopsticks,household
+1139,Food Tray,household
+1140,Lunch Box,household
+1141,Water Jug,household
+1142,Thermos,household
+1143,Food Warmer,household
+1144,Pot,household
+1145,Pan,household
+1146,Frying Pan,household
+1147,Saucepan,household
+1148,Casserole,household
+1149,Wok,household
+1150,Steamer,household
+1151,Kettle,household
+1152,Hangers,household
+1153,Clothespin,household
+1154,Clothesline,household
+1155,Clothes Rack,household
+1156,Laundry Basket,household
+1157,Hamper,household
+1158,Ironing Board,household
+1159,Flat Iron,household
+1160,Electric Iron,household
+1161,Garden Hose,household
+1162,Watering Can,household
+1163,Flower Pot,household
+1164,Garden Soil,household
+1165,Fertilizer,household
+1166,Potting Mix,household
+1167,Garden Seeds,household
+1168,Garden Trowel,household
+1169,Rake,household
+1170,Shovel,household
+1171,Wheelbarrow,household
+1172,Shoe Polish,household
+1173,Kiwi Shoe Polish,household
+1174,Shoe Brush,household
+1175,Shoe Horn,household
+1176,Shoe Rack,household
+1177,Extension Cord,household
+1178,Power Strip,household
+1179,Doormat,household
+1180,Welcome Mat,household
+1181,Floor Rug,household
+1182,Bathroom Mat,household
+1183,Shower Curtain,household
+1184,Curtain,household
+1185,Window Blind,household
+1186,Toilet Deodorizer,household
+1187,Urinal Cake,household
+1188,Moth Balls,household
+1189,Naphthalene,household
+1190,Silica Gel,household
+1191,Super Glue,household
+1192,Masking Tape,household
+1193,Duct Tape,household
+1194,Scotch Tape,household
+1195,Packing Tape,household
+1196,Double Sided Tape,household
+1197,Electrical Tape,household
+1198,Rubber Band,household
+1199,Binder Clip,household
+1200,Paper Clip,household
+1201,Push Pin,household
+1202,Thumbtack,household
+1203,Adhesive Hook,household
+1204,Cement,hardware
+1205,Portland Cement,hardware
+1206,Cemex Cement,hardware
+1207,Holcim Cement,hardware
+1208,Republic Cement,hardware
+1209,Eagle Cement,hardware
+1210,Ready Mix Concrete,hardware
+1211,Concrete Mix,hardware
+1212,Mortar Mix,hardware
+1213,Sand,hardware
+1214,Gravel,hardware
+1215,Concrete Hollow Block,hardware
+1216,CHB,hardware
+1217,Steel Bar,hardware
+1218,Deformed Bar,hardware
+1219,Rebar,hardware
+1220,G.I. Wire,hardware
+1221,Tie Wire,hardware
+1222,Baling Wire,hardware
+1223,Common Nails,hardware
+1224,Concrete Nails,hardware
+1225,Finishing Nails,hardware
+1226,Roofing Nails,hardware
+1227,Umbrella Nails,hardware
+1228,Wood Screw,hardware
+1229,Metal Screw,hardware
+1230,Self-tapping Screw,hardware
+1231,Bolt,hardware
+1232,Nut,hardware
+1233,Washer,hardware
+1234,Anchor Bolt,hardware
+1235,Expansion Bolt,hardware
+1236,Rivet,hardware
+1237,Plywood,hardware
+1238,Marine Plywood,hardware
+1239,Ordinary Plywood,hardware
+1240,Lumber,hardware
+1241,Coco Lumber,hardware
+1242,Wood Plank,hardware
+1243,Particle Board,hardware
+1244,MDF Board,hardware
+1245,Hardiflex,hardware
+1246,Fiber Cement Board,hardware
+1247,Gypsum Board,hardware
+1248,Drywall,hardware
+1249,Ceiling Panel,hardware
+1250,Latex Paint,hardware
+1251,Enamel Paint,hardware
+1252,Quick Dry Enamel,hardware
+1253,Boysen Paint,hardware
+1254,Davies Paint,hardware
+1255,Island Paint,hardware
+1256,Wall Paint,hardware
+1257,Ceiling Paint,hardware
+1258,Waterproofing,hardware
+1259,Elastomeric Paint,hardware
+1260,Primer,hardware
+1261,Paint Thinner,hardware
+1262,Lacquer Thinner,hardware
+1263,Paint Brush,hardware
+1264,Paint Roller,hardware
+1265,Roller Brush,hardware
+1266,Paint Tray,hardware
+1267,Sandpaper,hardware
+1268,Sanding Block,hardware
+1269,Wall Putty,hardware
+1270,Spackle,hardware
+1271,Skim Coat,hardware
+1272,Painter's Tape,hardware
+1273,Paint Bucket,hardware
+1274,Paint Spray,hardware
+1275,Varnish,hardware
+1276,Wood Stain,hardware
+1277,Shellac,hardware
+1278,PVC Pipe,hardware
+1279,PVC Elbow,hardware
+1280,PVC Tee,hardware
+1281,PVC Coupling,hardware
+1282,PVC Reducer,hardware
+1283,PVC Solvent,hardware
+1284,PVC Cement,hardware
+1285,Water Pipe,hardware
+1286,PPR Pipe,hardware
+1287,PPR Elbow,hardware
+1288,Faucet,hardware
+1289,Water Faucet,hardware
+1290,Shower Head,hardware
+1291,Bidet,hardware
+1292,Toilet Bowl,hardware
+1293,Toilet Flush,hardware
+1294,Flush Valve,hardware
+1295,Water Tank,hardware
+1296,Gate Valve,hardware
+1297,Ball Valve,hardware
+1298,Check Valve,hardware
+1299,Floor Drain,hardware
+1300,Strainer Drain,hardware
+1301,Hose Bib,hardware
+1302,Brass Fittings,hardware
+1303,Teflon Tape,hardware
+1304,Pipe Wrench,hardware
+1305,Adjustable Wrench,hardware
+1306,Open Wrench,hardware
+1307,Socket Wrench,hardware
+1308,Screwdriver,hardware
+1309,Flat Screwdriver,hardware
+1310,Philips Screwdriver,hardware
+1311,Hammer,hardware
+1312,Claw Hammer,hardware
+1313,Mallet,hardware
+1314,Pliers,hardware
+1315,Long Nose Pliers,hardware
+1316,Combination Pliers,hardware
+1317,Cutting Pliers,hardware
+1318,Wire Cutter,hardware
+1319,Utility Knife,hardware
+1320,Box Cutter,hardware
+1321,Hacksaw,hardware
+1322,Saw Blade,hardware
+1323,Hand Saw,hardware
+1324,Circular Saw Blade,hardware
+1325,Drill Bit,hardware
+1326,Concrete Drill Bit,hardware
+1327,Masonry Drill Bit,hardware
+1328,Chisel,hardware
+1329,File Tool,hardware
+1330,Spirit Level,hardware
+1331,Measuring Tape,hardware
+1332,Steel Tape,hardware
+1333,Try Square,hardware
+1334,Concrete Trowel,hardware
+1335,Float,hardware
+1336,Chalk Line,hardware
+1337,Plumb Bob,hardware
+1338,Crowbar,hardware
+1339,Pickaxe,hardware
+1340,Spade,hardware
+1341,Axe,hardware
+1342,Bolo,hardware
+1343,Machete,hardware
+1344,Sickle,hardware
+1345,Hoe,hardware
+1346,Electrical Wire,hardware
+1347,THHN Wire,hardware
+1348,Romex Wire,hardware
+1349,Flat Cord,hardware
+1350,Lamp Cord,hardware
+1351,Junction Box,hardware
+1352,Utility Box,hardware
+1353,Light Switch,hardware
+1354,Convenience Outlet,hardware
+1355,Socket,hardware
+1356,Male Plug,hardware
+1357,Female Plug,hardware
+1358,Circuit Breaker,hardware
+1359,Fuse,hardware
+1360,Panel Board,hardware
+1361,Wire Connector,hardware
+1362,Wire Nut,hardware
+1363,Cable Clip,hardware
+1364,PVC Conduit,hardware
+1365,Flexible Conduit,hardware
+1366,Conduit Fittings,hardware
+1367,Electrical Box,hardware
+1368,Fluorescent Fixture,hardware
+1369,LED Bulb,hardware
+1370,Light Bulb,hardware
+1371,Bulb Socket,hardware
+1372,Lamp Holder,hardware
+1373,Ballast,hardware
+1374,Starter,hardware
+1375,Doorbell,hardware
+1376,Chime,hardware
+1377,Wooden Door,hardware
+1378,Door Knob,hardware
+1379,Door Lock,hardware
+1380,Deadbolt,hardware
+1381,Padlock,hardware
+1382,Hinges,hardware
+1383,Door Closer,hardware
+1384,Door Stopper,hardware
+1385,Sliding Window,hardware
+1386,Aluminum Window,hardware
+1387,Window Frame,hardware
+1388,Glass Panel,hardware
+1389,Window Lock,hardware
+1390,Mosquito Screen,hardware
+1391,Insect Screen,hardware
+1392,Screen Frame,hardware
+1393,Roofing Sheet,hardware
+1394,Corrugated Roof,hardware
+1395,G.I. Sheet,hardware
+1396,Pre-painted Roof,hardware
+1397,Roof Ridge,hardware
+1398,Gutter,hardware
+1399,Downspout,hardware
+1400,Flashing,hardware
+1401,Roof Insulation,hardware
+1402,Tarpaulin,hardware
+1403,Trapal,hardware
+1404,Steel Matting,hardware
+1405,Steel Grating,hardware
+1406,Welding Rod,hardware
+1407,Angle Bar,hardware
+1408,Channel Bar,hardware
+1409,Flat Bar,hardware
+1410,Square Tube,hardware
+1411,Round Tube,hardware
+1412,C-Channel,hardware
+1413,Steel Plate,hardware
+1414,Metal Sheet,hardware
+1415,Aluminum Sheet,hardware
+1416,Anti-Rust Paint,hardware
+1417,Rust Converter,hardware
+1418,Lubricant,hardware
+1419,WD-40,hardware
+1420,Oil Can,hardware
+1421,Grease,hardware
+1422,Machine Oil,hardware
+1423,Car Shampoo,hardware
+1424,Tire Black,hardware
+1425,Car Wax,hardware
+1426,Aluminum Ladder,hardware
+1427,Folding Ladder,hardware
+1428,Scaffolding,hardware
+1429,Safety Helmet,hardware
+1430,Hard Hat,hardware
+1431,Safety Goggles,hardware
+1432,Working Gloves,hardware
+1433,Safety Shoes,hardware
+1434,Dust Mask,hardware
+1435,Respirator,hardware
+1436,N95 Mask,hardware
+1437,Ear Plugs,hardware
+1438,Safety Vest,hardware
+1439,Nylon Rope,hardware
+1440,Straw Rope,hardware
+1441,Chain,hardware
+1442,Cable Lock,hardware
+1443,Smartphone,electronics
+1444,Cellphone,electronics
+1445,Android Phone,electronics
+1446,iPhone,electronics
+1447,Samsung Galaxy,electronics
+1448,Oppo Phone,electronics
+1449,Vivo Phone,electronics
+1450,Realme Phone,electronics
+1451,Xiaomi Phone,electronics
+1452,Huawei Phone,electronics
+1453,Nokia Phone,electronics
+1454,Phone Charger,electronics
+1455,Fast Charger,electronics
+1456,USB Cable,electronics
+1457,Type-C Cable,electronics
+1458,Lightning Cable,electronics
+1459,Micro USB Cable,electronics
+1460,Power Bank,electronics
+1461,Wireless Charger,electronics
+1462,Phone Case,electronics
+1463,Phone Cover,electronics
+1464,Screen Protector,electronics
+1465,Tempered Glass,electronics
+1466,Phone Holder,electronics
+1467,Selfie Stick,electronics
+1468,Ring Light,electronics
+1469,Wired Earphones,electronics
+1470,Bluetooth Earphones,electronics
+1471,Earbuds,electronics
+1472,Airpods,electronics
+1473,Headphones,electronics
+1474,Headset,electronics
+1475,Gaming Headset,electronics
+1476,Bluetooth Speaker,electronics
+1477,Portable Speaker,electronics
+1478,Soundbar,electronics
+1479,Microphone,electronics
+1480,Karaoke Microphone,electronics
+1481,Webcam,electronics
+1482,Wireless Mouse,electronics
+1483,Wireless Keyboard,electronics
+1484,Mouse Pad,electronics
+1485,USB Hub,electronics
+1486,Flash Drive,electronics
+1487,Memory Card,electronics
+1488,SD Card,electronics
+1489,Micro SD,electronics
+1490,External Hard Drive,electronics
+1491,Hard Disk,electronics
+1492,SSD,electronics
+1493,WiFi Router,electronics
+1494,Modem,electronics
+1495,Range Extender,electronics
+1496,Network Switch,electronics
+1497,Ethernet Cable,electronics
+1498,LAN Cable,electronics
+1499,Smart TV,electronics
+1500,LED TV,electronics
+1501,Television,electronics
+1502,Flat Screen TV,electronics
+1503,Computer Monitor,electronics
+1504,Laptop,electronics
+1505,Desktop Computer,electronics
+1506,Tablet,electronics
+1507,iPad,electronics
+1508,Android Tablet,electronics
+1509,Inkjet Printer,electronics
+1510,Laser Printer,electronics
+1511,Scanner,electronics
+1512,Printer Ink,electronics
+1513,Ink Cartridge,electronics
+1514,Toner Cartridge,electronics
+1515,Photo Paper,electronics
+1516,Bond Paper,electronics
+1517,Sticky Notes,electronics
+1518,Calculator,electronics
+1519,Scientific Calculator,electronics
+1520,Desk Calculator,electronics
+1521,Projector,electronics
+1522,Tripod,electronics
+1523,Camera,electronics
+1524,DSLR Camera,electronics
+1525,Mirrorless Camera,electronics
+1526,Action Camera,electronics
+1527,Camera Lens,electronics
+1528,Camera Bag,electronics
+1529,Memory Card Reader,electronics
+1530,Drone,electronics
+1531,Gimbal,electronics
+1532,Stabilizer,electronics
+1533,Electric Fan,electronics
+1534,Stand Fan,electronics
+1535,Wall Fan,electronics
+1536,Ceiling Fan,electronics
+1537,Desk Fan,electronics
+1538,Industrial Fan,electronics
+1539,Air Conditioner,electronics
+1540,Split Type Aircon,electronics
+1541,Window Type Aircon,electronics
+1542,Portable Aircon,electronics
+1543,Air Cooler,electronics
+1544,Electric Kettle,electronics
+1545,Rice Cooker,electronics
+1546,Electric Rice Cooker,electronics
+1547,Microwave Oven,electronics
+1548,Oven Toaster,electronics
+1549,Toaster,electronics
+1550,Air Fryer,electronics
+1551,Turbo Broiler,electronics
+1552,Blender,electronics
+1553,Food Processor,electronics
+1554,Stand Mixer,electronics
+1555,Hand Mixer,electronics
+1556,Juicer,electronics
+1557,Coffee Maker,electronics
+1558,Espresso Machine,electronics
+1559,Induction Cooker,electronics
+1560,Electric Stove,electronics
+1561,Gas Range,electronics
+1562,Refrigerator,electronics
+1563,Mini Refrigerator,electronics
+1564,Freezer,electronics
+1565,Chest Freezer,electronics
+1566,Washing Machine,electronics
+1567,Twin Tub Washing Machine,electronics
+1568,Dryer,electronics
+1569,Vacuum Cleaner,electronics
+1570,Steam Iron,electronics
+1571,Garment Steamer,electronics
+1572,Water Dispenser,electronics
+1573,Water Heater,electronics
+1574,Electric Shower,electronics
+1575,Sewing Machine,electronics
+1576,Rice Dispenser,electronics
+1577,Food Dehydrator,electronics
+1578,Slow Cooker,electronics
+1579,Pressure Cooker,electronics
+1580,Deep Fryer,electronics
+1581,Electric Griddle,electronics
+1582,Sandwich Maker,electronics
+1583,Waffle Maker,electronics
+1584,Popcorn Maker,electronics
+1585,Ice Maker,electronics
+1586,Battery Charger,electronics
+1587,Power Adapter,electronics
+1588,Voltage Regulator,electronics
+1589,AVR,electronics
+1590,Surge Protector,electronics
+1591,Universal Adapter,electronics
+1592,Travel Adapter,electronics
+1593,Power Converter,electronics
+1594,Power Inverter,electronics
+1595,Solar Panel,electronics
+1596,Solar Light,electronics
+1597,Rechargeable Battery,electronics
+1598,Power Supply,electronics
+1599,Motherboard,electronics
+1600,Graphics Card,electronics
+1601,RAM,electronics
+1602,Memory Module,electronics
+1603,USB Fan,electronics
+1604,LED Strip,electronics
+1605,Christmas Lights,electronics
+1606,Fairy Lights,electronics
+1607,Neon Sign,electronics
+1608,Projector Screen,electronics
+1609,Phone Stand,electronics
+1610,Tablet Stand,electronics
+1611,Laptop Stand,electronics
+1612,Cooling Pad,electronics
+1613,Laptop Bag,electronics
+1614,Laptop Sleeve,electronics
+1615,Hub Adapter,electronics
+1616,Dongle,electronics
+1617,HDMI Cable,electronics
+1618,VGA Cable,electronics
+1619,AV Cable,electronics
+1620,Aux Cable,electronics
+1621,RCA Cable,electronics
+1622,Optical Cable,electronics
+1623,Two Seater Sofa,furniture
+1624,Three Seater Sofa,furniture
+1625,Sofa Bed,furniture
+1626,Sectional Sofa,furniture
+1627,Love Seat,furniture
+1628,Armchair,furniture
+1629,Accent Chair,furniture
+1630,Lounge Chair,furniture
+1631,Recliner,furniture
+1632,Rocking Chair,furniture
+1633,Dining Table,furniture
+1634,Dining Set,furniture
+1635,Center Table,furniture
+1636,Coffee Table,furniture
+1637,Side Table,furniture
+1638,End Table,furniture
+1639,Console Table,furniture
+1640,Study Table,furniture
+1641,Computer Table,furniture
+1642,Office Desk,furniture
+1643,Workstation,furniture
+1644,Standing Desk,furniture
+1645,Folding Table,furniture
+1646,Camping Table,furniture
+1647,Monobloc Table,furniture
+1648,Monobloc Chair,furniture
+1649,Plastic Chair,furniture
+1650,Stackable Chair,furniture
+1651,Bar Stool,furniture
+1652,High Chair,furniture
+1653,Baby Chair,furniture
+1654,Office Chair,furniture
+1655,Swivel Chair,furniture
+1656,Ergonomic Chair,furniture
+1657,Gaming Chair,furniture
+1658,Mesh Chair,furniture
+1659,Executive Chair,furniture
+1660,Stool,furniture
+1661,Bench,furniture
+1662,Wooden Bench,furniture
+1663,Steel Bench,furniture
+1664,Bed Frame,furniture
+1665,Single Bed,furniture
+1666,Double Bed,furniture
+1667,Queen Bed,furniture
+1668,King Bed,furniture
+1669,Bunk Bed,furniture
+1670,Loft Bed,furniture
+1671,Daybed,furniture
+1672,Futon,furniture
+1673,Foam Mattress,furniture
+1674,Spring Mattress,furniture
+1675,Memory Foam Mattress,furniture
+1676,Uratex Mattress,furniture
+1677,Bed Foam,furniture
+1678,Bed Sheet,furniture
+1679,Fitted Sheet,furniture
+1680,Pillow,furniture
+1681,Pillow Case,furniture
+1682,Throw Pillow,furniture
+1683,Bolster,furniture
+1684,Comforter,furniture
+1685,Blanket,furniture
+1686,Duvet,furniture
+1687,Duvet Cover,furniture
+1688,Quilt,furniture
+1689,Bedspread,furniture
+1690,Bed Runner,furniture
+1691,Headboard,furniture
+1692,Bed Rail,furniture
+1693,Bedside Table,furniture
+1694,Nightstand,furniture
+1695,Dresser,furniture
+1696,Vanity Table,furniture
+1697,Wardrobe,furniture
+1698,Cabinet,furniture
+1699,Closet,furniture
+1700,Armoire,furniture
+1701,Locker,furniture
+1702,Filing Cabinet,furniture
+1703,Drawer,furniture
+1704,Chest of Drawers,furniture
+1705,Shoe Cabinet,furniture
+1706,TV Rack,furniture
+1707,TV Stand,furniture
+1708,Media Console,furniture
+1709,Entertainment Unit,furniture
+1710,Bookshelf,furniture
+1711,Bookcase,furniture
+1712,Shelving Unit,furniture
+1713,Wall Shelf,furniture
+1714,Floating Shelf,furniture
+1715,Display Cabinet,furniture
+1716,Curio Cabinet,furniture
+1717,Storage Cabinet,furniture
+1718,Storage Box,furniture
+1719,Storage Ottoman,furniture
+1720,Foldable Cabinet,furniture
+1721,Mobile Cabinet,furniture
+1722,Kitchen Cabinet,furniture
+1723,Pantry Cabinet,furniture
+1724,Bathroom Cabinet,furniture
+1725,Mirror Cabinet,furniture
+1726,Laundry Cabinet,furniture
+1727,Tool Cabinet,furniture
+1728,Filing Box,furniture
+1729,Magazine Rack,furniture
+1730,Coat Rack,furniture
+1731,Hat Rack,furniture
+1732,Wine Rack,furniture
+1733,Plant Stand,furniture
+1734,Plant Rack,furniture
+1735,Drying Rack,furniture
+1736,Hamper Stand,furniture
+1737,Folding Bed,furniture
+1738,Baby Crib,furniture
+1739,Crib,furniture
+1740,Playpen,furniture
+1741,Bassinet,furniture
+1742,Changing Table,furniture
+1743,Kids Bed,furniture
+1744,Study Chair,furniture
+1745,Kids Table,furniture
+1746,Kids Chair,furniture
+1747,Toy Box,furniture
+1748,Bean Bag,furniture
+1749,Floor Mat,furniture
+1750,Area Rug,furniture
+1751,Carpet,furniture
+1752,Umbrella Stand,furniture
+1753,Room Divider,furniture
+1754,Folding Screen,furniture
+1755,Partition,furniture
+1756,Baby Gate,furniture
+1757,Safety Gate,furniture
+1758,Pet Bed,furniture
+1759,Pet House,furniture
+1760,Pet Crate,furniture
+1761,Aquarium Stand,furniture
+1762,Fish Tank,furniture
+1763,Terrarium,furniture
+1764,Water Feature,furniture
+1765,Paracetamol,health
+1766,Biogesic,health
+1767,Tempra,health
+1768,Alaxan,health
+1769,Alaxan FR,health
+1770,Medicol,health
+1771,Advil,health
+1772,Ibuprofen,health
+1773,Mefenamic Acid,health
+1774,Dolfenal,health
+1775,Aspirin,health
+1776,Ponstan,health
+1777,Neozep,health
+1778,Neozep Forte,health
+1779,Bioflu,health
+1780,Decolgen,health
+1781,Sinutab,health
+1782,Cetirizine,health
+1783,Claritin,health
+1784,Zyrtec,health
+1785,Antihistamine,health
+1786,Benadryl,health
+1787,Tuseran,health
+1788,Tuseran Forte,health
+1789,Robitussin,health
+1790,Solmux,health
+1791,Carbocisteine,health
+1792,Lagundi,health
+1793,Ascof,health
+1794,Ambroxol,health
+1795,Mucosolvan,health
+1796,Guaifenesin,health
+1797,Strepsils,health
+1798,Difflam,health
+1799,Betadine Gargle,health
+1800,Bactidol,health
+1801,Amoxicillin,health
+1802,Antibiotic Capsule,health
+1803,Cefalexin,health
+1804,Ciprofloxacin,health
+1805,Azithromycin,health
+1806,Metronidazole,health
+1807,Antacid,health
+1808,Kremil-S,health
+1809,Maalox,health
+1810,Gaviscon,health
+1811,Tums,health
+1812,Omeprazole,health
+1813,Losec,health
+1814,Diatabs,health
+1815,Loperamide,health
+1816,Imodium,health
+1817,Hydrite,health
+1818,Oral Rehydration Salt,health
+1819,Bioflor,health
+1820,Erceflora,health
+1821,Probiotic,health
+1822,Multivitamins,health
+1823,Centrum,health
+1824,Enervon,health
+1825,Enervon-C,health
+1826,Conzace,health
+1827,Berocca,health
+1828,Sangobion,health
+1829,Ferrous Sulfate,health
+1830,Iron Supplement,health
+1831,Folic Acid,health
+1832,Vitamin C,health
+1833,Ascorbic Acid,health
+1834,Fern-C,health
+1835,Poten-Cee,health
+1836,Vitamin B Complex,health
+1837,Neurobion,health
+1838,Vitamin E,health
+1839,Vitamin D,health
+1840,Calcium,health
+1841,Caltrate,health
+1842,Fish Oil,health
+1843,Omega-3,health
+1844,Glucosamine,health
+1845,Liveraid,health
+1846,Essentiale,health
+1847,Silymarin,health
+1848,Losartan,health
+1849,Amlodipine,health
+1850,Metformin,health
+1851,Insulin,health
+1852,Atorvastatin,health
+1853,Simvastatin,health
+1854,Enalapril,health
+1855,Metoprolol,health
+1856,Carvedilol,health
+1857,Furosemide,health
+1858,Aspirin Protect,health
+1859,Clopidogrel,health
+1860,Warfarin,health
+1861,Levothyroxine,health
+1862,Prednisone,health
+1863,Salbutamol,health
+1864,Ventolin,health
+1865,Asthma Inhaler,health
+1866,Nebulizer,health
+1867,Nebule,health
+1868,Saline Solution,health
+1869,Nasal Spray,health
+1870,Eye Drops,health
+1871,Ear Drops,health
+1872,Systane Eye Drops,health
+1873,Contact Lens Solution,health
+1874,Contact Lens,health
+1875,Reading Glasses,health
+1876,Eyeglasses,health
+1877,Band Aid,health
+1878,Bandage,health
+1879,Gauze,health
+1880,Absorbent Cotton,health
+1881,Alcohol Swab,health
+1882,Antiseptic,health
+1883,Betadine,health
+1884,Povidone Iodine,health
+1885,Hydrogen Peroxide,health
+1886,Mercurochrome,health
+1887,Efficascent Oil,health
+1888,Omega Pain Killer,health
+1889,White Flower,health
+1890,Vicks Vaporub,health
+1891,Katinko,health
+1892,Tiger Balm,health
+1893,Liniment,health
+1894,Ointment,health
+1895,Antibiotic Ointment,health
+1896,Burn Ointment,health
+1897,Wound Cream,health
+1898,Fucidin,health
+1899,Thermometer,health
+1900,Digital Thermometer,health
+1901,Blood Pressure Monitor,health
+1902,Nebulizer Machine,health
+1903,Glucometer,health
+1904,Glucose Test Strip,health
+1905,Pulse Oximeter,health
+1906,Weighing Scale,health
+1907,Digital Scale,health
+1908,Hearing Aid,health
+1909,First Aid Kit,health
+1910,Surgical Mask,health
+1911,Disposable Gloves,health
+1912,Syringe,health
+1913,Injection,health
+1914,IV Fluid,health
+1915,Cannula,health
+1916,Urine Bag,health
+1917,Adult Diapers,health
+1918,Bed Pad,health
+1919,Wheelchair,health
+1920,Crutches,health
+1921,Walker,health
+1922,Cane,health
+1923,Compression Sock,health
+1924,Support Brace,health
+1925,Knee Support,health
+1926,Back Support,health
+1927,Cervical Collar,health
+1928,Hot Pack,health
+1929,Cold Pack,health
+1930,Ice Bag,health
+1931,Heating Pad,health
+1932,Reusable Ice Pack,health
+1933,Prenatal Vitamins,health
+1934,Oral Contraceptive,health
+1935,Condom,health
+1936,Pregnancy Test,health
+1937,Ovulation Test,health
+1938,Vicks Inhaler,health
+1939,Herbal Patch,health
+1940,Salonpas,health
+1941,Kool Fever,health
+1942,Fever Patch,health
+1943,Poy-sian,health
+1944,Axe Oil,health
+1945,Eucalyptus Oil,health
+1946,Tea Tree Oil,health
+1947,Essential Oil,health
+1948,Aromatherapy Diffuser,health
+1949,T-shirt,shopping
+1950,Polo Shirt,shopping
+1951,Dress Shirt,shopping
+1952,Blouse,shopping
+1953,Tank Top,shopping
+1954,Sleeveless Top,shopping
+1955,Crop Top,shopping
+1956,Button Down Shirt,shopping
+1957,Flannel Shirt,shopping
+1958,Hoodie,shopping
+1959,Sweatshirt,shopping
+1960,Jacket,shopping
+1961,Denim Jacket,shopping
+1962,Bomber Jacket,shopping
+1963,Windbreaker,shopping
+1964,Raincoat,shopping
+1965,Rain Jacket,shopping
+1966,Poncho,shopping
+1967,Vest,shopping
+1968,Blazer,shopping
+1969,Suit,shopping
+1970,Uniform,shopping
+1971,School Uniform,shopping
+1972,PE Uniform,shopping
+1973,Office Uniform,shopping
+1974,Scrubs,shopping
+1975,Lab Coat,shopping
+1976,Jeans,shopping
+1977,Denim Jeans,shopping
+1978,Skinny Jeans,shopping
+1979,Straight Cut Jeans,shopping
+1980,Ripped Jeans,shopping
+1981,Shorts,shopping
+1982,Denim Shorts,shopping
+1983,Cargo Shorts,shopping
+1984,Jogger Pants,shopping
+1985,Sweatpants,shopping
+1986,Leggings,shopping
+1987,Slacks,shopping
+1988,Dress Pants,shopping
+1989,Chinos,shopping
+1990,Cargo Pants,shopping
+1991,Skirt,shopping
+1992,Mini Skirt,shopping
+1993,Maxi Skirt,shopping
+1994,Pencil Skirt,shopping
+1995,Pleated Skirt,shopping
+1996,Dress,shopping
+1997,Maxi Dress,shopping
+1998,Midi Dress,shopping
+1999,Summer Dress,shopping
+2000,Cocktail Dress,shopping
+2001,Gown,shopping
+2002,Romper,shopping
+2003,Jumpsuit,shopping
+2004,Overalls,shopping
+2005,Sando,shopping
+2006,Pyjamas,shopping
+2007,Pajama Set,shopping
+2008,Sleepwear,shopping
+2009,Nightgown,shopping
+2010,Robe,shopping
+2011,Bathrobe,shopping
+2012,Underwear,shopping
+2013,Boxer Shorts,shopping
+2014,Briefs,shopping
+2015,Panties,shopping
+2016,Bra,shopping
+2017,Sports Bra,shopping
+2018,Socks,shopping
+2019,Ankle Socks,shopping
+2020,Stockings,shopping
+2021,Tights,shopping
+2022,Camisole,shopping
+2023,Undershirt,shopping
+2024,Thermal Wear,shopping
+2025,Swimsuit,shopping
+2026,Bikini,shopping
+2027,Board Shorts,shopping
+2028,Rash Guard,shopping
+2029,Swim Trunks,shopping
+2030,Rubber Shoes,shopping
+2031,Sneakers,shopping
+2032,Running Shoes,shopping
+2033,Basketball Shoes,shopping
+2034,Canvas Shoes,shopping
+2035,Leather Shoes,shopping
+2036,Formal Shoes,shopping
+2037,Loafers,shopping
+2038,Oxfords,shopping
+2039,Boots,shopping
+2040,Rain Boots,shopping
+2041,Sandals,shopping
+2042,Flip Flops,shopping
+2043,Slippers,shopping
+2044,House Slippers,shopping
+2045,Heels,shopping
+2046,Pumps,shopping
+2047,Wedges,shopping
+2048,Flats,shopping
+2049,Ballet Flats,shopping
+2050,Booties,shopping
+2051,Crocs,shopping
+2052,Espadrilles,shopping
+2053,School Shoes,shopping
+2054,Steel Toe Shoes,shopping
+2055,Bag,shopping
+2056,Backpack,shopping
+2057,School Bag,shopping
+2058,Sling Bag,shopping
+2059,Crossbody Bag,shopping
+2060,Shoulder Bag,shopping
+2061,Tote Bag,shopping
+2062,Handbag,shopping
+2063,Purse,shopping
+2064,Wallet,shopping
+2065,Coin Purse,shopping
+2066,Clutch,shopping
+2067,Pouch,shopping
+2068,Travel Bag,shopping
+2069,Duffle Bag,shopping
+2070,Luggage,shopping
+2071,Suitcase,shopping
+2072,Trolley Bag,shopping
+2073,Gym Bag,shopping
+2074,Drawstring Bag,shopping
+2075,Eco Bag,shopping
+2076,Reusable Bag,shopping
+2077,Leather Belt,shopping
+2078,Suspenders,shopping
+2079,Buckle,shopping
+2080,Scarf,shopping
+2081,Shawl,shopping
+2082,Bandana,shopping
+2083,Baseball Cap,shopping
+2084,Bucket Hat,shopping
+2085,Beanie,shopping
+2086,Bonnet,shopping
+2087,Sun Hat,shopping
+2088,Fedora,shopping
+2089,Beret,shopping
+2090,Helmet,shopping
+2091,Folding Umbrella,shopping
+2092,Sunglasses,shopping
+2093,Goggles,shopping
+2094,Wristwatch,shopping
+2095,Smartwatch,shopping
+2096,Watch Strap,shopping
+2097,Bracelet,shopping
+2098,Bangle,shopping
+2099,Necklace,shopping
+2100,Pendant,shopping
+2101,Earrings,shopping
+2102,Ring,shopping
+2103,Anklet,shopping
+2104,Brooch,shopping
+2105,Cufflinks,shopping
+2106,Jewelry Set,shopping
+2107,Scrunchy,shopping
+2108,Headband,shopping
+2109,Doll,shopping
+2110,Barbie Doll,shopping
+2111,Action Figure,shopping
+2112,Toy Car,shopping
+2113,Toy Truck,shopping
+2114,Lego Blocks,shopping
+2115,Building Blocks,shopping
+2116,Puzzle,shopping
+2117,Board Game,shopping
+2118,Chess Set,shopping
+2119,Rubik's Cube,shopping
+2120,Yo-yo,shopping
+2121,Spinning Top,shopping
+2122,Marbles,shopping
+2123,Jackstone,shopping
+2124,Kite,shopping
+2125,Basketball,shopping
+2126,Soccer Ball,shopping
+2127,Volleyball,shopping
+2128,Football,shopping
+2129,Badminton Racket,shopping
+2130,Tennis Racket,shopping
+2131,Ping Pong Paddle,shopping
+2132,Jump Rope,shopping
+2133,Hula Hoop,shopping
+2134,Frisbee,shopping
+2135,Water Gun,shopping
+2136,Toy Gun,shopping
+2137,Toy Blaster,shopping
+2138,Stuffed Toy,shopping
+2139,Teddy Bear,shopping
+2140,Plush Toy,shopping
+2141,Toy Train,shopping
+2142,Toy Piano,shopping
+2143,Toy Guitar,shopping
+2144,Toy Kitchen,shopping
+2145,Play Dough,shopping
+2146,Slime,shopping
+2147,Bubble Wand,shopping
+2148,Playhouse,shopping
+2149,Toy Robot,shopping
+2150,RC Car,shopping
+2151,Drone Toy,shopping
+2152,Fidget Toy,shopping
+2153,Playing Cards,shopping
+2154,Uno Cards,shopping
+2155,Notebook,shopping
+2156,Pad Paper,shopping
+2157,Intermediate Pad,shopping
+2158,Yellow Pad,shopping
+2159,Ballpoint Pen,shopping
+2160,Gel Pen,shopping
+2161,Fountain Pen,shopping
+2162,Pencil,shopping
+2163,Pencil Case,shopping
+2164,Mechanical Pencil,shopping
+2165,Eraser,shopping
+2166,Sharpener,shopping
+2167,Ruler,shopping
+2168,Protractor,shopping
+2169,Compass,shopping
+2170,Crayon,shopping
+2171,Coloring Book,shopping
+2172,Watercolor,shopping
+2173,Paint Set,shopping
+2174,Marker,shopping
+2175,Highlighter,shopping
+2176,Correction Tape,shopping
+2177,Correction Fluid,shopping
+2178,Stapler,shopping
+2179,Staple Wire,shopping
+2180,Binder,shopping
+2181,Folder,shopping
+2182,Envelope,shopping
+2183,Expanding Envelope,shopping
+2184,Clipboard,shopping
+2185,Whiteboard,shopping
+2186,Chalk,shopping
+2187,Chalkboard,shopping
+2188,Glue Stick,shopping
+2189,Art Paper,shopping
+2190,Construction Paper,shopping
+2191,Cardboard,shopping
+2192,Illustration Board,shopping
+2193,Cartolina,shopping
+2194,Manila Paper,shopping
+2195,Graph Paper,shopping
+2196,Tracing Paper,shopping
+2197,Sticker,shopping
+2198,Name Tag,shopping
+2199,ID Lace,shopping
+2200,School ID,shopping
+2201,Water Bottle,shopping
+2202,Pencil Box,shopping
+2203,Photo Frame,shopping
+2204,Picture Frame,shopping
+2205,Wall Clock,shopping
+2206,Alarm Clock,shopping
+2207,Desk Clock,shopping
+2208,Wall Art,shopping
+2209,Poster,shopping
+2210,Painting,shopping
+2211,Flower Vase,shopping
+2212,Figurine,shopping
+2213,Ornament,shopping
+2214,Wind Chime,shopping
+2215,Candle Holder,shopping
+2216,Lantern,shopping
+2217,String Lights,shopping
+2218,Decorative Light,shopping
+2219,Night Light,shopping
+2220,Mirror,shopping
+2221,Full Length Mirror,shopping
+2222,Wall Mirror,shopping
+2223,Cork Board,shopping
+2224,Bulletin Board,shopping
+2225,Pin Board,shopping
+2226,Fridge Magnet,shopping
+2227,Keychain,shopping
+2228,Key Holder,shopping
+2229,Wall Hook,shopping
+2230,Coasters,shopping
+2231,Placemat,shopping
+2232,Table Runner,shopping
+2233,Tablecloth,shopping
+2234,Curtain Tie,shopping
+2235,Curtain Rod,shopping
+2236,Wallpaper,shopping
+2237,Wall Sticker,shopping
+2238,Wall Decal,shopping
+2239,Pet Food,shopping
+2240,Dog Food,shopping
+2241,Cat Food,shopping
+2242,Pedigree Dog Food,shopping
+2243,Whiskas Cat Food,shopping
+2244,Pet Treats,shopping
+2245,Dog Treats,shopping
+2246,Cat Treats,shopping
+2247,Dog Collar,shopping
+2248,Cat Collar,shopping
+2249,Leash,shopping
+2250,Harness,shopping
+2251,Pet Shampoo,shopping
+2252,Pet Soap,shopping
+2253,Litter Box,shopping
+2254,Cat Litter,shopping
+2255,Pet Bowl,shopping
+2256,Pet Toy,shopping
+2257,Pet Cage,shopping
+2258,Bird Cage,shopping
+2259,Fish Food,shopping
+2260,Pet Vitamins,shopping
+2261,Gents Haircut,services
+2262,Ladies Haircut,services
+2263,Kids Haircut,services
+2264,Barbershop,services
+2265,Salon Service,services
+2266,Hair Rebond,services
+2267,Hair Relax,services
+2268,Hair Color Service,services
+2269,Hair Dye Service,services
+2270,Hair Treatment,services
+2271,Hair Wash,services
+2272,Blow Dry,services
+2273,Hair Styling,services
+2274,Hair Perm,services
+2275,Hair Extensions,services
+2276,Manicure,services
+2277,Pedicure,services
+2278,Mani-Pedi,services
+2279,Nail Art,services
+2280,Foot Spa,services
+2281,Facial Treatment,services
+2282,Diamond Peel,services
+2283,Body Massage,services
+2284,Full Body Massage,services
+2285,Foot Massage,services
+2286,Thai Massage,services
+2287,Shiatsu Massage,services
+2288,Hot Stone Massage,services
+2289,Spa Package,services
+2290,Body Scrub,services
+2291,Body Wrap,services
+2292,Waxing,services
+2293,Threading,services
+2294,Eyebrow Threading,services
+2295,Eyebrow Wax,services
+2296,Eyelash Extension,services
+2297,Lash Lift,services
+2298,Makeup Service,services
+2299,Bridal Makeup,services
+2300,Hair and Makeup,services
+2301,Laundry Service,services
+2302,Wash Dry Fold,services
+2303,Dry Cleaning,services
+2304,Press Only,services
+2305,Ironing Service,services
+2306,Stain Removal,services
+2307,Shoe Repair,services
+2308,Shoe Cleaning,services
+2309,Shoe Polish Service,services
+2310,Bag Repair,services
+2311,Tailoring,services
+2312,Alteration,services
+2313,Dressmaking,services
+2314,Pants Alteration,services
+2315,Zipper Replacement,services
+2316,Sewing Service,services
+2317,Embroidery,services
+2318,Silkscreen Printing,services
+2319,T-shirt Printing,services
+2320,Tarpaulin Printing,services
+2321,Photo Printing,services
+2322,Document Printing,services
+2323,Xerox,services
+2324,Photocopy,services
+2325,Scanning,services
+2326,Laminating,services
+2327,Book Binding,services
+2328,Computer Printing,services
+2329,ID Printing,services
+2330,Passport Photo,services
+2331,Photo Studio,services
+2332,Photography,services
+2333,Videography,services
+2334,Video Coverage,services
+2335,Photo Editing,services
+2336,Cellphone Repair,services
+2337,Phone Repair,services
+2338,Laptop Repair,services
+2339,Computer Repair,services
+2340,TV Repair,services
+2341,Appliance Repair,services
+2342,Aircon Repair,services
+2343,Aircon Cleaning,services
+2344,Aircon Installation,services
+2345,Refrigerator Repair,services
+2346,Washing Machine Repair,services
+2347,Plumbing Service,services
+2348,Electrical Service,services
+2349,Carpentry Service,services
+2350,Welding Service,services
+2351,Painting Service,services
+2352,House Cleaning,services
+2353,Deep Cleaning,services
+2354,Pest Control,services
+2355,Fumigation,services
+2356,Termite Control,services
+2357,General Cleaning,services
+2358,Disinfection Service,services
+2359,Delivery Service,services
+2360,Courier Service,services
+2361,Food Delivery,services
+2362,Pabili Service,services
+2363,Errand Service,services
+2364,Moving Service,services
+2365,Trucking Service,services
+2366,Hauling,services
+2367,Towing,services
+2368,Car Wash,services
+2369,Car Detailing,services
+2370,Change Oil,services
+2371,Vulcanizing,services
+2372,Tire Repair,services
+2373,Car Repair,services
+2374,Auto Repair,services
+2375,Motorcycle Repair,services
+2376,PMS Service,services
+2377,Tune Up,services
+2378,Wheel Alignment,services
+2379,Cellphone Load,services
+2380,Prepaid Load,services
+2381,E-load,services
+2382,Globe Load,services
+2383,Smart Load,services
+2384,Sun Load,services
+2385,TNT Load,services
+2386,TM Load,services
+2387,GOMO Load,services
+2388,DITO Load,services
+2389,Data Promo,services
+2390,Mobile Data,services
+2391,Unli Data,services
+2392,Wifi Load,services
+2393,Internet Load,services
+2394,Cable TV Subscription,services
+2395,Cignal Subscription,services
+2396,Sky Cable,services
+2397,Internet Subscription,services
+2398,Converge ICT,services
+2399,PLDT Fibr,services
+2400,Globe Broadband,services
+2401,DSL Internet,services
+2402,Postpaid Plan,services
+2403,Prepaid Wifi,services
+2404,Pocket Wifi,services
+2405,Game Load,services
+2406,Mobile Legends Diamonds,services
+2407,Roblox Credits,services
+2408,Steam Wallet,services
+2409,Google Play Card,services
+2410,iTunes Card,services
+2411,Netflix Subscription,services
+2412,Spotify Subscription,services
+2413,Disney Plus,services
+2414,YouTube Premium,services
+2415,Stream Subscription,services
+2416,Electric Bill,services
+2417,Meralco Bill,services
+2418,Water Bill,services
+2419,Maynilad Bill,services
+2420,Manila Water Bill,services
+2421,Internet Bill,services
+2422,Phone Bill,services
+2423,Credit Card Payment,services
+2424,Loan Payment,services
+2425,SSS Contribution,services
+2426,Pag-IBIG Contribution,services
+2427,PhilHealth Contribution,services
+2428,Tax Payment,services
+2429,BIR Payment,services
+2430,Tuition Fee,services
+2431,School Fee,services
+2432,Association Dues,services
+2433,Condo Dues,services
+2434,HOA Dues,services
+2435,House Rent,services
+2436,Office Rent,services
+2437,Parking Fee,services
+2438,Toll Fee,services
+2439,RFID Load,services
+2440,Easytrip,services
+2441,Autosweep,services
+2442,Insurance Premium,services
+2443,Health Insurance,services
+2444,Car Insurance,services
+2445,Life Insurance,services
+2446,Funeral Service,services
+2447,Cremation Service,services
+2448,Notary Service,services
+2449,Legal Service,services
+2450,Accounting Service,services
+2451,Taxi Fare,services
+2452,Grab Ride,services
+2453,Angkas,services
+2454,Joyride,services
+2455,Tricycle Fare,services
+2456,Jeepney Fare,services
+2457,Bus Fare,services
+2458,MRT Fare,services
+2459,LRT Fare,services
+2460,PNR Fare,services
+2461,Ferry Fare,services
+2462,Boat Fare,services
+2463,Airfare,services
+2464,Plane Ticket,services
+2465,Hotel Booking,services
+2466,Resort Fee,services
+2467,Entrance Fee,services
+2468,Movie Ticket,services
+2469,Cinema,services
+2470,Concert Ticket,services
+2471,Event Ticket,services
+2472,Theme Park,services
+2473,Museum Fee,services
+2474,Gym Membership,services
+2475,Fitness Membership,services
+2476,Yoga Class,services
+2477,Zumba Class,services
+2478,Dance Class,services
+2479,Swimming Lesson,services
+2480,Tutorial Service,services
+2481,Review Center,services
+2482,Driving School,services
+2483,Short Course,services
+2484,Seminar Fee,services
+2485,Workshop Fee,services
+2486,Church Offering,services
+2487,Donation,services
+2488,Bank Fee,services
+2489,Service Charge,services
+2490,Remittance Fee,services
+2491,Money Transfer,services
+2492,Pawning Service,services
+2493,Pawnshop Service,services
+2494,Money Changer,services
+2495,Currency Exchange,services
+2496,ATM Fee,services
+2497,Withdrawal Fee,services
