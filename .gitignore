@@ -6,3 +6,6 @@ DerivedData/
 *.xcuserstate
 xcuserdata/
 Training/expanded.csv
+Training/experiments.swift
+Training/confidence_eval.swift
+Training/verify_classifier.swift
