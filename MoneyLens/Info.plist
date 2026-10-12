@@ -20,6 +20,8 @@
 	<string>1</string>
 	<key>NSCameraUsageDescription</key>
 	<string>Take a photo of a receipt to scan its items.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Import a receipt photo from your library to scan its items.</string>
 	<key>UIAppFonts</key>
 	<array>
 		<string>Jost[wght].ttf</string>
