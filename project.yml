@@ -20,6 +20,7 @@ targets:
       path: MoneyLens/Info.plist
       properties:
         UILaunchStoryboardName: LaunchScreen
+        NSCameraUsageDescription: Take a photo of a receipt to scan its items.
         UIAppFonts:
           - Jost[wght].ttf
     scheme:
