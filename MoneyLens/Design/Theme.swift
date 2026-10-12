@@ -9,12 +9,18 @@ enum Theme {
     }
     
     static func space(_ multiplier: Int) -> CGFloat {
-        let values: [CGFloat] = [8, 16, 24, 32]
-        let index = multiplier - 1
-        if index >= 0 && index < values.count {
-            return values[index]
+        switch multiplier {
+        case 1:
+            return 8
+        case 2:
+            return 16
+        case 3:
+            return 24
+        case 4:
+            return 32
+        default:
+            preconditionFailure("Theme.space only exposes 8/16/24/32 for multipliers 1-4")
         }
-        return CGFloat(multiplier) * 8.0
     }
     
     static let radius: CGFloat = 10
