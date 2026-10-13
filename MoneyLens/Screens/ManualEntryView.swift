@@ -13,6 +13,7 @@ struct ManualReceiptDraft {
     var date: Date = .now
     var currencyCode: String = AppSettings.shared.defaultCurrencyCode
     var totalText: String = ""
+    var category: Category?
     var lines: [DraftLine] = []
 
     var total: Decimal? {
@@ -36,21 +37,24 @@ struct ManualReceiptDraft {
     }
 
     func makeReceipt(imageFilename: String?) -> Receipt {
-        Receipt(
+        let items = lines
+            .filter { $0.name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty == false }
+            .map { line in
+                LineItem(
+                    name: line.name.trimmingCharacters(in: .whitespacesAndNewlines),
+                    quantity: Money.parse(line.quantityText, currency: currencyCode) ?? 1,
+                    unitPrice: Money.parse(line.unitPriceText, currency: currencyCode) ?? 0
+                )
+            }
+        return Receipt(
             date: date,
             merchant: merchant.trimmingCharacters(in: .whitespacesAndNewlines),
             total: total ?? 0,
             currencyCode: currencyCode,
+            // A receipt-level category applies only to non-itemized receipts.
+            receiptCategory: items.isEmpty ? category : nil,
             imageFilename: imageFilename,
-            lineItems: lines
-                .filter { $0.name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty == false }
-                .map { line in
-                    LineItem(
-                        name: line.name.trimmingCharacters(in: .whitespacesAndNewlines),
-                        quantity: Money.parse(line.quantityText, currency: currencyCode) ?? 1,
-                        unitPrice: Money.parse(line.unitPriceText, currency: currencyCode) ?? 0
-                    )
-                }
+            lineItems: items
         )
     }
 }
@@ -111,6 +115,10 @@ struct ManualEntryView: View {
                     .padding(.horizontal, Theme.space(1))
                     .background(Theme.color.base)
                     .cornerRadius(Theme.radius)
+            }
+
+            Section("Category") {
+                CategoryPicker(selectedCategory: $draft.category)
             }
 
             Section("Line Items") {

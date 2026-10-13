@@ -111,7 +111,8 @@ struct ReviewView: View {
                 }
             }
             
-            if let mismatch = MoneyRules.mismatch(lineSum: lineSum, printedTotal: receipt.total, tolerance: 0.01) {
+            if !receipt.lineItems.isEmpty,
+               let mismatch = MoneyRules.mismatch(lineSum: lineSum, printedTotal: receipt.total, tolerance: 0.01) {
                 Section {
                     Text("Lines add to \(formatDecimal(lineSum)), receipt says \(formatDecimal(receipt.total)) — fix?")
                         .font(Jost.body(size: 17))
@@ -152,28 +153,22 @@ struct ReviewView: View {
     }
     
     private func handleCategoryChange(item: LineItem, oldCategory: Category?, newCategory: Category?) {
+        guard let newCategory,
+              !item.name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return }
+        let categories = (try? context.fetch(FetchDescriptor<Category>())) ?? []
         let classifier = ClassifierService(
             classifier: CoreMLItemClassifier.loadFromBundle() ?? FallbackItemClassifier(),
-            overrides: []
+            overrides: [],
+            categories: categories
         )
-        let classified = classifier.category(for: item.name)
-        let newBuiltInID = newCategory?.builtInID
-        let oldBuiltInID = oldCategory?.builtInID
-        
-        // Record override if category changed from classifier suggestion
-        if item.name.isEmpty == false {
-            if let newCat = newCategory {
-                // If it's different from what classifier would suggest, record override
-                let classifierCategory = Category(builtInID: classified) ?? Category(id: classified.rawValue, name: classified.displayName, isBuiltIn: true)
-                if newCat.builtInID != classified || (newCat.isBuiltIn && classifierCategory.builtInID != classified) {
-                    OverrideStore.record(name: item.name, category: newCat, into: context)
-                    overrideMessage = "Remembered: \(item.name) → \(newCat.name)"
-                    showOverrideConfirmation = true
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
-                        showOverrideConfirmation = false
-                    }
-                }
-            }
+        // Record an override only when the choice differs from the classifier's
+        // own answer (the built-in fallback for an unmapped item is `other`).
+        guard classifier.category(for: item.name)?.persistentModelID != newCategory.persistentModelID else { return }
+        OverrideStore.record(name: item.name, category: newCategory, into: context)
+        overrideMessage = "Remembered: \(item.name) → \(newCategory.name)"
+        showOverrideConfirmation = true
+        DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
+            showOverrideConfirmation = false
         }
     }
 }
@@ -189,15 +184,6 @@ struct CategoryPicker: View {
                     selectedCategory = category
                 }) {
                     Text(category.name)
-                }
-            }
-            if categories.isEmpty {
-                ForEach(SeedCategories.make()) { category in
-                    Button(action: {
-                        selectedCategory = category
-                    }) {
-                        Text(category.name)
-                    }
                 }
             }
         } label: {
@@ -240,7 +226,7 @@ struct LineItemEditor: View {
                     }
                     TextField("Qty", text: Binding(
                         get: { formatDecimal(item.quantity) },
-                        set: { item.quantity = Money.parse($0, currency: "USD") ?? item.quantity }
+                        set: { item.quantity = Money.parse($0, currency: item.receipt?.currencyCode ?? AppSettings.shared.defaultCurrencyCode) ?? item.quantity }
                     ))
                     .font(Jost.body(size: 17))
                     .keyboardType(.decimalPad)
@@ -259,7 +245,7 @@ struct LineItemEditor: View {
                     }
                     TextField("Unit Price", text: Binding(
                         get: { formatDecimal(item.unitPrice) },
-                        set: { item.unitPrice = Money.parse($0, currency: "USD") ?? item.unitPrice }
+                        set: { item.unitPrice = Money.parse($0, currency: item.receipt?.currencyCode ?? AppSettings.shared.defaultCurrencyCode) ?? item.unitPrice }
                     ))
                     .font(Jost.body(size: 17))
                     .keyboardType(.decimalPad)
@@ -300,11 +286,5 @@ struct LineItemEditor: View {
         formatter.maximumFractionDigits = 2
         formatter.minimumFractionDigits = 0
         return formatter.string(from: value as NSDecimalNumber) ?? "0"
-    }
-}
-
-extension Category {
-    convenience init?(builtInID: CategoryID) {
-        self.init(id: builtInID.rawValue, name: builtInID.displayName, isBuiltIn: true, order: CategoryID.allCases.firstIndex(of: builtInID) ?? 0)
     }
 }

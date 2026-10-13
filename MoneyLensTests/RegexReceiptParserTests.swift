@@ -15,6 +15,7 @@ final class RegexReceiptParserTests: XCTestCase {
 
         let receipt = try parser.parse(lines: lines)
 
+        XCTAssertEqual(receipt.merchant, "GROCERY MART")
         XCTAssertEqual(receipt.total, Decimal(300))
         XCTAssertEqual(receipt.lines.count, 3)
 
@@ -48,7 +49,7 @@ final class RegexReceiptParserTests: XCTestCase {
         XCTAssertEqual(receipt.lines[0].unitPrice, Decimal(string: "50.00"))
     }
 
-    func testNonItemizedProducesSingleOtherLineWithTotal() throws {
+    func testNonItemizedYieldsReceiptTotalZeroLinesAndMerchant() throws {
         let lines = [
             "ACME REPAIR SHOP",
             "Service fee 500.00",
@@ -58,10 +59,8 @@ final class RegexReceiptParserTests: XCTestCase {
         let receipt = try parser.parse(lines: lines)
 
         XCTAssertEqual(receipt.total, Decimal(500))
-        XCTAssertEqual(receipt.lines.count, 1)
-        XCTAssertEqual(receipt.lines[0].name, "other")
-        XCTAssertEqual(receipt.lines[0].quantity, Decimal(1))
-        XCTAssertEqual(receipt.lines[0].unitPrice, Decimal(500))
+        XCTAssertEqual(receipt.merchant, "ACME REPAIR SHOP")
+        XCTAssertTrue(receipt.lines.isEmpty)
     }
 
     func testFiltersVatSubtotalCashChangeLines() throws {

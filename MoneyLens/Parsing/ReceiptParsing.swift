@@ -5,6 +5,7 @@ protocol ReceiptParsing {
 }
 
 struct ParsedReceipt {
+    let merchant: String?
     let lines: [ParsedLineItem]
     let total: Decimal?
 }
@@ -24,18 +25,33 @@ struct RegexReceiptParser: ReceiptParsing {
 
     func parse(lines: [String]) throws -> ParsedReceipt {
         let total = detectTotal(in: lines)
+        let merchant = detectMerchant(in: lines)
         let candidates = lines.filter(isCandidate)
 
         if candidates.count > 2 {
-            return ParsedReceipt(lines: candidates.compactMap(parseItem), total: total)
+            return ParsedReceipt(
+                merchant: merchant,
+                lines: candidates.compactMap(parseItem),
+                total: total
+            )
         }
 
-        // Non-itemized: one opaque charge for the whole receipt. No total means
-        // nothing trustworthy to record, so surface nil rather than fabricate.
-        if let total {
-            return ParsedReceipt(lines: [ParsedLineItem(name: "other", quantity: 1, unitPrice: total)], total: total)
+        // Non-itemized (labor, hospital, services): one receipt-level category
+        // and total, zero line items. The category is assigned after parsing.
+        return ParsedReceipt(merchant: merchant, lines: [], total: total)
+    }
+
+    private func detectMerchant(in lines: [String]) -> String? {
+        for raw in lines {
+            let line = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+            guard line.rangeOfCharacter(from: .letters) != nil else { continue }
+            let lower = line.lowercased()
+            guard !Self.excluded.contains(where: { lower.contains($0) }),
+                  !lower.contains("total"), !lower.contains("amount due"),
+                  lastAmount(in: line) == nil else { continue }
+            return line
         }
-        return ParsedReceipt(lines: [], total: nil)
+        return nil
     }
 
     private func detectTotal(in lines: [String]) -> Decimal? {

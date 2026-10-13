@@ -30,22 +30,15 @@ struct DashboardView: View {
         }
     }
 
-    private var totalSpent: Decimal {
-        filteredReceipts.reduce(0) { $0 + MoneyRules.dashboardTotal($1) }
+    private var totalsByCurrency: [CurrencyTotal] {
+        let totals = DashboardStats.totalsByCurrency(filteredReceipts)
+        return totals.isEmpty
+            ? [CurrencyTotal(currency: AppSettings.shared.defaultCurrencyCode, total: 0)]
+            : totals
     }
 
     private var categoryTotals: [CategoryTotal] {
-        let grouped = Dictionary(grouping: filteredReceipts) { $0.receiptCategory }
-        return grouped.compactMap { category, receipts in
-            let total = receipts.reduce(0) { $0 + MoneyRules.dashboardTotal($1) }
-            if total == 0 && category == nil { return nil }
-            return CategoryTotal(
-                category: category,
-                total: total,
-                count: receipts.count
-            )
-        }
-        .sorted { $0.total > $1.total }
+        DashboardStats.categoryTotals(filteredReceipts)
     }
 
     private var recentReceipts: [Receipt] {
@@ -79,10 +72,12 @@ struct DashboardView: View {
                         .font(Jost.body(size: 17))
                         .foregroundColor(Theme.color.ink)
 
-                    Text(Money.format(totalSpent, currencyCode: AppSettings.shared.defaultCurrencyCode))
-                        .font(Jost.title(size: 34))
-                        .foregroundColor(Theme.color.ink)
-                        .accessibilityLabel("Total spent " + Money.format(totalSpent, currencyCode: AppSettings.shared.defaultCurrencyCode))
+                    ForEach(totalsByCurrency) { entry in
+                        Text(Money.format(entry.total, currencyCode: entry.currency))
+                            .font(Jost.title(size: 34))
+                            .foregroundColor(Theme.color.ink)
+                            .accessibilityLabel("Total spent " + Money.format(entry.total, currencyCode: entry.currency))
+                    }
 
                     if !receipts.isEmpty {
                         Button("Add manually", action: { showManualEntry = true })
@@ -106,7 +101,7 @@ struct DashboardView: View {
                                     .foregroundColor(Theme.color.ink)
                                     .lineLimit(1)
                                 Spacer()
-                                Text(Money.format(item.total, currencyCode: AppSettings.shared.defaultCurrencyCode))
+                                Text(Money.format(item.total, currencyCode: item.currency))
                                     .font(Jost.body(size: 17))
                                     .foregroundColor(Theme.color.ink)
                             }
@@ -220,16 +215,5 @@ struct DashboardView: View {
                 )
                 .accessibilityHidden(true)
         }
-    }
-}
-
-struct CategoryTotal: Identifiable {
-    let id = UUID()
-    let category: Category?
-    let total: Decimal
-    let count: Int
-
-    var categoryName: String {
-        category?.name ?? "Uncategorized"
     }
 }

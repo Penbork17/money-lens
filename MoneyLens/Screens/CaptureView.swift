@@ -81,7 +81,7 @@ struct CaptureView: View {
                 ReviewView(receipt: receipt)
             }
         }
-        .sheet(isPresented: $showRecovery) {
+        .sheet(isPresented: $showRecovery, onDismiss: discardRecoveryImageIfUnused) {
             ManualEntryView(
                 isRecovery: true,
                 onRetake: { showRecovery = false },
@@ -191,21 +191,32 @@ struct CaptureView: View {
                 let lines = try await recognizer.recognizeText(in: cgImage)
                 let currency = AppSettings.shared.defaultCurrencyCode
                 let parsed = try RegexReceiptParser(currencyCode: currency).parse(lines: lines)
-                let filename = "\(UUID().uuidString).jpg"
-                try imageStore.save(image, filename: filename)
 
-                let receipt = makeReceipt(from: parsed, rawText: lines.joined(separator: "\n"), imageFilename: filename, currencyCode: currency)
+                let filename = "\(UUID().uuidString).jpg"
+                try imageStore.save(UIImage(cgImage: cgImage), filename: filename)
+
+                // Never record money we could not read. Hold the image for
+                // recovery, but persist no receipt until the parse yields a total.
+                guard let total = parsed.total else {
+                    recoveryImageFilename = filename
+                    status = .idle
+                    showRecovery = true
+                    return
+                }
+
+                let receipt = makeReceipt(
+                    from: parsed,
+                    total: total,
+                    rawText: lines.joined(separator: "\n"),
+                    imageFilename: filename,
+                    currencyCode: currency
+                )
                 context.insert(receipt)
                 try context.save()
 
                 status = .idle
-                if parsed.total == nil {
-                    recoveryImageFilename = filename
-                    showRecovery = true
-                } else {
-                    reviewReceipt = receipt
-                    showReview = true
-                }
+                reviewReceipt = receipt
+                showReview = true
             } catch is CapturePipelineError {
                 errorMessage = "Could not read that image. Try again or use a receipt with clear text."
                 status = .failed
@@ -216,26 +227,42 @@ struct CaptureView: View {
         }
     }
 
-    private func makeReceipt(from parsed: ParsedReceipt, rawText: String, imageFilename: String, currencyCode: String) -> Receipt {
+    private func discardRecoveryImageIfUnused() {
+        guard let filename = recoveryImageFilename else { return }
+        defer { recoveryImageFilename = nil }
+        let referenced = ((try? context.fetch(FetchDescriptor<Receipt>())) ?? [])
+            .contains { $0.imageFilename == filename }
+        if !referenced {
+            try? imageStore.delete(filename: filename)
+        }
+    }
+
+    private func makeReceipt(from parsed: ParsedReceipt, total: Decimal, rawText: String, imageFilename: String, currencyCode: String) -> Receipt {
         let overrides = (try? context.fetch(FetchDescriptor<Override>())) ?? []
+        let categories = (try? context.fetch(FetchDescriptor<Category>())) ?? []
         let classifier = ClassifierService(
             classifier: CoreMLItemClassifier.loadFromBundle() ?? FallbackItemClassifier(),
-            overrides: overrides
+            overrides: overrides,
+            categories: categories
         )
-        let categories = (try? context.fetch(FetchDescriptor<Category>())) ?? []
-        let lineItems = parsed.lines.compactMap { line -> LineItem? in
-            let category = categories.first(where: { $0.builtInID == classifier.category(for: line.name) })
-            return LineItem(
+        let lineItems = parsed.lines.map { line in
+            LineItem(
                 name: line.name,
                 quantity: line.quantity,
                 unitPrice: line.unitPrice,
-                category: category
+                category: classifier.category(for: line.name)
             )
         }
+        // Non-itemized receipts carry one receipt-level category; itemized ones
+        // derive their dashboard totals from line-item categories.
+        let receiptCategory = lineItems.isEmpty
+            ? parsed.merchant.flatMap { classifier.category(for: $0) }
+            : nil
         return Receipt(
-            merchant: "",
-            total: parsed.total ?? 0,
+            merchant: parsed.merchant ?? "",
+            total: total,
             currencyCode: currencyCode,
+            receiptCategory: receiptCategory,
             imageFilename: imageFilename,
             rawText: rawText,
             lineItems: lineItems

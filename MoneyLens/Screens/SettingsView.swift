@@ -81,8 +81,9 @@ struct SettingsView: View {
 
             Section("Categories") {
                 ForEach(categories) { category in
+                    @Bindable var category = category
                     HStack {
-                        Text(category.name)
+                        TextField("Name", text: $category.name)
                             .font(Jost.body(size: 17))
                             .foregroundColor(Theme.color.ink)
                         Spacer()
