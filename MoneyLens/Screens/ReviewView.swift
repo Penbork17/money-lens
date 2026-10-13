@@ -130,6 +130,7 @@ struct ReviewView: View {
         .background(Theme.color.base)
         .scrollContentBackground(.hidden)
         .keyboardSafe()
+        .navigationTitle("Review")
     }
     
     private var lineSum: Decimal {
@@ -203,7 +204,7 @@ struct CategoryPicker: View {
             HStack {
                 Text(selectedCategory?.name ?? "Select Category")
                     .font(Jost.body(size: 17))
-                    .foregroundColor(selectedCategory == nil ? Theme.color.ink.opacity(0.5) : Theme.color.ink)
+                    .foregroundColor(selectedCategory == nil ? Theme.color.secondary : Theme.color.ink)
                 Spacer()
                 Image(systemName: "chevron.down")
                     .foregroundColor(Theme.color.ink.opacity(0.5))

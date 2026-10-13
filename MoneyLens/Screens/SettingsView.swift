@@ -35,7 +35,7 @@ struct SettingsView: View {
                 }
                 Text("Applies to new receipts only.")
                     .font(Jost.body(size: 17))
-                    .foregroundColor(Theme.color.ink.opacity(0.7))
+                    .foregroundColor(Theme.color.secondary)
             }
 
             Section("Image History") {
@@ -56,7 +56,7 @@ struct SettingsView: View {
                 if overrides.isEmpty {
                     Text("None yet. Categories you change in Review are remembered here and always win over the classifier.")
                         .font(Jost.body(size: 17))
-                        .foregroundColor(Theme.color.ink.opacity(0.7))
+                        .foregroundColor(Theme.color.secondary)
                 } else {
                     ForEach(overrides) { override in
                         HStack {
@@ -88,7 +88,7 @@ struct SettingsView: View {
                         Spacer()
                         Text(category.isBuiltIn ? "Built-in" : "Custom")
                             .font(Jost.body(size: 15))
-                            .foregroundColor(Theme.color.ink.opacity(0.5))
+                            .foregroundColor(Theme.color.secondary)
                     }
                     .padding(.vertical, Theme.space(1) / 2)
                 }
@@ -110,7 +110,6 @@ struct SettingsView: View {
                     Button(action: addCategory) {
                         Text("Add")
                             .font(Jost.body(size: 17))
-                            .foregroundColor(Theme.color.accent)
                     }
                     .frame(height: 44)
                     .disabled(newCategoryName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
@@ -125,7 +124,6 @@ struct SettingsView: View {
                 ) {
                     Text("Export overrides (CSV)")
                         .font(Jost.body(size: 17))
-                        .foregroundColor(Theme.color.accent)
                         .frame(height: 44)
                 }
             }

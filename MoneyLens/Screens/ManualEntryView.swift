@@ -32,11 +32,16 @@ struct ManualReceiptDraft {
     var isValid: Bool { validationError == nil }
 
     func makeReceipt() -> Receipt {
+        makeReceipt(imageFilename: nil)
+    }
+
+    func makeReceipt(imageFilename: String?) -> Receipt {
         Receipt(
             date: date,
             merchant: merchant.trimmingCharacters(in: .whitespacesAndNewlines),
             total: total ?? 0,
             currencyCode: currencyCode,
+            imageFilename: imageFilename,
             lineItems: lines
                 .filter { $0.name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty == false }
                 .map { line in
@@ -56,6 +61,7 @@ struct ManualEntryView: View {
 
     var isRecovery: Bool = false
     var onRetake: (() -> Void)?
+    var attachedImageFilename: String? = nil
 
     @State private var draft = ManualReceiptDraft()
     @State private var showValidation = false
@@ -166,7 +172,7 @@ struct ManualEntryView: View {
                         .foregroundColor(Theme.color.base)
                         .frame(maxWidth: .infinity)
                         .frame(height: 44)
-                        .background(draft.isValid ? Theme.color.accent : Theme.color.ink.opacity(0.3))
+                        .background(draft.isValid ? Theme.color.ink : Theme.color.ink.opacity(0.3))
                         .cornerRadius(Theme.radius)
                 }
                 .disabled(!draft.isValid)
@@ -178,7 +184,7 @@ struct ManualEntryView: View {
                     } label: {
                         Text("Retake Photo")
                             .font(Jost.body(size: 17))
-                            .foregroundColor(Theme.color.accent)
+                            .foregroundColor(Theme.color.ink)
                             .frame(maxWidth: .infinity)
                             .frame(height: 44)
                     }
@@ -195,7 +201,7 @@ struct ManualEntryView: View {
             showValidation = true
             return
         }
-        context.insert(draft.makeReceipt())
+        context.insert(draft.makeReceipt(imageFilename: attachedImageFilename))
         dismiss()
     }
 }

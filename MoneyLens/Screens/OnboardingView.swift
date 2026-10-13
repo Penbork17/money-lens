@@ -38,7 +38,7 @@ struct OnboardingView: View {
                             .foregroundColor(Theme.color.base)
                             .frame(maxWidth: .infinity)
                             .frame(height: 44)
-                            .background(Theme.color.accent)
+                            .background(Theme.color.ink)
                             .cornerRadius(Theme.radius)
                     }
                     .frame(maxWidth: .infinity)
@@ -70,16 +70,14 @@ struct OnboardingView: View {
                                             Circle()
                                                 .fill(Theme.color.accent)
                                                 .frame(width: 12, height: 12)
+                                                .accessibilityHidden(true)
                                         }
                                     }
-                                    .padding(Theme.space(1))
-                                    .frame(maxWidth: .infinity)
-                                    .background(
-                                        RoundedRectangle(cornerRadius: Theme.radius)
-                                            .stroke(selectedCurrency == currency ? Theme.color.accent : Theme.color.ink.opacity(0.2), lineWidth: 2)
-                                    )
+                                    .padding(.horizontal, Theme.space(1))
                                 }
+                                .frame(maxWidth: .infinity)
                                 .frame(height: 44)
+                                .accessibilityLabel(currency)
                             }
                         }
                     }
@@ -96,7 +94,7 @@ struct OnboardingView: View {
                             .foregroundColor(Theme.color.base)
                             .frame(maxWidth: .infinity)
                             .frame(height: 44)
-                            .background(Theme.color.accent)
+                            .background(Theme.color.ink)
                             .cornerRadius(Theme.radius)
                     }
                     .frame(maxWidth: .infinity)
