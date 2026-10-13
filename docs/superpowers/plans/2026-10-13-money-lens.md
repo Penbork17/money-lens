@@ -41,6 +41,16 @@ Uncovered input classes most likely to bite a user; each is pinned to a test in 
 
 ## File Structure
 
+> Note (2026-10-13, post-ship): the shipped tree intentionally differs from the
+> file names below. Task requirements took precedence over plan filenames:
+> `Capture/CameraCapture.swift` (UIImagePicker) replaces `CameraModel` +
+> `ReceiptRectDetector`/`ImageCorrector` (now `Parsing/QuadrilateralDetecting.swift`
+> + `Parsing/PerspectiveCorrection.swift`), `Parsing/ReceiptParsing.swift`
+> replaces `ReceiptParser.swift`, recovery lives inside `ManualEntryView` rather
+> than a `RecoveryView`, and `Money/DashboardStats.swift` was added for testable
+> per-currency/category aggregation. Behavior matches the spec; only the names
+> drifted.
+
 ```
 MoneyLens/
   App/MoneyLensApp.swift            app entry, SwiftData container
