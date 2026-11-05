@@ -10,6 +10,7 @@ struct SettingsView: View {
     @State private var currencyCode = AppSettings.shared.defaultCurrencyCode
     @State private var historyCap = AppSettings.shared.historyCap
     @State private var newCategoryName = ""
+    @State private var pendingHistoryCap: Int?
 
     private let currencies = ["PHP", "USD", "EUR", "GBP", "JPY", "AUD", "CAD", "CNY", "SGD", "HKD"]
     private let capOptions = [0, 20, 50, 100]
@@ -46,9 +47,13 @@ struct SettingsView: View {
                     }
                 }
                 .pickerStyle(.menu)
-                .onChange(of: historyCap) {
-                    AppSettings.shared.historyCap = historyCap
-                    try? imageStore.rotate(keeping: historyCap, receipts: receipts)
+                .onChange(of: historyCap) { _, newValue in
+                    // Shrinking the cap deletes older image files, so confirm first.
+                    if newValue > 0, imageCount > newValue {
+                        pendingHistoryCap = newValue
+                    } else {
+                        applyHistoryCap(newValue)
+                    }
                 }
             }
 
@@ -104,15 +109,17 @@ struct SettingsView: View {
                         .font(Jost.body(size: 17))
                         .frame(height: 44)
                         .padding(.horizontal, Theme.space(1))
-                        .background(Theme.color.base)
+                        .background(Theme.color.surface)
                         .cornerRadius(Theme.radius)
                         .submitLabel(.done)
 
                     Button(action: addCategory) {
                         Text("Add")
                             .font(Jost.body(size: 17))
+                            .padding(.horizontal, Theme.space(2))
+                            .frame(minHeight: 44)
+                            .contentShape(Rectangle())
                     }
-                    .frame(height: 44)
                     .disabled(newCategoryName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                 }
                 .padding(.vertical, Theme.space(1))
@@ -125,13 +132,41 @@ struct SettingsView: View {
                 ) {
                     Text("Export overrides (CSV)")
                         .font(Jost.body(size: 17))
-                        .frame(height: 44)
+                        .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                        .contentShape(Rectangle())
                 }
             }
         }
         .background(Theme.color.base)
         .scrollContentBackground(.hidden)
-        .keyboardSafe()
+        .confirmationDialog(
+            "Delete older receipt images?",
+            isPresented: Binding(
+                get: { pendingHistoryCap != nil },
+                set: { if !$0 { pendingHistoryCap = nil } }
+            ),
+            titleVisibility: .visible
+        ) {
+            Button("Delete older images", role: .destructive) {
+                if let cap = pendingHistoryCap { applyHistoryCap(cap) }
+                pendingHistoryCap = nil
+            }
+            Button("Cancel", role: .cancel) {
+                historyCap = AppSettings.shared.historyCap
+                pendingHistoryCap = nil
+            }
+        } message: {
+            Text("Only older receipt images are deleted. Receipt data is kept.")
+        }
+    }
+
+    private var imageCount: Int {
+        receipts.filter { $0.imageFilename != nil }.count
+    }
+
+    private func applyHistoryCap(_ cap: Int) {
+        AppSettings.shared.historyCap = cap
+        try? imageStore.rotate(keeping: cap, receipts: receipts)
     }
 
     private var exportFile: URL {

@@ -9,3 +9,5 @@ Training/expanded.csv
 Training/experiments.swift
 Training/confidence_eval.swift
 Training/verify_classifier.swift
+Training/expanded_*.csv
+Training/receipt_eval_decoded.csv

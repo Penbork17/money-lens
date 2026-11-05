@@ -1,0 +1,256 @@
+text,category
+# Philippine supermarket / fast-food brands missing from the original seed.
+# Merged into seed_items.csv by Training/merge_seed.py (dedupes, assigns ids).
+# --- snacks, biscuits (groceries) ---
+Jack n Jill Piattos Cheese,groceries
+Jack n Jill Nova Country Cheddar,groceries
+Jack n Jill Chippy Barbecue,groceries
+Jack n Jill Roller Coaster,groceries
+Jack n Jill Pic-A Cheddar,groceries
+Jack n Jill Mr Chips,groceries
+Jack n Jill Tortillos,groceries
+Jack n Jill Magic Flakes,groceries
+Jack n Jill Cream-O,groceries
+Jack n Jill Dewberry Strawberry,groceries
+Jack n Jill Dewberry Blueberry Cheesecake,groceries
+Jack n Jill Presto Creams,groceries
+Jack n Jill Maxx Candy,groceries
+Jack n Jill Cloud 9,groceries
+Jack n Jill Chiz Curls,groceries
+Jack n Jill Vcut Potato Chips,groceries
+Jack n Jill Potato Chips,groceries
+M.Y. San Sky Flakes,groceries
+M.Y. San Grahams,groceries
+M.Y. San Sky Flakes Condensada,groceries
+M.Y. San Sky Flakes Fit,groceries
+M.Y. San Lemon Square Cheese Cake,groceries
+Rebisco Sandwich Chocolate,groceries
+Rebisco Choco Mucho,groceries
+Rebisco Crackers Butter,groceries
+Rebisco Hansel Mocha,groceries
+Monde Special Mamon,groceries
+Monde Mamon,groceries
+Monde Nissin Butter Coconut,groceries
+Lemon Square Cheese Cake,groceries
+Lemon Square Custard Cake,groceries
+Fudgee Barr Chocolate,groceries
+Fibisco Choco Chip Cookies,groceries
+Oishi Ridges,groceries
+Oishi Pillows,groceries
+Oishi Marty's Cracklin,groceries
+Oishi Smart C,groceries
+Leslie's Clover Chips,groceries
+Leslie's Cheezy,groceries
+Leslie's Chicharon ni Mang Juan,groceries
+Kinder Joy,groceries
+Kinder Bueno,groceries
+Kinder Chocolate,groceries
+Nissin Wafer Eggnog,groceries
+Nissin Eggnog Cookies,groceries
+Lucky Me Instant Mami Chicken,groceries
+Lucky Me Supreme La Paz Batchoy,groceries
+Nissin Ramen Seafood,groceries
+Del Monte Potato Crisps Original,groceries
+Del Monte Tomato Sauce Sweet Style,groceries
+Del Monte Pineapple Tidbits,groceries
+# --- bread (groceries) ---
+Gardenia Classic White Bread,groceries
+Gardenia High Fiber Wheat Bread,groceries
+Gardenia Raisin Loaf,groceries
+Gardenia Pandesal,groceries
+Marby Super Loaf,groceries
+Marby Whole Wheat Loaf,groceries
+Marby Pandesal,groceries
+Whole Wheat Loaf,groceries
+Super Loaf Bread,groceries
+Raisin Bread,groceries
+# --- dairy, chilled (groceries) ---
+Dutch Mill Yogurt Drink Strawberry,groceries
+Dutch Mill Delight,groceries
+Yakult Light,groceries
+Yakult Five Pack,groceries
+Selecta Fortified Milk,groceries
+Magnolia Full Cream Milk,groceries
+Magnolia Cheezee,groceries
+Magnolia Butter,groceries
+Magnolia Pudding Cup,groceries
+Coco Mango Pudding Cup,groceries
+Mango Pudding,groceries
+Eden Cheese,groceries
+Kraft Quickmelt Cheese,groceries
+Cheddar Cheese,groceries
+Nestle All Purpose Cream,groceries
+Angel Kremdensada,groceries
+Alaska Krem-Top,groceries
+Bear Brand Adult Plus,groceries
+Birch Tree Fortified,groceries
+Anchor Milk Powder,groceries
+Lady's Choice Real Mayonnaise,groceries
+Lady's Choice Sandwich Spread,groceries
+Lady's Choice Chicken Spread,groceries
+# --- drinks (groceries) ---
+Monster Energy Original,groceries
+Monster Energy Ultra Zero,groceries
+Monster Mango Loco,groceries
+Monster Energy Drink,groceries
+Red Bull Energy Drink,groceries
+Cobra Energy Drink,groceries
+Sting Energy Drink,groceries
+Gatorade Blue Bolt,groceries
+Pocari Sweat,groceries
+Zesto Juice Drink,groceries
+C2 Apple Green Tea,groceries
+Nestea Iced Tea,groceries
+Red Horse Beer,groceries
+San Miguel Pale Pilsen,groceries
+San Mig Light,groceries
+San Miguel Beer,groceries
+Tanduay Rhum,groceries
+Emperador Brandy,groceries
+Ginebra San Miguel Gin,groceries
+Smirnoff Mule,groceries
+Coke Zero,groceries
+Coca-Cola Can,groceries
+Sprite Can,groceries
+Royal Tru Orange Can,groceries
+# --- meat counter (produce) ---
+Bounty Fresh Chicken Breast,produce
+Bounty Fresh Chicken Thigh,produce
+Bounty Fresh Chicken Drumstick,produce
+Bounty Fresh Chicken Wings,produce
+Bounty Fresh Whole Chicken,produce
+Bounty Fresh Teriyaki Chicken,produce
+Bounty Fresh Sweet and Sour Chicken,produce
+Bounty Fresh Lemon Chicken,produce
+Magnolia Chicken Drumstick,produce
+Magnolia Chicken Thigh,produce
+Magnolia Chicken Breast Fillet,produce
+Magnolia Chicken Wings,produce
+Magnolia Whole Chicken,produce
+Chicken Thigh Fillet,produce
+Chicken Cut-ups,produce
+Pork Steak Cut,produce
+Pork Liempo Sliced,produce
+Pork Adobo Cut,produce
+Pork Giniling,produce
+Monterey Pork Belly,produce
+Monterey Beef Sukiyaki Cut,produce
+San Miguel Pork Steak,produce
+Beef Sukiyaki Cut,produce
+Beef Kenchi,produce
+Bangus Belly,produce
+Daing na Bangus,produce
+Tilapia Whole,produce
+# --- personal care (essentials) ---
+RDL Papaya Soap,essentials
+RDL Papaya Extract Soap,essentials
+RDL Babyface Cleanser,essentials
+Dr. Wong's Sulfur Soap,essentials
+Sulfur Soap,essentials
+Hana Shampoo Pink Passion,essentials
+Hana Shampoo,essentials
+Head & Shoulders Cool Menthol,essentials
+Head & Shoulders Shampoo Sachet,essentials
+Creamsilk Conditioner,essentials
+Creamsilk Hair Reborn,essentials
+Sunsilk Smooth and Manageable,essentials
+Palmolive Naturals Shampoo,essentials
+Palmolive Naturals Soap,essentials
+Safeguard Pure White,essentials
+Safeguard Lemon Fresh,essentials
+Safeguard Body Wash,essentials
+Silka Papaya Lotion,essentials
+Belo Essentials Soap,essentials
+Myra E Capsules,health
+Colorista Hair Color,essentials
+Colorista 2-Week Pink,essentials
+Revlon Colorsilk,essentials
+Bench Atlantis Cologne,essentials
+Rexona Roll-on,essentials
+Close Up Green Tea Toothpaste,essentials
+Colgate Green Tea Toothpaste,essentials
+Hapee Toothpaste,essentials
+Glee Toothpaste,essentials
+Modess Cottony Soft,essentials
+Whisper Cottony Clean,essentials
+EQ Dry Diapers,essentials
+Unilove Baby Wipes,essentials
+# --- household ---
+Surf Powder Rose Fresh,household
+Surf Powder Kalamansi,household
+Surf Bar Kalamansi,household
+Surf Fabcon Cherry Blossom,household
+Tide Bar,household
+Tide Powder Original,household
+Ariel Powder Sunrise Fresh,household
+Breeze Powder,household
+Champion Powder Detergent,household
+Pride Detergent Bar,household
+Calla Laundry Powder,household
+Downy Antibac,household
+Downy Garden Bloom,household
+Del Fabric Conditioner,household
+Joy Dishwashing Lemon,household
+Smart Dishwashing Paste,household
+Zonrox Color Safe,household
+Femme Bathroom Tissue 2 Ply,household
+Femme Facial Tissue,household
+Sanicare Bathroom Tissue,household
+Kleenex Facial Tissue,household
+Tissue 2 Ply,household
+Green Bag,household
+Eco Bag,household
+Ziploc Bag,household
+Glad Wrap,household
+# --- fast food (dining) ---
+McDonald's Chicken McNuggets,dining
+McNuggets 6pc,dining
+McDonald's McSpicy,dining
+McDonald's McFloat,dining
+McDonald's McFlurry,dining
+McDonald's Burger McDo,dining
+McDonald's Cheeseburger,dining
+McDonald's Chicken McDo,dining
+McDonald's Crispy Chicken Sandwich,dining
+McDonald's Large Fries,dining
+McDonald's Medium Fries,dining
+McDonald's Coke Float,dining
+McDonald's McCafe Iced Coffee,dining
+McDonald's Breakfast Longganisa,dining
+Large Fries,dining
+Medium Fries,dining
+Small Fries,dining
+Fries Combo,dining
+Chicken Sandwich,dining
+Crispy Chicken Sandwich,dining
+Buttermilk Crispy Chicken,dining
+Jollibee Chickenjoy 1pc,dining
+Jollibee Chickenjoy 2pc,dining
+Chickenjoy Bucket,dining
+Jollibee Jolly Spaghetti,dining
+Jollibee Jolly Crispy Fries,dining
+Jollibee Champ,dining
+Jollibee Tuna Pie,dining
+Jollibee Burger Steak 2pc,dining
+Chowking Chao Fan,dining
+Chowking Chinese Style Fried Chicken,dining
+Mang Inasal Paa Large,dining
+Greenwich Overload Pizza,dining
+KFC Zinger,dining
+KFC Famous Bowl,dining
+Macaroni Soup,dining
+Sopas,dining
+Arroz Caldo,dining
+Lugaw,dining
+Goto,dining
+Chicken Mami,dining
+Bulalo Soup,dining
+Mozzarella Sticks,dining
+Value Meal,dining
+Combo Meal,dining
+Rice Meal,dining
+Extra Rice,dining
+Plain Rice Cup,dining
+Iced Tea Large,dining
+Pineapple Juice Glass,dining
+Softdrinks Regular,dining

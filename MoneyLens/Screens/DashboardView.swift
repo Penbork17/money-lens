@@ -52,12 +52,6 @@ struct DashboardView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Theme.space(2)) {
-                // Header is regular; the total below is the view's one bold element.
-                Text("Dashboard")
-                    .font(Jost.body(size: 28))
-                    .foregroundColor(Theme.color.ink)
-                    .padding(.top, Theme.space(2))
-
                 Picker("Time Range", selection: $selectedTimeRange) {
                     ForEach(TimeRange.allCases, id: \.self) { range in
                         Text(range.rawValue).tag(range)
@@ -65,16 +59,17 @@ struct DashboardView: View {
                 }
                 .pickerStyle(.segmented)
                 .frame(minHeight: 44)
-                .padding(.horizontal, Theme.space(1))
+                .padding(.top, Theme.space(2))
 
+                // The view's single bold element: the total spent.
                 VStack(alignment: .leading, spacing: Theme.space(1)) {
-                    Text("Total Spent")
+                    Text("Total spent")
                         .font(Jost.body(size: 17))
-                        .foregroundColor(Theme.color.ink)
+                        .foregroundColor(Theme.color.secondary)
 
                     ForEach(totalsByCurrency) { entry in
                         Text(Money.format(entry.total, currencyCode: entry.currency))
-                            .font(Jost.title(size: 34))
+                            .font(Jost.title(size: 40))
                             .foregroundColor(Theme.color.ink)
                             .accessibilityLabel("Total spent " + Money.format(entry.total, currencyCode: entry.currency))
                     }
@@ -128,6 +123,9 @@ struct DashboardView: View {
                                     receiptThumbnail(for: receipt)
                                 }
                                 .buttonStyle(.plain)
+                                .accessibilityLabel(
+                                    "Receipt image, " + (receipt.merchant.isEmpty ? "unknown merchant" : receipt.merchant)
+                                )
                             }
                         }
                         .padding(.vertical, Theme.space(1) / 2)

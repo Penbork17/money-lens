@@ -9,6 +9,11 @@ enum Theme {
         static let base = Color(hex: "#F2F2ED")
         /// ink at 80% over base — the most faded text that still clears 4.5:1.
         static let secondary = Color(hex: "#686C89")
+        /// Input-field / raised surface. Distinct from `base` so fields read as
+        /// fields instead of blending into the screen.
+        static let surface = Color.white
+        /// Destructive/danger. Derived (spec §9) and checked ≥ 4.5:1 on `base`.
+        static let danger = Color(hex: "#B00020")
     }
     
     static func space(_ multiplier: Int) -> CGFloat {

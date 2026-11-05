@@ -23,7 +23,7 @@ struct UserDefault<T> {
 final class AppSettings: ObservableObject {
     static let shared = AppSettings()
     
-    @UserDefault("hasOnboarded", defaultValue: false)
+    @UserDefault("hasOnboarded", defaultValue: true)
     var hasOnboarded: Bool
     
     @UserDefault("defaultCurrencyCode", defaultValue: "PHP")

@@ -1,0 +1,313 @@
+# Point-of-sale abbreviation -> full word(s).
+#
+# Single source of truth: the app's parser decodes receipt text with it
+# (RegexReceiptParser.expandShortcuts) and Training/expand_variants.py uses it
+# in reverse to teach the classifier the shortened forms receipts print.
+#
+# POS item names are capped at roughly 15-24 characters, so terminals shorten
+# words by dropping vowels after the first letter (SFGRD), truncating (NESC),
+# gluing words in CamelCase (JnJDwbryBlbry) and appending sizes (450g).
+# Entries below come from real PH receipts in MoneyLensTests/Fixtures/Receipts
+# plus the common shortened forms of the brands and staples in seed_items.csv.
+#
+# Rules: lowercase, word-bounded, case-insensitive. Never add a short form that
+# is itself a common receipt word (e.g. "can", "pan", "tea") or a noise word the
+# parser filters (e.g. "pwd" = PWD discount, "net", "less").
+short,full
+# --- fast food ---
+csp,crispy
+cpy,crispy
+crspy,crispy
+ckn,chicken
+chkn,chicken
+chix,chicken
+chx,chicken
+mcdo,mcdonald
+mcdon,mcdonald
+jbc,jollibee
+cj,chickenjoy
+chknjoy,chickenjoy
+bgr,burger
+brgr,burger
+burg,burger
+chzbrgr,cheeseburger
+hbg,hamburger
+snd,sandwich
+sndwch,sandwich
+sw,sandwich
+nug,nuggets
+nugg,nuggets
+nugget,nuggets
+wngs,wings
+fr,french
+frs,fries
+spg,spaghetti
+spag,spaghetti
+pza,pizza
+pz,pizza
+sndae,sundae
+sund,sundae
+mcflt,mcfloat
+btrmilk,buttermilk
+btrmlk,buttermilk
+bkfst,breakfast
+bfst,breakfast
+cmbo,combo
+plt,plate
+drk,drink
+drnk,drink
+bev,beverage
+bvrg,beverage
+icd,iced
+# --- sizes and variants ---
+med,medium
+rg,regular
+reg,regular
+lrg,large
+lg,large
+sml,small
+sm,small
+xl,extra large
+fam,family
+orig,original
+org,original
+lt,light
+pcs,pieces
+pc,piece
+btl,bottle
+bot,bottle
+pk,pack
+pck,pack
+bx,box
+pch,pouch
+sct,sachet
+sach,sachet
+schet,sachet
+rfl,refill
+refl,refill
+asst,assorted
+asstd,assorted
+# --- brands (PH) ---
+jnj,jack n jill
+jj,jack n jill
+bfrsh,bounty fresh
+bfresh,bounty fresh
+gar,gardenia
+gdnia,gardenia
+grdnia,gardenia
+mag,magnolia
+mgnla,magnolia
+smb,san miguel
+h&s,head shoulders
+nesc,nescafe
+nescf,nescafe
+kpko,kopiko
+alsk,alaska
+alska,alaska
+brbrnd,bear brand
+bbrand,bear brand
+brchtr,birch tree
+brchtree,birch tree
+lckyme,lucky me
+nssn,nissin
+dlmnte,del monte
+delmte,del monte
+argntna,argentina
+cntry,century
+sfgrd,safeguard
+safegrd,safeguard
+clgt,colgate
+colg,colgate
+pntn,pantene
+snslk,sunsilk
+crmslk,creamsilk
+dwny,downy
+znrx,zonrox
+rbsco,rebisco
+rebsco,rebisco
+dtchml,dutch mill
+dutchmll,dutch mill
+yklt,yakult
+selcta,selecta
+choic,choice
+ldychc,lady choice
+krmdnsda,kremdensada
+kremdnsda,kremdensada
+# --- food and drink ---
+rce,rice
+crm,cream
+choc,chocolate
+choco,chocolate
+vnl,vanilla
+vnla,vanilla
+strw,strawberry
+strwbry,strawberry
+dwbry,dewberry
+blbry,blueberry
+chs,cheese
+chz,cheese
+chse,cheese
+chdar,cheddar
+chdr,cheddar
+ck,cake
+mngo,mango
+mng,mango
+apl,apple
+bnna,banana
+orng,orange
+ornge,orange
+pnppl,pineapple
+klmnsi,kalamansi
+klmns,kalamansi
+pssn,passion
+pssion,passion
+cff,coffee
+cof,coffee
+cffe,coffee
+mlk,milk
+evap,evaporated
+cndnsd,condensed
+cdnsd,condensed
+crmr,creamer
+swt,sweet
+spcy,spicy
+frsh,fresh
+frzn,frozen
+grnd,ground
+prk,pork
+drmstck,drumstick
+drmstk,drumstick
+teryaki,teriyaki
+tryki,teriyaki
+htdg,hotdog
+hotdg,hotdog
+sausg,sausage
+crnd,corned
+srdns,sardines
+sard,sardines
+sce,sauce
+ktchp,ketchup
+ktchup,ketchup
+myo,mayonnaise
+mayo,mayonnaise
+vngr,vinegar
+ckg,cooking
+cookg,cooking
+ndls,noodles
+noodl,noodles
+cntn,canton
+inst,instant
+bsct,biscuit
+bisc,biscuit
+crckr,crackers
+crkrs,crackers
+wfr,wafer
+chps,chips
+snck,snacks
+jce,juice
+wtr,water
+mnrl,mineral
+dstld,distilled
+sftdrnk,softdrinks
+enrgy,energy
+ygrt,yogurt
+bttr,butter
+marg,margarine
+flr,flour
+sgr,sugar
+slt,salt
+brd,bread
+wht,white
+whl,whole
+whlwht,whole wheat
+ptt,potato
+pttc,potato
+crsp,crisp
+sper,super
+lmn,lemon
+pnk,pink
+vgtbl,vegetable
+vgt,vegetable
+# --- personal care ---
+shmp,shampoo
+shmpoo,shampoo
+cndtnr,conditioner
+tthpste,toothpaste
+tthpst,toothpaste
+tpste,toothpaste
+tpaste,toothpaste
+tthbrsh,toothbrush
+deo,deodorant
+deod,deodorant
+lotn,lotion
+sntry,sanitary
+npkn,napkin
+diapr,diaper
+dpr,diaper
+wps,wipes
+fcl,facial
+wsh,wash
+bdy,body
+fem,feminine
+alch,alcohol
+alc,alcohol
+cttn,cotton
+mthwsh,mouthwash
+sulfr,sulfur
+extrct,extract
+mnt,menthol
+# --- household ---
+dtgnt,detergent
+dtrgnt,detergent
+det,detergent
+pwdr,powder
+lqd,liquid
+liq,liquid
+fbrc,fabric
+dshwsh,dishwashing
+dshwshng,dishwashing
+blch,bleach
+clnr,cleaner
+grbg,garbage
+trsh,trash
+tsu,tissue
+tiss,tissue
+tssu,tissue
+ppr,paper
+twl,towel
+insctcd,insecticide
+frshnr,freshener
+spng,sponge
+# --- health ---
+vit,vitamin
+multivit,multivitamin
+medcn,medicine
+caps,capsules
+cplt,caplet
+syr,syrup
+syrp,syrup
+parac,paracetamol
+ibup,ibuprofen
+amox,amoxicillin
+oint,ointment
+antisep,antiseptic
+bndg,bandage
+# --- hardware and electronics ---
+elec,electrical
+wre,wire
+scrw,screw
+pnt,paint
+brsh,brush
+plywd,plywood
+cmnt,cement
+blb,bulb
+ext,extension
+xtn,extension
+crd,cord
+bat,battery
+batt,battery
+btry,battery
+chrgr,charger
+cbl,cable
+hdst,headset
+earph,earphones

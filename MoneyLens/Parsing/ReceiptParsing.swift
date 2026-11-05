@@ -24,11 +24,16 @@ struct RegexReceiptParser: ReceiptParsing {
     }
 
     func parse(lines: [String]) throws -> ParsedReceipt {
-        let total = detectTotal(in: lines)
-        let merchant = detectMerchant(in: lines)
-        let candidates = lines.filter(isCandidate)
+        let merged = mergeSplitNameAndPrice(lines)
+        let total = detectTotal(in: merged)
+        let merchant = detectMerchant(in: merged)
+        let candidates = merged.filter(isCandidate)
 
-        if candidates.count > 2 {
+        // Any line with a name and a price is an item — even a single one.
+        // (Fee/tax rows are already filtered out by `matchesNoise`.) Treating a
+        // receipt as non-itemized only when no such line exists avoids silently
+        // dropping the item list of short receipts, the app's whole point.
+        if !candidates.isEmpty {
             return ParsedReceipt(
                 merchant: merchant,
                 lines: candidates.compactMap(parseItem),
@@ -41,88 +46,451 @@ struct RegexReceiptParser: ReceiptParsing {
         return ParsedReceipt(merchant: merchant, lines: [], total: total)
     }
 
+    // MARK: - Line joining
+
+    /// Many terminals print the item name in the left column and its amount in the
+    /// right column. Vision (or the terminal's layout) can surface those as two
+    /// separate lines: a name row followed by a bare amount. Reattach the amount
+    /// to its name so the line becomes parseable, without swallowing prose headers.
+    private func mergeSplitNameAndPrice(_ lines: [String]) -> [String] {
+        var out: [String] = []
+        var index = 0
+        while index < lines.count {
+            let line = lines[index].trimmingCharacters(in: .whitespacesAndNewlines)
+            if index + 1 < lines.count,
+               isNameRow(line),
+               let amountLine = loneAmountText(lines[index + 1]) {
+                out.append(line + " " + amountLine)
+                index += 2
+            } else {
+                out.append(line)
+                index += 1
+            }
+        }
+        return out
+    }
+
+    /// A row that reads like an item name awaiting its amount: has words, isn't a
+    /// tax/fee/payment label, carries no price yet, and either leads with a
+    /// quantity or contains a glued alphanumeric product code ("SkyFlakes",
+    /// "WhiteBreadRS"). Plain headers such as "BDO ATM" are rejected.
+    private func isNameRow(_ line: String) -> Bool {
+        guard line.filter({ $0.isLetter }).count >= 2, !matchesNoise(line),
+              lastPriceRange(in: line) == nil, loneAmount(line) == nil else { return false }
+        if Self.leadingQtyRowRegex.firstMatch(in: line, range: NSRange(line.startIndex..., in: line)) != nil {
+            return true
+        }
+        return line.range(of: #"[A-Za-z]+\d|\d+[A-Za-z]"#, options: .regularExpression) != nil
+    }
+
+    // MARK: - Line classification
+
+    /// A line is an item only if it ends in a two-decimal amount (the price
+    /// column) and is not a tax/fee/payment summary line. Receipts print money
+    /// with two decimals, so requiring that rejects TINs, phone numbers, OR /
+    /// invoice numbers and other digit-only metadata without needing to know
+    /// every layout.
+    private func isCandidate(_ raw: String) -> Bool {
+        let line = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard line.filter({ $0.isLetter }).count >= 2, !matchesNoise(line),
+              loneAmount(line) == nil else { return false }
+        guard let priceRange = lastPriceRange(in: line) else { return false }
+        return line[line.startIndex..<priceRange.lowerBound].filter { $0.isLetter }.count >= 2
+    }
+
     private func detectMerchant(in lines: [String]) -> String? {
         for raw in lines {
             let line = raw.trimmingCharacters(in: .whitespacesAndNewlines)
-            guard line.rangeOfCharacter(from: .letters) != nil else { continue }
-            let lower = line.lowercased()
-            guard !Self.excluded.contains(where: { lower.contains($0) }),
-                  !lower.contains("total"), !lower.contains("amount due"),
-                  lastAmount(in: line) == nil else { continue }
-            return line
+            guard line.filter({ $0.isLetter }).count >= 2, !matchesNoise(line),
+                  lastPriceRange(in: line) == nil else { continue }
+            return Self.merchantName(line)
         }
         return nil
     }
 
+    /// Fixes a glued store name ("savemoreMARKET" → "Savemore Market") while
+    /// leaving ordinary all-caps and multi-word names untouched.
+    static func merchantName(_ input: String) -> String {
+        let trimmed = input.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty, !trimmed.contains(" ") else { return trimmed }
+        let letters = trimmed.filter { $0.isLetter }
+        guard !letters.isEmpty, letters != letters.uppercased() else { return trimmed }
+        let split = trimmed.replacingOccurrences(
+            of: #"(?<=[a-z0-9])(?=[A-Z])"#, with: " ", options: .regularExpression)
+        return displayName(split)
+    }
+
     private func detectTotal(in lines: [String]) -> Decimal? {
         var total: Decimal?
-        for line in lines {
+        for (index, raw) in lines.enumerated() {
+            let line = raw.trimmingCharacters(in: .whitespacesAndNewlines)
             let lower = line.lowercased()
-            guard !lower.contains("subtotal"),
-                  lower.contains("total") || lower.contains("amount due"),
-                  let amount = lastAmount(in: line) else { continue }
-            total = amount
+            guard !lower.contains("subtotal"), !lower.contains("sub total"),
+                  Self.totalKeywords.contains(where: { lower.contains($0) }) else { continue }
+            if let amount = lastAmount(in: line) {
+                total = amount
+            } else if let amount = adjacentLoneAmount(index, in: lines) {
+                // The label and amount landed on separate lines — common when
+                // Vision reads the right-aligned amount column on its own.
+                total = amount
+            }
         }
         return total
     }
 
-    private func isCandidate(_ raw: String) -> Bool {
-        let line = raw.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !line.isEmpty, line.rangeOfCharacter(from: .letters) != nil else { return false }
-        let lower = line.lowercased()
-        guard !Self.excluded.contains(where: { lower.contains($0) }) else { return false }
-        guard !lower.contains("total"), !lower.contains("amount due") else { return false }
-        return lastAmount(in: line) != nil
+    /// The amount immediately below (preferred) or above a label-only line, if
+    /// that neighbouring line is just a money amount.
+    private func adjacentLoneAmount(_ index: Int, in lines: [String]) -> Decimal? {
+        for neighbor in [index + 1, index - 1] {
+            guard lines.indices.contains(neighbor), let amount = loneAmount(lines[neighbor]) else { continue }
+            return amount
+        }
+        return nil
     }
+
+    /// A line that is nothing but a money amount, optionally prefixed by a
+    /// currency token ("PHP 689.75", "₱1,234.50"). Requires a decimal point or
+    /// thousands separator so an integer receipt number isn't read as a total.
+    private func loneAmount(_ raw: String) -> Decimal? {
+        guard let text = loneAmountText(raw) else { return nil }
+        return Money.parse(text, currency: currencyCode)
+    }
+
+    private func loneAmountText(_ raw: String) -> String? {
+        let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        let stripped = trimmed.replacingOccurrences(
+            of: #"^(?:php|usd|p|₱|\$)\s*"#, with: "", options: [.regularExpression, .caseInsensitive])
+        guard !stripped.isEmpty,
+              stripped.rangeOfCharacter(from: .letters) == nil,
+              stripped.contains(".") || stripped.contains(",") else { return nil }
+        return stripped
+    }
+
+    // MARK: - Item parsing
 
     private func parseItem(_ raw: String) -> ParsedLineItem? {
         let line = raw.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard let fallbackPrice = lastAmount(in: line) else { return nil }
+        guard let priceRange = lastPriceRange(in: line),
+              let price = Money.parse(String(line[priceRange]), currency: currencyCode) else { return nil }
 
+        var name = String(line[line.startIndex..<priceRange.lowerBound])
         var quantity = Decimal(1)
-        var unitPrice = fallbackPrice
-        var name = line
+        var unitPrice = price
 
-        if let (whole, qty, price) = match(Self.qtyMarkerRegex, in: line) {
-            quantity = Decimal(string: qty) ?? 1
-            unitPrice = Money.parse(price, currency: currencyCode) ?? fallbackPrice
-            name = String(line[..<whole.lowerBound])
-        } else if let (whole, qty, price) = match(Self.qtyPlainRegex, in: line) {
-            quantity = Decimal(string: qty) ?? 1
-            unitPrice = Money.parse(price, currency: currencyCode) ?? fallbackPrice
-            name = String(line[..<whole.lowerBound])
-        } else if let r = lastAmountRange(in: line) {
-            name = String(line[..<r.lowerBound])
+        // "@33.50" / "$34.50": the printed marker is the unit price (the trailing
+        // amount on the line is the extended line total).
+        if let m = firstMatch(Self.unitPriceRegex, in: name, group: 2),
+           let unit = Money.parse(m.value, currency: currencyCode) {
+            unitPrice = unit
+            name.removeSubrange(m.whole)
         }
 
-        let cleaned = name
-            .trimmingCharacters(in: .whitespacesAndNewlines)
-            .trimmingCharacters(in: CharacterSet(charactersIn: "-:."))
-        guard !cleaned.isEmpty else { return nil }
-        return ParsedLineItem(name: cleaned, quantity: quantity, unitPrice: unitPrice)
+        if let m = firstMatch(Self.leadingQtyRegex, in: name) {
+            quantity = Decimal(string: m.value) ?? 1
+            name.removeSubrange(m.whole)
+        } else if let m = firstMatch(Self.qtyMarkerRegex, in: name) {
+            // "Rice 2 x" / "Milk 1 @": quantity before a trailing multiplier marker.
+            quantity = Decimal(string: m.value) ?? 1
+            name.removeSubrange(m.whole)
+        } else if let m = firstMatch(Self.trailingQtyRegex, in: name),
+                  let value = Int(m.value), (1...99).contains(value) {
+            // "Rice 2 ...": quantity trails the name column. Capped at two
+            // digits so a product number (e.g. "Vitamin C 500") stays in the name.
+            quantity = Decimal(value)
+            name.removeSubrange(m.whole)
+        }
+
+        // When a unit price is printed but no quantity, recover it from the line
+        // total (100.50 / 33.50 = 3) so the dashboard math stays honest.
+        if unitPrice != price, let derived = integralQuotient(price, unitPrice), derived >= 1 {
+            quantity = derived
+        }
+
+        // Decode twice: the first pass catches mixed-case glued forms ("McDo"),
+        // the split exposes whole words inside longer runs ("NissinEggnogReg130"
+        // → "Nissin Eggnog Reg 130"), the second pass decodes those.
+        let decoded = Self.expandShortcuts(Self.splitConcatenated(Self.expandShortcuts(name)))
+        name = Self.displayName(Self.tidy(decoded))
+        guard name.filter({ $0.isLetter }).count >= 2 else { return nil }
+        return ParsedLineItem(name: name, quantity: quantity, unitPrice: unitPrice)
     }
 
-    private func match(_ regex: NSRegularExpression, in line: String) -> (Range<String.Index>, String, String)? {
-        guard let m = regex.firstMatch(in: line, range: NSRange(line.startIndex..., in: line)),
-              let whole = Range(m.range, in: line),
-              let q = Range(m.range(at: 1), in: line),
-              let p = Range(m.range(at: 2), in: line) else { return nil }
-        return (whole, String(line[q]), String(line[p]))
+    private func integralQuotient(_ total: Decimal, _ unit: Decimal) -> Decimal? {
+        guard unit != 0 else { return nil }
+        var quotient = total / unit
+        var rounded = Decimal()
+        NSDecimalRound(&rounded, &quotient, 0, .plain)
+        return rounded * unit == total ? rounded : nil
+    }
+
+    /// Decodes common point-of-sale abbreviations so the item reads naturally and
+    /// the categorizer sees real words ("CKN MCDO" → "chicken mcdonald").
+    static func expandShortcuts(_ input: String) -> String {
+        var text = input
+        for (regex, template) in shortcutPatterns {
+            text = regex.stringByReplacingMatches(
+                in: text, range: NSRange(text.startIndex..., in: text), withTemplate: template)
+        }
+        return text
+    }
+
+    /// Inserts spaces inside glued POS tokens ("SkyFlakes" → "Sky Flakes",
+    /// "NissinEggnogReg130" → "Nissin Eggnog Reg 130") so abbreviation decoding
+    /// and the categorizer get whole words, regardless of token length. Runs the
+    /// case/number split, then a dictionary split for runs that stay glued.
+    static func splitConcatenated(_ input: String) -> String {
+        input
+            .split(separator: " ")
+            .map { splitCamelToken(String($0)) }
+            .joined(separator: " ")
+            .split(separator: " ")
+            .map { segmentGlued(String($0)) }
+            .joined(separator: " ")
+    }
+
+    /// Splits one glued POS token at case and letter/digit boundaries
+    /// ("BFrshSwtSour450g" → "BFrsh Swt Sour 450 g"), then re-joins adjacent
+    /// pieces that together form a known short form, so brand codes written in
+    /// mixed case survive ("JnJ", "BFrsh", "H&S", "McDo").
+    static func splitCamelToken(_ token: String) -> String {
+        let ns = token as NSString
+        var pieces = camelPieceRegex
+            .matches(in: token, range: NSRange(location: 0, length: ns.length))
+            .map { ns.substring(with: $0.range) }
+        guard pieces.count > 1 else { return token }
+
+        var merged: [String] = []
+        var index = 0
+        while index < pieces.count {
+            var taken = 1
+            for length in stride(from: min(3, pieces.count - index), through: 2, by: -1) {
+                let run = pieces[index..<(index + length)].joined()
+                if mergeableWords.contains(run.lowercased()) {
+                    taken = length
+                    break
+                }
+            }
+            merged.append(pieces[index..<(index + taken)].joined())
+            index += taken
+        }
+        pieces = merged
+
+        // Punctuation stays glued to its neighbours ("Pic-A", "600@82").
+        var out = ""
+        var previousWasPunct = true
+        for piece in pieces {
+            let isPunct = piece.unicodeScalars.allSatisfy { !CharacterSet.alphanumerics.contains($0) }
+            if !out.isEmpty, !isPunct, !previousWasPunct { out += " " }
+            out += piece
+            previousWasPunct = isPunct
+        }
+        return out
+    }
+
+    /// A number with its size unit kept attached ("450g", "355mL", so
+    /// ItemKey.normalize can strip it), an uppercase run not followed by
+    /// lowercase ("JD" in "JDwbry" yields "J"), a capitalized or lowercase word,
+    /// or punctuation.
+    private static let camelPieceRegex = try! NSRegularExpression(
+        pattern: #"\d+(?:\.\d+)?(?:(?i:kg|ml|pcs|pc|oz|l|g)(?![a-z]))?|[A-Z]+(?![a-z])|[A-Z]?[a-z]+|[^A-Za-z\d]+"#)
+
+    /// Runs of pieces that should be read as one word when found glued.
+    private static let mergeableWords: Set<String> = ReceiptAbbreviations.shortForms.union([
+        "mcdonald", "mcdonalds", "mcnuggets", "mcchicken", "mcfloat", "mcflurry",
+        "mcsavers", "chickenjoy", "yumburger", "iphone", "ipad",
+    ])
+
+    /// Splits a run still glued after case/number splitting, but only when it
+    /// breaks entirely into known words ("nissineggnogreg" → "nissin eggnog
+    /// reg"). All-or-nothing: an unknown fragment leaves the token untouched, so
+    /// ordinary words are never chopped up.
+    static func segmentGlued(_ token: String) -> String {
+        let lowered = token.lowercased()
+        guard lowered.count >= 6, lowered.allSatisfy({ $0.isLetter }),
+              !segmentationWords.contains(lowered) else { return token }
+        guard let parts = greedySegment(Array(lowered)), parts.count >= 2 else { return token }
+        return parts.joined(separator: " ")
+    }
+
+    /// Fewest-piece decomposition over the known-word set, or nil if the run has
+    /// no full decomposition. Tries longer pieces first so brand words win over
+    /// abbreviations.
+    private static func greedySegment(_ characters: [Character]) -> [String]? {
+        var memo: [Int: [String]?] = [:]
+        func solve(_ index: Int) -> [String]? {
+            if index == characters.count { return [] }
+            if let cached = memo[index] { return cached }
+            var best: [String]?
+            var length = min(Self.maxSegmentWordLength, characters.count - index)
+            while length >= 1 {
+                let piece = String(characters[index..<(index + length)])
+                if segmentationWords.contains(piece), let rest = solve(index + length),
+                   best == nil || rest.count + 1 < best!.count {
+                    best = [piece] + rest
+                }
+                length -= 1
+            }
+            memo[index] = best
+            return best
+        }
+        return solve(0)
+    }
+
+    private static let maxSegmentWordLength = 12
+
+    /// Words the glued-token splitter may use: brands, POS abbreviations, and
+    /// common receipt nouns. Built once from the shared lexicon.
+    private static let segmentationWords: Set<String> = {
+        var set = Set<String>()
+        func add(_ phrase: String) {
+            for word in phrase.lowercased().split(whereSeparator: { !$0.isLetter })
+            where word.count >= 3 {
+                set.insert(String(word))
+            }
+        }
+        ReceiptLexicon.words.forEach(add)
+        for (short, full) in shortcuts { add(short); add(full) }
+        commonReceiptWords.forEach(add)
+        return set
+    }()
+
+    private static let commonReceiptWords: [String] = [
+        "rice", "milk", "egg", "eggs", "bread", "noodles", "tea", "green",
+        "regular", "large", "small", "can", "bottle", "pack", "cheese", "cake",
+        "chicken", "pork", "beef", "fish", "water", "juice", "soap", "shampoo",
+        "toothpaste", "detergent", "sugar", "salt", "flour", "oil", "sauce",
+        "vinegar", "coffee", "chocolate", "vanilla", "strawberry", "mango",
+        "apple", "banana", "potato", "carrot", "onion", "garlic", "eggnog",
+        "crispy", "burger", "nuggets", "wings", "pizza", "sandwich", "spaghetti",
+        "meal", "drink", "beverage", "plate", "medium", "extra", "pieces",
+        "piece", "vitamin", "battery", "charger", "headset", "earphones",
+        "vegetable", "crackers", "biscuit", "cereal", "tuna", "sardines",
+        "canned", "powder", "cream", "fresh", "frozen", "instant", "cooking",
+        "soy", "corned", "peanut", "butter", "evaporated", "condensed",
+        "fabric", "conditioner", "dishwashing", "garbage", "trash", "toilet",
+        "paper", "sanitary", "diaper", "lotion", "tissue", "haircut", "laundry",
+        "prepaid", "gasoline", "parking", "thigh", "breast", "fillet",
+        "drumstick", "liempo", "steak",
+    ]
+
+    /// Drops a trailing item/SKU code and collapses stray separators left over
+    /// from decoding, so "Bread 0012" reads as "Bread".
+    static func tidy(_ input: String) -> String {
+        var text = input.replacingOccurrences(of: #"\s+\d{3,}\s*$"#, with: "", options: .regularExpression)
+        text = text.replacingOccurrences(of: #"\s{2,}"#, with: " ", options: .regularExpression)
+        return text.trimmingCharacters(in: CharacterSet(charactersIn: "-:.·•*#&+ "))
+    }
+
+    /// Human-readable form for display: strips a leftover package size and
+    /// title-cases the words, with preferred spellings for common brands.
+    static func displayName(_ input: String) -> String {
+        let withoutSize = input.replacingOccurrences(
+            of: #"\s*\d+\s*(?:pcs?|pc|kg|mg|g|ml|l|oz)\b"#,
+            with: "",
+            options: [.regularExpression, .caseInsensitive]
+        )
+        return withoutSize.split(separator: " ").map { word -> String in
+            let lower = word.lowercased()
+            if let fixed = properNouns[lower] { return fixed }
+            guard let first = word.first else { return "" }
+            return first.uppercased() + word.dropFirst().lowercased()
+        }.joined(separator: " ")
+    }
+
+    private static let properNouns: [String: String] = [
+        "mcdonald": "McDonald", "mcdonalds": "McDonald's", "jollibee": "Jollibee",
+        "chowking": "Chowking", "greenwich": "Greenwich", "shakeys": "Shakey's",
+        "starbucks": "Starbucks", "coke": "Coke", "iphone": "iPhone",
+        "skyflakes": "Skyflakes", "sky": "Sky",
+    ]
+
+    // MARK: - Helpers
+
+    private func matchesNoise(_ line: String) -> Bool {
+        Self.noiseRegex.firstMatch(in: line, range: NSRange(line.startIndex..., in: line)) != nil
     }
 
     private func lastAmount(in line: String) -> Decimal? {
-        guard let r = lastAmountRange(in: line) else { return nil }
-        return Money.parse(String(line[r]), currency: currencyCode)
+        guard let range = lastRange(Self.amountRegex, in: line) else { return nil }
+        return Money.parse(String(line[range]), currency: currencyCode)
     }
 
-    private func lastAmountRange(in line: String) -> Range<String.Index>? {
-        guard let last = Self.amountRegex.matches(in: line, range: NSRange(line.startIndex..., in: line)).last,
-              let range = Range(last.range, in: line) else { return nil }
+    /// Range of the trailing two-decimal price (the last thing on the line).
+    private func lastPriceRange(in line: String) -> Range<String.Index>? {
+        firstMatch(Self.priceAtEndRegex, in: line)?.whole
+    }
+
+    /// First match's whole range plus the value of capture `group` (default 1).
+    private func firstMatch(
+        _ regex: NSRegularExpression,
+        in string: String,
+        group: Int = 1
+    ) -> (whole: Range<String.Index>, value: String)? {
+        guard let match = regex.firstMatch(in: string, range: NSRange(string.startIndex..., in: string)),
+              let whole = Range(match.range, in: string) else { return nil }
+        let value = group < match.numberOfRanges
+            ? Range(match.range(at: group), in: string).map { String(string[$0]) } ?? ""
+            : ""
+        return (whole, value)
+    }
+
+    private func lastRange(_ regex: NSRegularExpression, in string: String) -> Range<String.Index>? {
+        guard let match = regex.matches(in: string, range: NSRange(string.startIndex..., in: string)).last,
+              let range = Range(match.range, in: string) else { return nil }
         return range
     }
 
-    private static let excluded = ["vat", "subtotal", "cash", "change", "discount", "tendered"]
+    // MARK: - Patterns
+
+    private static let totalKeywords = ["total", "amount due", "balance due"]
+
+    /// Price-bearing summary lines: taxes, fees, discounts, payments, totals.
+    /// Metadata without a price (TIN, address, phone) is already rejected by the
+    /// two-decimal price requirement, so it is intentionally absent here.
+    private static let noiseWords: [String] = [
+        "total", "subtotal", "sub total", "sub-total", "amount", "amount due",
+        "balance", "balance due", "outstanding",
+        "change", "cash", "tendered", "tender", "paid", "payment", "credit",
+        "debit", "card", "visa", "mastercard", "gcash", "maya", "paymaya",
+        "approved", "deposit", "rounding", "round off", "rounded", "tip",
+        "adjustment", "savings", "points", "earned",
+        "vat", "vatable", "exempt", "zero rated", "tax", "gst",
+        "service charge", "service fee", "service chg", "srvc chg", "surcharge",
+        "delivery fee", "delivery", "packaging", "convenience", "platform fee",
+        "handling", "processing", "booking fee", "bag charge", "eco bag",
+        "carrier bag", "rider",
+        "discount", "senior", "pwd",
+        "net", "gross", "less", "sales",
+        "qty", "quantity", "item count", "items sold", "no of items",
+        "bagger", "cashier", "invoice", "receipt", "order", "authcode", "auth",
+        "customer", "cust", "address", "terminal", "pos", "min", "trans",
+    ]
+
+    private static let noiseRegex = try! NSRegularExpression(
+        pattern: "\\b(" + noiseWords
+            .map { NSRegularExpression.escapedPattern(for: $0) }
+            .joined(separator: "|") + ")\\b",
+        options: [.caseInsensitive]
+    )
+
+    /// Point-of-sale abbreviations → full words (word-bounded, case-insensitive),
+    /// shared with the training-data generator via receipt_abbreviations.csv.
+    private static var shortcuts: [(String, String)] { ReceiptAbbreviations.pairs }
+
+    /// One compiled pattern per short form, built once.
+    private static let shortcutPatterns: [(NSRegularExpression, String)] = ReceiptAbbreviations.pairs.map {
+        let pattern = #"(?<![\p{L}\d])"# + NSRegularExpression.escapedPattern(for: $0.0) + #"(?![\p{L}\d])"#
+        return (try! NSRegularExpression(pattern: pattern, options: [.caseInsensitive]),
+                NSRegularExpression.escapedTemplate(for: $0.1))
+    }
+
     private static let amountRegex = try! NSRegularExpression(pattern: #"\d[\d,]*(?:\.\d{1,2})?"#)
-    private static let qtyMarkerRegex = try! NSRegularExpression(pattern: #"(\d+)\s*[xX@]\s*(\d[\d,]*(?:\.\d{1,2})?)"#)
-    private static let qtyPlainRegex = try! NSRegularExpression(pattern: #"\b(\d+)\s+(\d[\d,]*(?:\.\d{1,2})?)\s*$"#)
+    /// The trailing two-decimal price.
+    private static let priceAtEndRegex = try! NSRegularExpression(pattern: #"(\d[\d,]*\.\d{2})\s*$"#)
+    /// A unit-price marker followed by its amount: "@33.50", "$34.50", "*50.00".
+    private static let unitPriceRegex = try! NSRegularExpression(pattern: #"[@$*]\s*(\d[\d,]*\.\d{2})"#)
+    private static let leadingQtyRegex = try! NSRegularExpression(pattern: #"^\s*(\d{1,2})\s+(?=\S*[A-Za-z])"#)
+    private static let qtyMarkerRegex = try! NSRegularExpression(pattern: #"(?:^|\s)(\d{1,2})\s*[xX@$*]\s*$"#)
+    private static let trailingQtyRegex = try! NSRegularExpression(pattern: #"(?:^|\s)(\d{1,2})\s*$"#)
+    private static let leadingQtyRowRegex = try! NSRegularExpression(pattern: #"^\s*\d{1,2}\s+\S"#)
 }

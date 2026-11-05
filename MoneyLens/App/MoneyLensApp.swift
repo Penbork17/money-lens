@@ -11,21 +11,20 @@ struct MoneyLensApp: App {
             content
                 .tint(Theme.color.ink)
                 .buttonStyle(PressableButtonStyle())
+                // Theme is a fixed light palette; without this, dark appearance
+                // renders default-colored text white on the light base (invisible).
+                .preferredColorScheme(.light)
                 .modelContainer(for: [Receipt.self, LineItem.self, Category.self, Override.self])
         }
     }
 
     @ViewBuilder
     private var content: some View {
-        if settings.hasOnboarded {
-            if showRoot {
-                RootView()
-            } else {
-                LaunchView()
-                    .task { await showRootAfterLaunch() }
-            }
+        if showRoot {
+            RootView()
         } else {
-            OnboardingView()
+            LaunchView()
+                .task { await showRootAfterLaunch() }
         }
     }
     

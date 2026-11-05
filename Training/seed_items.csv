@@ -2496,3 +2496,251 @@ item_id,text,category
 2495,Currency Exchange,services
 2496,ATM Fee,services
 2497,Withdrawal Fee,services
+2498,Skyflakes,groceries
+2499,Nissin Eggnog,groceries
+2500,Del Monte Potato Crisps,groceries
+2501,Sprite,groceries
+2502,Gardenia White Bread,groceries
+2503,Dewberry,groceries
+2504,Green Tea,groceries
+2505,Turon,dining
+2506,Jack n Jill Piattos Cheese,groceries
+2507,Jack n Jill Nova Country Cheddar,groceries
+2508,Jack n Jill Chippy Barbecue,groceries
+2509,Jack n Jill Roller Coaster,groceries
+2510,Jack n Jill Pic-A Cheddar,groceries
+2511,Jack n Jill Mr Chips,groceries
+2512,Jack n Jill Tortillos,groceries
+2513,Jack n Jill Magic Flakes,groceries
+2514,Jack n Jill Cream-O,groceries
+2515,Jack n Jill Dewberry Strawberry,groceries
+2516,Jack n Jill Dewberry Blueberry Cheesecake,groceries
+2517,Jack n Jill Presto Creams,groceries
+2518,Jack n Jill Maxx Candy,groceries
+2519,Jack n Jill Cloud 9,groceries
+2520,Jack n Jill Chiz Curls,groceries
+2521,Jack n Jill Vcut Potato Chips,groceries
+2522,Jack n Jill Potato Chips,groceries
+2523,M.Y. San Sky Flakes,groceries
+2524,M.Y. San Grahams,groceries
+2525,M.Y. San Sky Flakes Condensada,groceries
+2526,M.Y. San Sky Flakes Fit,groceries
+2527,M.Y. San Lemon Square Cheese Cake,groceries
+2528,Rebisco Sandwich Chocolate,groceries
+2529,Rebisco Choco Mucho,groceries
+2530,Rebisco Crackers Butter,groceries
+2531,Rebisco Hansel Mocha,groceries
+2532,Monde Special Mamon,groceries
+2533,Monde Mamon,groceries
+2534,Monde Nissin Butter Coconut,groceries
+2535,Lemon Square Cheese Cake,groceries
+2536,Lemon Square Custard Cake,groceries
+2537,Fudgee Barr Chocolate,groceries
+2538,Fibisco Choco Chip Cookies,groceries
+2539,Oishi Ridges,groceries
+2540,Oishi Pillows,groceries
+2541,Oishi Marty's Cracklin,groceries
+2542,Oishi Smart C,groceries
+2543,Leslie's Clover Chips,groceries
+2544,Leslie's Cheezy,groceries
+2545,Leslie's Chicharon ni Mang Juan,groceries
+2546,Kinder Joy,groceries
+2547,Kinder Bueno,groceries
+2548,Kinder Chocolate,groceries
+2549,Nissin Wafer Eggnog,groceries
+2550,Nissin Eggnog Cookies,groceries
+2551,Lucky Me Instant Mami Chicken,groceries
+2552,Lucky Me Supreme La Paz Batchoy,groceries
+2553,Nissin Ramen Seafood,groceries
+2554,Del Monte Potato Crisps Original,groceries
+2555,Del Monte Tomato Sauce Sweet Style,groceries
+2556,Del Monte Pineapple Tidbits,groceries
+2557,Gardenia Classic White Bread,groceries
+2558,Gardenia High Fiber Wheat Bread,groceries
+2559,Gardenia Raisin Loaf,groceries
+2560,Gardenia Pandesal,groceries
+2561,Marby Super Loaf,groceries
+2562,Marby Whole Wheat Loaf,groceries
+2563,Marby Pandesal,groceries
+2564,Whole Wheat Loaf,groceries
+2565,Super Loaf Bread,groceries
+2566,Raisin Bread,groceries
+2567,Dutch Mill Yogurt Drink Strawberry,groceries
+2568,Dutch Mill Delight,groceries
+2569,Yakult Light,groceries
+2570,Yakult Five Pack,groceries
+2571,Selecta Fortified Milk,groceries
+2572,Magnolia Full Cream Milk,groceries
+2573,Magnolia Cheezee,groceries
+2574,Magnolia Butter,groceries
+2575,Magnolia Pudding Cup,groceries
+2576,Coco Mango Pudding Cup,groceries
+2577,Mango Pudding,groceries
+2578,Eden Cheese,groceries
+2579,Kraft Quickmelt Cheese,groceries
+2580,Cheddar Cheese,groceries
+2581,Nestle All Purpose Cream,groceries
+2582,Angel Kremdensada,groceries
+2583,Alaska Krem-Top,groceries
+2584,Bear Brand Adult Plus,groceries
+2585,Birch Tree Fortified,groceries
+2586,Anchor Milk Powder,groceries
+2587,Lady's Choice Real Mayonnaise,groceries
+2588,Lady's Choice Sandwich Spread,groceries
+2589,Lady's Choice Chicken Spread,groceries
+2590,Monster Energy Original,groceries
+2591,Monster Energy Ultra Zero,groceries
+2592,Monster Mango Loco,groceries
+2593,Monster Energy Drink,groceries
+2594,Red Bull Energy Drink,groceries
+2595,Cobra Energy Drink,groceries
+2596,Sting Energy Drink,groceries
+2597,Gatorade Blue Bolt,groceries
+2598,Pocari Sweat,groceries
+2599,Zesto Juice Drink,groceries
+2600,C2 Apple Green Tea,groceries
+2601,Nestea Iced Tea,groceries
+2602,Red Horse Beer,groceries
+2603,San Miguel Pale Pilsen,groceries
+2604,San Mig Light,groceries
+2605,San Miguel Beer,groceries
+2606,Tanduay Rhum,groceries
+2607,Emperador Brandy,groceries
+2608,Ginebra San Miguel Gin,groceries
+2609,Smirnoff Mule,groceries
+2610,Coke Zero,groceries
+2611,Coca-Cola Can,groceries
+2612,Sprite Can,groceries
+2613,Royal Tru Orange Can,groceries
+2614,Bounty Fresh Chicken Breast,produce
+2615,Bounty Fresh Chicken Thigh,produce
+2616,Bounty Fresh Chicken Drumstick,produce
+2617,Bounty Fresh Chicken Wings,produce
+2618,Bounty Fresh Whole Chicken,produce
+2619,Bounty Fresh Teriyaki Chicken,produce
+2620,Bounty Fresh Sweet and Sour Chicken,produce
+2621,Bounty Fresh Lemon Chicken,produce
+2622,Magnolia Chicken Drumstick,produce
+2623,Magnolia Chicken Thigh,produce
+2624,Magnolia Chicken Breast Fillet,produce
+2625,Magnolia Chicken Wings,produce
+2626,Magnolia Whole Chicken,produce
+2627,Chicken Thigh Fillet,produce
+2628,Chicken Cut-ups,produce
+2629,Pork Steak Cut,produce
+2630,Pork Liempo Sliced,produce
+2631,Pork Adobo Cut,produce
+2632,Pork Giniling,produce
+2633,Monterey Pork Belly,produce
+2634,Monterey Beef Sukiyaki Cut,produce
+2635,San Miguel Pork Steak,produce
+2636,Beef Sukiyaki Cut,produce
+2637,Beef Kenchi,produce
+2638,Bangus Belly,produce
+2639,Daing na Bangus,produce
+2640,Tilapia Whole,produce
+2641,RDL Papaya Soap,essentials
+2642,RDL Papaya Extract Soap,essentials
+2643,RDL Babyface Cleanser,essentials
+2644,Dr. Wong's Sulfur Soap,essentials
+2645,Sulfur Soap,essentials
+2646,Hana Shampoo Pink Passion,essentials
+2647,Hana Shampoo,essentials
+2648,Head & Shoulders Cool Menthol,essentials
+2649,Head & Shoulders Shampoo Sachet,essentials
+2650,Creamsilk Conditioner,essentials
+2651,Creamsilk Hair Reborn,essentials
+2652,Sunsilk Smooth and Manageable,essentials
+2653,Palmolive Naturals Shampoo,essentials
+2654,Palmolive Naturals Soap,essentials
+2655,Safeguard Pure White,essentials
+2656,Safeguard Lemon Fresh,essentials
+2657,Safeguard Body Wash,essentials
+2658,Silka Papaya Lotion,essentials
+2659,Belo Essentials Soap,essentials
+2660,Myra E Capsules,health
+2661,Colorista Hair Color,essentials
+2662,Colorista 2-Week Pink,essentials
+2663,Revlon Colorsilk,essentials
+2664,Bench Atlantis Cologne,essentials
+2665,Rexona Roll-on,essentials
+2666,Close Up Green Tea Toothpaste,essentials
+2667,Colgate Green Tea Toothpaste,essentials
+2668,Hapee Toothpaste,essentials
+2669,Glee Toothpaste,essentials
+2670,Modess Cottony Soft,essentials
+2671,Whisper Cottony Clean,essentials
+2672,EQ Dry Diapers,essentials
+2673,Unilove Baby Wipes,essentials
+2674,Surf Powder Rose Fresh,household
+2675,Surf Powder Kalamansi,household
+2676,Surf Bar Kalamansi,household
+2677,Surf Fabcon Cherry Blossom,household
+2678,Tide Bar,household
+2679,Tide Powder Original,household
+2680,Ariel Powder Sunrise Fresh,household
+2681,Breeze Powder,household
+2682,Champion Powder Detergent,household
+2683,Pride Detergent Bar,household
+2684,Calla Laundry Powder,household
+2685,Downy Antibac,household
+2686,Downy Garden Bloom,household
+2687,Del Fabric Conditioner,household
+2688,Joy Dishwashing Lemon,household
+2689,Zonrox Color Safe,household
+2690,Femme Bathroom Tissue 2 Ply,household
+2691,Femme Facial Tissue,household
+2692,Sanicare Bathroom Tissue,household
+2693,Kleenex Facial Tissue,household
+2694,Tissue 2 Ply,household
+2695,Green Bag,household
+2696,Ziploc Bag,household
+2697,Glad Wrap,household
+2698,McDonald's Chicken McNuggets,dining
+2699,McNuggets 6pc,dining
+2700,McDonald's McSpicy,dining
+2701,McDonald's McFloat,dining
+2702,McDonald's McFlurry,dining
+2703,McDonald's Burger McDo,dining
+2704,McDonald's Cheeseburger,dining
+2705,McDonald's Chicken McDo,dining
+2706,McDonald's Crispy Chicken Sandwich,dining
+2707,McDonald's Large Fries,dining
+2708,McDonald's Medium Fries,dining
+2709,McDonald's Coke Float,dining
+2710,McDonald's McCafe Iced Coffee,dining
+2711,McDonald's Breakfast Longganisa,dining
+2712,Large Fries,dining
+2713,Medium Fries,dining
+2714,Small Fries,dining
+2715,Fries Combo,dining
+2716,Crispy Chicken Sandwich,dining
+2717,Buttermilk Crispy Chicken,dining
+2718,Jollibee Chickenjoy 1pc,dining
+2719,Jollibee Chickenjoy 2pc,dining
+2720,Chickenjoy Bucket,dining
+2721,Jollibee Jolly Spaghetti,dining
+2722,Jollibee Jolly Crispy Fries,dining
+2723,Jollibee Champ,dining
+2724,Jollibee Tuna Pie,dining
+2725,Jollibee Burger Steak 2pc,dining
+2726,Chowking Chinese Style Fried Chicken,dining
+2727,Mang Inasal Paa Large,dining
+2728,Greenwich Overload Pizza,dining
+2729,KFC Zinger,dining
+2730,KFC Famous Bowl,dining
+2731,Macaroni Soup,dining
+2732,Sopas,dining
+2733,Arroz Caldo,dining
+2734,Lugaw,dining
+2735,Goto,dining
+2736,Chicken Mami,dining
+2737,Bulalo Soup,dining
+2738,Value Meal,dining
+2739,Combo Meal,dining
+2740,Rice Meal,dining
+2741,Extra Rice,dining
+2742,Plain Rice Cup,dining
+2743,Iced Tea Large,dining
+2744,Pineapple Juice Glass,dining
+2745,Softdrinks Regular,dining

@@ -27,11 +27,26 @@ targets:
     scheme:
       testTargets:
         - MoneyLensTests
+        - MoneyLensUITests
   MoneyLensTests:
     type: bundle.unit-test
     platform: iOS
     deploymentTarget: "17.0"
-    sources: [MoneyLensTests]
+    sources:
+      - MoneyLensTests
+      # Real receipt strings, shared with Training/train_classifier.swift.
+      - path: Training/receipt_eval.csv
+        buildPhase: resources
+    dependencies:
+      - target: MoneyLens
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+  MoneyLensUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources: [MoneyLensUITests]
     dependencies:
       - target: MoneyLens
     settings:
@@ -43,9 +58,20 @@ schemeTemplates:
       targets:
         MoneyLens: all
         MoneyLensTests: [test]
+        MoneyLensUITests: [test]
     test:
-      targets: [MoneyLensTests]
+      targets: [MoneyLensTests, MoneyLensUITests]
       config: Debug
 schemes:
   MoneyLens:
     templates: [MoneyLens]
+    build:
+      targets:
+        MoneyLens: all
+        MoneyLensTests: [test]
+        MoneyLensUITests: [test]
+    test:
+      config: Debug
+      targets:
+        - name: MoneyLensTests
+        - name: MoneyLensUITests

@@ -3,6 +3,8 @@ import SwiftData
 
 struct ReviewView: View {
     @Environment(\.modelContext) private var context
+    @EnvironmentObject private var router: AppRouter
+    @Environment(\.dismiss) private var dismiss
     @Bindable var receipt: Receipt
     @State private var showOverrideConfirmation = false
     @State private var overrideMessage = ""
@@ -20,7 +22,7 @@ struct ReviewView: View {
                         .font(Jost.body(size: 17))
                         .frame(height: 44)
                         .padding(.horizontal, Theme.space(1))
-                        .background(Theme.color.base)
+                        .background(Theme.color.surface)
                         .cornerRadius(Theme.radius)
                 }
                 .padding(.vertical, Theme.space(1))
@@ -31,8 +33,10 @@ struct ReviewView: View {
                             .font(Jost.body(size: 17))
                         Spacer()
                     }
-                    DatePicker("", selection: $receipt.date, displayedComponents: .date)
+                    DatePicker("Date", selection: $receipt.date, displayedComponents: .date)
                         .datePickerStyle(.compact)
+                        .labelsHidden()
+                        .accessibilityLabel("Date")
                         .frame(height: 44)
                 }
                 .padding(.vertical, Theme.space(1))
@@ -51,7 +55,7 @@ struct ReviewView: View {
                     .keyboardType(.decimalPad)
                     .frame(height: 44)
                     .padding(.horizontal, Theme.space(1))
-                    .background(Theme.color.base)
+                    .background(Theme.color.surface)
                     .cornerRadius(Theme.radius)
                 }
                 .padding(.vertical, Theme.space(1))
@@ -66,7 +70,7 @@ struct ReviewView: View {
                         .font(Jost.body(size: 17))
                         .frame(height: 44)
                         .padding(.horizontal, Theme.space(1))
-                        .background(Theme.color.base)
+                        .background(Theme.color.surface)
                         .cornerRadius(Theme.radius)
                 }
                 .padding(.vertical, Theme.space(1))
@@ -130,8 +134,34 @@ struct ReviewView: View {
         }
         .background(Theme.color.base)
         .scrollContentBackground(.hidden)
-        .keyboardSafe()
+        .safeAreaInset(edge: .bottom) {
+            Button(action: confirmAndSave) {
+                Text("Confirm & Save")
+                    .font(Jost.body(size: 17))
+                    .foregroundColor(Theme.color.base)
+                    .frame(maxWidth: .infinity)
+                    .frame(height: 52)
+                    .background(canConfirm ? Theme.color.ink : Theme.color.secondary)
+                    .cornerRadius(Theme.radius)
+            }
+            .disabled(!canConfirm)
+            .padding(.horizontal, Theme.space(2))
+            .padding(.top, Theme.space(1))
+            .padding(.bottom, Theme.space(2))
+            .background(Theme.color.base)
+        }
+        
         .navigationTitle("Review")
+    }
+    
+    private var canConfirm: Bool {
+        !receipt.merchant.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && receipt.total > 0
+    }
+    
+    private func confirmAndSave() {
+        try? context.save()
+        dismiss()
+        router.selectedTab = .dashboard
     }
     
     private var lineSum: Decimal {
@@ -193,11 +223,12 @@ struct CategoryPicker: View {
                     .foregroundColor(selectedCategory == nil ? Theme.color.secondary : Theme.color.ink)
                 Spacer()
                 Image(systemName: "chevron.down")
-                    .foregroundColor(Theme.color.ink.opacity(0.5))
+                    .foregroundColor(Theme.color.secondary)
+                    .accessibilityHidden(true)
             }
             .frame(height: 44)
             .padding(.horizontal, Theme.space(1))
-            .background(Theme.color.base)
+            .background(Theme.color.surface)
             .cornerRadius(Theme.radius)
         }
     }
@@ -214,7 +245,7 @@ struct LineItemEditor: View {
                 .font(Jost.body(size: 17))
                 .frame(height: 44)
                 .padding(.horizontal, Theme.space(1))
-                .background(Theme.color.base)
+                .background(Theme.color.surface)
                 .cornerRadius(Theme.radius)
             
             HStack(spacing: Theme.space(1)) {
@@ -232,7 +263,7 @@ struct LineItemEditor: View {
                     .keyboardType(.decimalPad)
                     .frame(height: 44)
                     .padding(.horizontal, Theme.space(1))
-                    .background(Theme.color.base)
+                    .background(Theme.color.surface)
                     .cornerRadius(Theme.radius)
                 }
                 .frame(maxWidth: .infinity)
@@ -251,7 +282,7 @@ struct LineItemEditor: View {
                     .keyboardType(.decimalPad)
                     .frame(height: 44)
                     .padding(.horizontal, Theme.space(1))
-                    .background(Theme.color.base)
+                    .background(Theme.color.surface)
                     .cornerRadius(Theme.radius)
                 }
                 .frame(maxWidth: .infinity)

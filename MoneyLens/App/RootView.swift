@@ -7,12 +7,12 @@ enum AppTab: Hashable {
 
 struct RootView: View {
     @Environment(\.modelContext) private var context
-    @State private var selectedTab: AppTab = .dashboard
+    @StateObject private var router = AppRouter()
 
     var body: some View {
         NavigationStack {
-            TabView(selection: $selectedTab) {
-                DashboardView(onScan: { selectedTab = .capture })
+            TabView(selection: $router.selectedTab) {
+                DashboardView(onScan: { router.selectedTab = .capture })
                     .tabItem { Label("Dashboard", systemImage: "chart.bar") }
                     .tag(AppTab.dashboard)
 
@@ -28,6 +28,7 @@ struct RootView: View {
                 ReviewView(receipt: receipt)
             }
         }
+        .environmentObject(router)
         .task { seedCategoriesIfNeeded() }
     }
 

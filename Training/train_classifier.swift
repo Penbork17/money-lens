@@ -1,24 +1,84 @@
 import Foundation
 import CreateML
+import NaturalLanguage
+import CoreML
 
-// Trains the shipped text classifier on the full synthetic set and writes
-// ItemClassifier.mlmodel. The reported validation accuracy is INFLATED:
-// CreateML splits rows, so variants of one base item leak across train/val.
-// Honest grouped-split estimate is ~0.54-0.59 (see task-7b-diagnostics.md).
+// Trains the shipped text classifier and writes ItemClassifier.mlmodel.
+//
+// Run from the repo root after `python3 Training/expand_variants.py`:
+//   swift Training/train_classifier.swift
+//
+// Three numbers per candidate algorithm, all scored the way the app uses the
+// model (a prediction below 0.5 confidence counts as "no answer" = wrong, since
+// CoreMLItemClassifier drops it):
+//   * receipt-style held-out — items never trained on, rendered the way POS
+//     terminals print them. This is the leak-free number and picks the winner.
+//   * grouped-val — the same held-out items in every variant form.
+//   * real receipts — Training/receipt_eval.csv, strings as printed on the
+//     photos in MoneyLensTests/Fixtures/Receipts. NOT leak-free: those photos
+//     were used to find brands missing from the seed, so it measures coverage
+//     of the brands seen so far, not generalization.
+// The winner is retrained on the full set and shipped.
 let root = URL(fileURLWithPath: FileManager.default.currentDirectoryPath)
-let dataURL = root.appendingPathComponent("Training/expanded.csv")
+func table(_ name: String) throws -> MLDataTable {
+    try MLDataTable(contentsOf: root.appendingPathComponent("Training/\(name).csv"))
+}
+func rows(_ name: String) throws -> [(String, String)] {
+    let text = try String(contentsOf: root.appendingPathComponent("Training/\(name).csv"), encoding: .utf8)
+    return text.split(whereSeparator: \.isNewline).dropFirst().compactMap { line in
+        let f = line.split(separator: ",", maxSplits: 1).map(String.init)
+        return f.count == 2 ? (f[0], f[1]) : nil
+    }
+}
+
+let full = try table("expanded")
+let train = try table("expanded_train")
+let valRows = try rows("expanded_val")
+let selectionRows = try rows("expanded_val_receipt")
+let receiptRows = try rows("receipt_eval_decoded")
+print("rows  full=\(full.rows.count)  train=\(train.rows.count)  val=\(valRows.count)  receipt-style=\(selectionRows.count)  receipts=\(receiptRows.count)")
+
+func score(_ classifier: MLTextClassifier, _ cases: [(String, String)], verbose: Bool = false) throws -> Double {
+    let url = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString + ".mlmodel")
+    try classifier.write(to: url)
+    let model = try NLModel(mlModel: try MLModel(contentsOf: try MLModel.compileModel(at: url)))
+    var correct = 0
+    for (text, label) in cases {
+        let top = model.predictedLabelHypotheses(for: text, maximumCount: 1).max { $0.value < $1.value }
+        let answer = (top?.value ?? 0) >= 0.5 ? top?.key : nil
+        if answer == label { correct += 1 }
+        if verbose && answer != label {
+            print(String(format: "    miss  %-45@ want %-11@ got %@ (%.2f)",
+                         text, label, answer ?? "nil", top?.value ?? 0))
+        }
+    }
+    return Double(correct) / Double(cases.count)
+}
+
+let candidates: [(String, MLTextClassifier.ModelAlgorithmType)] = [
+    ("maxEnt", .maxEnt(revision: 1)),
+    ("staticEmbedding", .transferLearning(.staticEmbedding, revision: 1)),
+]
+
+var best: (name: String, algorithm: MLTextClassifier.ModelAlgorithmType, selection: Double)?
+for (name, algorithm) in candidates {
+    let probe = try MLTextClassifier(
+        trainingData: train, textColumn: "text", labelColumn: "category",
+        parameters: MLTextClassifier.ModelParameters(algorithm: algorithm))
+    let selection = try score(probe, selectionRows)
+    let val = try score(probe, valRows)
+    let receipts = try score(probe, receiptRows)
+    print(String(format: "%-16@ receipt-style held-out %.3f   grouped-val %.3f   real-receipts %.3f",
+                 name, selection, val, receipts))
+    if best == nil || selection > best!.selection { best = (name, algorithm, selection) }
+}
+
+guard let winner = best else { exit(1) }
+let model = try MLTextClassifier(
+    trainingData: full, textColumn: "text", labelColumn: "category",
+    parameters: MLTextClassifier.ModelParameters(algorithm: winner.algorithm))
+print("\nshipping \(winner.name); misses on real receipts (model alone, keyword map not applied):")
+_ = try score(model, receiptRows, verbose: true)
 let modelURL = root.appendingPathComponent("MoneyLens/Resources/ItemClassifier.mlmodel")
-
-let data = try MLDataTable(contentsOf: dataURL)
-print("rows: \(data.rows.count)  columns: \(data.columnNames)")
-
-let classifier = try MLTextClassifier(trainingData: data, textColumn: "text", labelColumn: "category")
-
-// MLClassifierMetrics has no `.classification` member on this toolchain.
-let train = 1 - classifier.trainingMetrics.classificationError
-let valid = 1 - classifier.validationMetrics.classificationError
-print(String(format: "training accuracy:   %.4f", train))
-print(String(format: "validation accuracy: %.4f (INFLATED - row-level leakage)", valid))
-
-try classifier.write(to: modelURL)
+try model.write(to: modelURL)
 print("wrote \(modelURL.path)")

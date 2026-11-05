@@ -91,7 +91,7 @@ struct ManualEntryView: View {
                     .font(Jost.body(size: 17))
                     .frame(height: 44)
                     .padding(.horizontal, Theme.space(1))
-                    .background(Theme.color.base)
+                    .background(Theme.color.surface)
                     .cornerRadius(Theme.radius)
 
                 DatePicker("Date", selection: $draft.date, displayedComponents: .date)
@@ -104,7 +104,7 @@ struct ManualEntryView: View {
                     .keyboardType(.decimalPad)
                     .frame(height: 44)
                     .padding(.horizontal, Theme.space(1))
-                    .background(Theme.color.base)
+                    .background(Theme.color.surface)
                     .cornerRadius(Theme.radius)
 
                 TextField("Currency", text: $draft.currencyCode)
@@ -113,7 +113,7 @@ struct ManualEntryView: View {
                     .textInputAutocapitalization(.characters)
                     .frame(height: 44)
                     .padding(.horizontal, Theme.space(1))
-                    .background(Theme.color.base)
+                    .background(Theme.color.surface)
                     .cornerRadius(Theme.radius)
             }
 
@@ -128,7 +128,7 @@ struct ManualEntryView: View {
                             .font(Jost.body(size: 17))
                             .frame(height: 44)
                             .padding(.horizontal, Theme.space(1))
-                            .background(Theme.color.base)
+                            .background(Theme.color.surface)
                             .cornerRadius(Theme.radius)
 
                         HStack(spacing: Theme.space(1)) {
@@ -201,7 +201,7 @@ struct ManualEntryView: View {
         }
         .background(Theme.color.base)
         .scrollContentBackground(.hidden)
-        .keyboardSafe()
+        
     }
 
     private func save() {

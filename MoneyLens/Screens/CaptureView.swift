@@ -1,16 +1,17 @@
 import SwiftData
 import SwiftUI
 import UIKit
+import PhotosUI
 import CoreImage
 
 struct CaptureView: View {
     @Environment(\.modelContext) private var context
 
-    private let camera = CameraCaptureService()
-    private let importer = PhotoLibraryImportService()
     private let detector = VisionRectangleDetector()
     private let corrector = CIPerspectiveCorrector()
     private let recognizer = VisionTextRecognizer()
+    private let enhancer = CoreImageEnhancer()
+    private let ciContext = CIContext(options: [.cacheIntermediates: false])
     private let imageStore = ImageStore()
 
     @State private var status: CaptureStatus = .idle
@@ -19,6 +20,9 @@ struct CaptureView: View {
     @State private var showReview = false
     @State private var recoveryImageFilename: String?
     @State private var showRecovery = false
+    @State private var showCamera = false
+    @State private var showLibrary = false
+    @State private var libraryItem: PhotosPickerItem?
 
     enum CaptureStatus: Equatable {
         case idle
@@ -88,6 +92,31 @@ struct CaptureView: View {
                 attachedImageFilename: recoveryImageFilename
             )
         }
+        .fullScreenCover(isPresented: $showCamera) {
+            DocumentScanner { image in
+                showCamera = false
+                guard let image else { return }
+                status = .processing
+                process(image, isScanned: true)
+            }
+            .ignoresSafeArea()
+        }
+        .photosPicker(isPresented: $showLibrary, selection: $libraryItem, matching: .images)
+        .onChange(of: libraryItem) { _, item in
+            guard let item else { return }
+            libraryItem = nil
+            status = .processing
+            Task {
+                guard
+                    let data = try? await item.loadTransferable(type: Data.self),
+                    let image = UIImage(data: data)
+                else {
+                    resetAfter(CapturePipelineError.imageConversion)
+                    return
+                }
+                process(image)
+            }
+        }
     }
 
     @ViewBuilder
@@ -136,64 +165,67 @@ struct CaptureView: View {
 
     private func takePhoto() {
         guard status != .processing else { return }
-        status = .processing
-        Task {
-            do {
-                let image = try await camera.captureSingleImage()
-                process(image)
-            } catch {
-                resetAfter(error)
-            }
+        guard DocumentScanner.isSupported else {
+            errorMessage = "Scanning a document is not available on this device."
+            status = .failed
+            return
         }
+        showCamera = true
     }
 
     private func importPhoto() {
         guard status != .processing else { return }
-        status = .processing
-        Task {
-            do {
-                let image = try await importer.importSingleImage()
-                process(image)
-            } catch {
-                resetAfter(error)
-            }
-        }
+        libraryItem = nil
+        showLibrary = true
     }
 
     @MainActor
     private func resetAfter(_ error: Error) {
-        if Self.isCancellation(error) {
-            status = .idle
-            return
-        }
         errorMessage = error.localizedDescription
         status = .failed
     }
 
-    private static func isCancellation(_ error: Error) -> Bool {
-        if case .cancelled = error as? CameraCaptureError { return true }
-        if case .cancelled = error as? PhotoLibraryImportError { return true }
-        return false
-    }
-
     @MainActor
-    private func process(_ image: UIImage) {
+    private func process(_ image: UIImage, isScanned: Bool = false) {
         Task {
             do {
                 guard let input = CIImage(image: image) else { throw CapturePipelineError.imageConversion }
-                var ciImage = input
-                if let quad = try await detector.detect(in: input) {
-                    ciImage = try corrector.correct(input, quadrilateral: quad)
+                let currency = AppSettings.shared.defaultCurrencyCode
+                let parser = RegexReceiptParser(currencyCode: currency)
+
+                // A scanned page is already cropped and deskewed. A library photo
+                // is not, so try a perspective-corrected copy first, then the
+                // original — the pass that reads a total (or the most text) wins.
+                var candidates: [CIImage] = [input]
+                if !isScanned,
+                   let quad = try await detector.detect(in: input),
+                   let corrected = try? corrector.correct(input, quadrilateral: quad) {
+                    candidates.insert(corrected, at: 0)
                 }
-                guard let cgImage = CIContext().createCGImage(ciImage, from: ciImage.extent) else {
+
+                var best: (lines: [String], parsed: ParsedReceipt, colorImage: CGImage)?
+                for candidate in candidates {
+                    guard let colorImage = ciContext.createCGImage(candidate, from: candidate.extent) else { continue }
+                    // OCR reads the high-contrast gray copy first and falls back
+                    // to the raw color image if the enhanced pass finds no total.
+                    let ocrInputs = [enhancer.enhance(candidate), candidate].compactMap { $0 }
+                    for ocrInput in ocrInputs {
+                        guard let cgImage = ciContext.createCGImage(ocrInput, from: ocrInput.extent) else { continue }
+                        let lines = try await recognizer.recognizeText(in: cgImage)
+                        let parsed = try parser.parse(lines: lines)
+                        if best == nil || parsed.total != nil || lines.count > best!.lines.count {
+                            best = (lines, parsed, colorImage)
+                        }
+                        if parsed.total != nil { break }
+                    }
+                    if best?.parsed.total != nil { break }
+                }
+                guard let (lines, parsed, colorImage) = best else {
                     throw CapturePipelineError.imageConversion
                 }
-                let lines = try await recognizer.recognizeText(in: cgImage)
-                let currency = AppSettings.shared.defaultCurrencyCode
-                let parsed = try RegexReceiptParser(currencyCode: currency).parse(lines: lines)
 
                 let filename = "\(UUID().uuidString).jpg"
-                try imageStore.save(UIImage(cgImage: cgImage), filename: filename)
+                try imageStore.save(UIImage(cgImage: colorImage), filename: filename)
 
                 // Never record money we could not read. Hold the image for
                 // recovery, but persist no receipt until the parse yields a total.

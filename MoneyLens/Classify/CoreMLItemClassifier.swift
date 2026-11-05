@@ -16,9 +16,15 @@ final class CoreMLItemClassifier: ItemClassifier {
     }
 
     func classify(_ name: String) -> CategoryID? {
-        // Below 0.6 the top label is too uncertain to trust; fall back to `other`.
-        let hypotheses = model.predictedLabelHypotheses(for: name, maximumCount: 1)
-        guard let top = hypotheses.max(by: { $0.value < $1.value }), top.value >= 0.6 else {
+        // The model is trained on ItemKey.normalize output of decoded receipt
+        // text (Training/expand_variants.py mirrors the parser); feed it the
+        // same form. Below 0.5 confidence the answer is dropped so a weak guess
+        // falls through to "Other" rather than a confidently wrong category;
+        // Training/train_classifier.swift scores candidates with this cut-off.
+        let key = ItemKey.normalize(name)
+        guard !key.isEmpty else { return nil }
+        let hypotheses = model.predictedLabelHypotheses(for: key, maximumCount: 1)
+        guard let top = hypotheses.max(by: { $0.value < $1.value }), top.value >= 0.5 else {
             return nil
         }
         return CategoryID(rawValue: top.key)

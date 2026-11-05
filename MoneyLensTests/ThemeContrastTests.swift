@@ -3,7 +3,7 @@ import XCTest
 @testable import MoneyLens
 
 private enum ThemeTone {
-    case ink, secondary, accent, mint, base
+    case ink, secondary, accent, mint, base, surface, danger
 }
 
 private extension Theme.color {
@@ -14,6 +14,8 @@ private extension Theme.color {
         case .accent: accent
         case .mint: mint
         case .base: base
+        case .surface: surface
+        case .danger: danger
         }
     }
 }
@@ -30,6 +32,11 @@ final class ThemeContrastTests: XCTestCase {
 
     func testButtonTextOnInkClearsFourPointFive() {
         XCTAssertGreaterThanOrEqual(ratio(.base, .ink), 4.5)
+    }
+
+    func testDangerClearsFourPointFiveOnBaseAndSurface() {
+        XCTAssertGreaterThanOrEqual(ratio(.danger, .base), 4.5)
+        XCTAssertGreaterThanOrEqual(ratio(.danger, .surface), 4.5)
     }
 
     func testAccentIsNonTextChromeOnly() {
