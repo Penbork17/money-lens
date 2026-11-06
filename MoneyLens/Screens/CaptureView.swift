@@ -308,21 +308,27 @@ struct CaptureView: View {
     private func makeReceipt(from parsed: ParsedReceipt, total: Decimal, rawText: String, imageFilename: String, currencyCode: String) -> Receipt {
         let overrides = (try? context.fetch(FetchDescriptor<Override>())) ?? []
         let categories = (try? context.fetch(FetchDescriptor<Category>())) ?? []
+        let history = PurchaseHistory(receipts: (try? context.fetch(FetchDescriptor<Receipt>())) ?? [])
         let classifier = ClassifierService(
             classifier: CoreMLItemClassifier.loadFromBundle() ?? FallbackItemClassifier(),
             overrides: overrides,
             categories: categories,
-            store: parsed.store
+            store: parsed.store,
+            merchant: parsed.merchant,
+            names: NameChooser(history: history)
         )
         let lineItems = parsed.lines.map { line in
-            let resolved = classifier.resolve(line.name)
+            let resolved = classifier.resolve(line.name, printed: line.printedText, unitPrice: line.unitPrice)
             return LineItem(
                 name: resolved.displayName ?? line.name,
                 quantity: line.quantity,
                 unitPrice: line.unitPrice,
                 category: resolved.category,
                 printedName: line.name,
-                needsReview: resolved.needsReview
+                needsReview: resolved.needsReview,
+                receiptText: line.printedText,
+                nameIsGuess: resolved.nameIsGuess,
+                nameSuggestions: resolved.suggestions
             )
         }
         // Non-itemized receipts carry one receipt-level category; itemized ones

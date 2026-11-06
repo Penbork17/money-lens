@@ -29,4 +29,14 @@ final class CoreMLItemClassifier: ItemClassifier {
         }
         return CategoryID(rawValue: top.key)
     }
+
+    func probabilities(_ name: String) -> [CategoryID: Double] {
+        let key = ItemKey.normalize(name)
+        guard !key.isEmpty else { return [:] }
+        var result: [CategoryID: Double] = [:]
+        for (label, p) in model.predictedLabelHypotheses(for: key, maximumCount: CategoryID.allCases.count) {
+            if let id = CategoryID(rawValue: label) { result[id] = p }
+        }
+        return result
+    }
 }

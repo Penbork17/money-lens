@@ -40,11 +40,13 @@ final class LearningAndInsightsTests: XCTestCase {
     }
 
     func testCommitRenamesOnlyRecordsChangedNames() throws {
+        let renamed = LineItem(name: "Magcs Chixthigh", unitPrice: 5, category: category(.produce), printedName: "Magcs Chixthigh")
         let receipt = Receipt(merchant: "Store", total: 10, currencyCode: "PHP", lineItems: [
-            LineItem(name: "Magnolia Chicken Thigh", unitPrice: 5, category: category(.produce), printedName: "Magcs Chixthigh"),
+            renamed,
             LineItem(name: "Rice", unitPrice: 5, printedName: "Rice"),
         ])
         context.insert(receipt)
+        renamed.name = "Magnolia Chicken Thigh"   // the user types over the scanned name
         Learning.commitRenames(in: receipt, into: context)
         let overrides = try context.fetch(FetchDescriptor<Override>())
         XCTAssertEqual(overrides.count, 1)

@@ -65,6 +65,10 @@ var candidates: [(String, MLTextClassifier.ModelAlgorithmType)] = [
 // because its embedding model is an OS asset that isn't available on device
 // without a download, which this offline app can't rely on. It also made
 // confidently wrong calls (1.00 confidence) that skip the 0.5 safety cut-off.
+// ONLY_MAXENT=1 skips the comparison (maxEnt has won every run so far).
+if ProcessInfo.processInfo.environment["ONLY_MAXENT"] == "1" {
+    candidates = [("maxEnt", .maxEnt(revision: 1))]
+}
 if ProcessInfo.processInfo.environment["INCLUDE_BERT"] == "1" {
     candidates.append(("bertEmbedding", .transferLearning(.bertEmbedding, revision: 1)))
 }

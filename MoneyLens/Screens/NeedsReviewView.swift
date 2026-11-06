@@ -107,7 +107,8 @@ struct NeedsReviewView: View {
             if !receipt.merchant.isEmpty { parts.append(receipt.merchant) }
             parts.append(receipt.date.formatted(.dateTime.month(.abbreviated).day()))
         }
-        if let printed = item.printedName, printed != item.name { parts.append("printed “\(printed)”") }
+        if item.nameIsGuess { parts.append("name is a best guess") }
+        if let printed = item.receiptText ?? item.printedName, printed != item.name { parts.append("printed “\(printed)”") }
         return parts.joined(separator: " · ")
     }
 }

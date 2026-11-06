@@ -75,6 +75,25 @@ final class ReceiptAbbreviationTests: XCTestCase {
         XCTAssertGreaterThanOrEqual(accuracy, Self.minimumAccuracy, misses.joined(separator: "\n"))
     }
 
+    /// What Review would show for every real line: decoded text, then the
+    /// name after the catalog. Prints a table; the expectations live in
+    /// Training/name_eval.csv once written.
+    func testRealReceiptNamesReport() throws {
+        let url = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "receipt_eval", withExtension: "csv"))
+        let rows = try String(contentsOf: url, encoding: .utf8)
+            .split(whereSeparator: \.isNewline).dropFirst()
+            .map { $0.split(separator: ",").map(String.init) }
+        let service = ClassifierService(classifier: FallbackItemClassifier(), overrides: [])
+        var lines: [String] = []
+        for row in rows {
+            let decoded = try name(for: row[0])
+            let resolved = service.resolve(decoded, printed: row[0])
+            let shown = resolved.displayName ?? decoded
+            lines.append("NAME| \(row[0]) | \(decoded) | \(shown) | \(resolved.nameIsGuess ? "guess" : "") | \(resolved.suggestions.joined(separator: "; "))")
+        }
+        print(lines.joined(separator: "\n"))
+    }
+
     /// Floor for the end-to-end check; raise it as the model improves.
     private static let minimumAccuracy = 0.95
 

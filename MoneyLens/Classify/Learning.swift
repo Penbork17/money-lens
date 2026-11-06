@@ -13,12 +13,45 @@ enum Learning {
         OverrideStore.record(name: item.learningName, category: category, into: context)
     }
 
-    /// The user confirmed the app's guess is right.
+    /// The user confirmed the app's guess is right — its category and, if
+    /// the name was a best guess, the name too.
     static func confirm(_ item: LineItem, into context: ModelContext) {
         item.needsReview = false
+        if item.nameIsGuess {
+            item.nameIsGuess = false
+            item.autoName = nil
+            if let printed = item.printedName {
+                OverrideStore.recordRename(printed: printed, displayName: item.name,
+                                           category: item.category, into: context)
+            }
+        }
         if let category = item.category {
             OverrideStore.record(name: item.learningName, category: category, into: context)
         }
+    }
+
+    /// The user picked one of the suggested names in Review. It counts as
+    /// their rename (remembered on save), and the category follows the new
+    /// name unless they already chose one for this item.
+    static func chooseName(_ name: String, for item: LineItem, into context: ModelContext) {
+        item.name = name
+        item.nameIsGuess = false
+        item.autoName = nil
+        let overrides = (try? context.fetch(FetchDescriptor<Override>())) ?? []
+        guard OverrideStore.match(name: item.learningName, overrides: overrides)?.category == nil else {
+            item.needsReview = false
+            return
+        }
+        let categories = (try? context.fetch(FetchDescriptor<Category>())) ?? []
+        let learned = ((try? context.fetch(FetchDescriptor<LearnedStore>())) ?? []).map(\.merchant)
+        let merchant = item.receipt?.merchant
+        let store = merchant.flatMap { MerchantDirectory.find(name: $0, learned: learned) }
+        let service = ClassifierService(classifier: CoreMLItemClassifier.loadFromBundle() ?? FallbackItemClassifier(),
+                                        overrides: overrides, categories: categories,
+                                        store: store, merchant: merchant)
+        let resolved = service.resolve(name)
+        item.category = resolved.category
+        item.needsReview = resolved.source == .storeGuess || resolved.source == .unknown
     }
 
     /// Remembers every item the user renamed on this receipt, so the next
@@ -27,6 +60,9 @@ enum Learning {
         for item in receipt.lineItems {
             guard let printed = item.printedName,
                   ItemKey.normalize(item.name) != ItemKey.normalize(printed),
+                  // The app's own pick isn't a correction; a best guess is
+                  // learned only once the user confirms it.
+                  item.autoName.map({ ItemKey.normalize($0) != ItemKey.normalize(item.name) }) ?? true,
                   !item.name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { continue }
             OverrideStore.recordRename(printed: printed, displayName: item.name,
                                        category: item.category, into: context)

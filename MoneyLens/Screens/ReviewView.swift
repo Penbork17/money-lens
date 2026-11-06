@@ -76,10 +76,15 @@ struct ReviewView: View {
                 .listRowBackground(Theme.color.surface)
             } else {
                 Section {
+                    if decodedCount > 0 { decodingSummary }
                     ForEach(receipt.lineItems) { item in
-                        LineItemEditor(item: item) { oldCategory, newCategory in
+                        LineItemEditor(item: item, onCategoryChanged: { oldCategory, newCategory in
                             handleCategoryChange(item: item, oldCategory: oldCategory, newCategory: newCategory)
-                        }
+                        }, onNameChosen: { name in
+                            let confirming = name == item.name
+                            Learning.chooseName(name, for: item, into: context)
+                            toast(confirming ? "Got it — keeping \(name)" : "Renamed to \(name)")
+                        })
                     }
                     .onDelete { indices in
                         for index in indices {
@@ -169,6 +174,30 @@ struct ReviewView: View {
         return formatter.string(from: value as NSDecimalNumber) ?? "0"
     }
 
+    private var decodedCount: Int { receipt.lineItems.filter(\.wasDecoded).count }
+    private var guessCount: Int { receipt.lineItems.filter(\.nameIsGuess).count }
+
+    /// "Worked out 6 short forms · 1 best guess to check"
+    private var decodingSummary: some View {
+        HStack(spacing: 10) {
+            Image(systemName: "text.magnifyingglass")
+                .font(.system(size: 15, weight: .semibold))
+                .foregroundStyle(Theme.color.accent)
+            VStack(alignment: .leading, spacing: 2) {
+                Text("Worked out \(decodedCount) of \(receipt.lineItems.count) receipt names")
+                    .font(Jost.headline(size: 15))
+                    .foregroundStyle(Theme.color.ink)
+                Text(guessCount == 0
+                     ? "The printed text is under each name."
+                     : "\(guessCount) best \(guessCount == 1 ? "guess" : "guesses") to check — tap “Other names” to fix.")
+                    .font(Jost.caption(size: 13))
+                    .foregroundStyle(Theme.color.secondary)
+            }
+        }
+        .padding(.vertical, 4)
+        .accessibilityElement(children: .combine)
+    }
+
     private func addLineItem() {
         let newItem = LineItem(name: "", quantity: 1, unitPrice: 0, receipt: receipt)
         context.insert(newItem)
@@ -254,6 +283,8 @@ struct CategoryPicker: View {
 struct LineItemEditor: View {
     @Bindable var item: LineItem
     var onCategoryChanged: ((Category?, Category?) -> Void)?
+    /// A suggested name was picked, or the best guess confirmed (same name).
+    var onNameChosen: ((String) -> Void)?
     @State private var previousCategory: Category?
 
     var body: some View {
@@ -265,6 +296,13 @@ struct LineItemEditor: View {
                 Text(Money.format(item.lineTotal, currencyCode: currency))
                     .font(Jost.headline())
                     .foregroundStyle(Theme.color.ink)
+            }
+            .onChange(of: item.name) { _, newName in
+                // Typing over a best guess settles it.
+                if item.nameIsGuess, newName != item.autoName { item.nameIsGuess = false }
+            }
+            if let printed = item.receiptText, item.wasDecoded || item.nameIsGuess || !item.nameSuggestions.isEmpty {
+                printedLine(printed)
             }
             HStack(spacing: 8) {
                 CategoryPicker(selectedCategory: $item.category)
@@ -299,6 +337,57 @@ struct LineItemEditor: View {
 
     private var currency: String {
         item.receipt?.currencyCode ?? AppSettings.shared.defaultCurrencyCode
+    }
+
+    /// What the receipt actually printed, a "Best guess" tag, and other names.
+    private func printedLine(_ printed: String) -> some View {
+        HStack(spacing: 6) {
+            Image(systemName: "receipt")
+                .font(.system(size: 11))
+                .foregroundStyle(Theme.color.secondary)
+            Text(printed)
+                .font(.system(.caption, design: .monospaced))
+                .foregroundStyle(Theme.color.secondary)
+                .lineLimit(1)
+                .truncationMode(.middle)
+                .accessibilityLabel("Printed on the receipt: \(printed)")
+            if item.nameIsGuess {
+                Text("Best guess")
+                    .font(Jost.caption(size: 12))
+                    .foregroundStyle(Theme.color.ink)
+                    .padding(.horizontal, 7)
+                    .padding(.vertical, 2)
+                    .background(Theme.color.warningFill, in: Capsule())
+            }
+            Spacer(minLength: 4)
+            if let onNameChosen, item.nameIsGuess || !item.nameSuggestions.isEmpty {
+                Menu {
+                    if item.nameIsGuess {
+                        Button { onNameChosen(item.name) } label: {
+                            Label("“\(item.name)” is right", systemImage: "checkmark")
+                        }
+                    }
+                    if !item.nameSuggestions.isEmpty {
+                        Section("Did you mean") {
+                            ForEach(item.nameSuggestions, id: \.self) { name in
+                                Button(name) { onNameChosen(name) }
+                            }
+                        }
+                    }
+                } label: {
+                    HStack(spacing: 3) {
+                        Text("Other names")
+                        Image(systemName: "chevron.down")
+                            .font(.system(size: 10, weight: .semibold))
+                    }
+                    .font(Jost.caption(size: 13))
+                    .foregroundStyle(Theme.color.ink)
+                    .frame(minHeight: 32)
+                    .contentShape(Rectangle())
+                }
+                .accessibilityLabel("Other names for \(item.name)")
+            }
+        }
     }
 
     private func smallField(_ label: String, value: Binding<String>, width: CGFloat) -> some View {

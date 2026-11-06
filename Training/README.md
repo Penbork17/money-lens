@@ -1,6 +1,14 @@
 # Training the item classifier
 
-Money Lens decides each receipt line's category in this order
+Money Lens first works out what each line *is* (`NameChooser.swift`): a
+rename you taught, the name it had the last time this store printed it
+(`PurchaseHistory.swift`), or the closest full product in
+`MoneyLens/Resources/product_catalog.csv` (`NameMatcher.swift` aligns printed
+words to product words: "Dwbry" → Dewberry, "Chs Ck" → Cheesecake). A catalog
+name replaces the decoded text only when it explains every printed word; near
+ties are shown as a marked "best guess".
+
+It then decides the category in this order
 (`MoneyLens/Classify/ClassifierService.swift`):
 
 1. **Your corrections.** A category you pick in Review always wins.
@@ -10,9 +18,15 @@ Money Lens decides each receipt line's category in this order
    stations Transport, telcos and utilities Bills.
 3. **Keyword map.** `KeywordItemClassifier.swift`, high-precision brand and
    staple words. It stays silent when words disagree ("Coco Mango Pudding").
+   A receipt from an unknown store that prints "Dine In", "Table 4" or
+   "Service Charge" is treated as a restaurant.
+3. **Past purchases and confident catalog matches** bring their category.
 4. **Specialty shops.** Uniqlo → Clothing, Pet Express → Pets, etc.
 5. **The CoreML model.** `MoneyLens/Resources/ItemClassifier.mlmodel`, which this
-   folder trains.
+   folder trains. Its answer is weighed by what the store sells
+   (`StorePrior.swift`: at a pharmacy "Natal Plus Cap" is medicine, not
+   clothing). A lone keyword ("pork" in "Hunts Pork Beans") gives way when
+   the weighed model is confident about something else.
 6. **The store's likely category**, then **Other**.
 
 ## Rebuilding the model
@@ -22,6 +36,8 @@ Run from the repo root:
 ```bash
 python3 Training/relabel_seed.py      # move items into the 17-category taxonomy
 python3 Training/merge_seed.py        # add seed_additions_*.csv to seed_items.csv
+python3 Training/merge_abbreviations.py  # add abbreviations_*.csv to the app's table
+python3 Training/build_catalog.py     # full product names for the name matcher
 python3 Training/expand_variants.py   # render training variants
 swift Training/train_classifier.swift # compare algorithms, ship the best (~15 min)
 ```
@@ -36,6 +52,10 @@ All four are idempotent.
 | `seed_additions_ph*.csv` | Philippine brands, stores and products, merged into the seed |
 | `../MoneyLens/Resources/receipt_abbreviations.csv` | ~350 POS short forms (`SFGRD` → safeguard). The app decodes with it; the generator uses it in reverse |
 | `receipt_eval.csv` | 43 lines as printed on the photos in `MoneyLensTests/Fixtures/Receipts` |
+| `holdout_eval.csv` | 164 lines from `MoneyLensTests/Fixtures/HoldoutReceipts`, never used for training |
+| `gen_seed_ph3.py` | round 3: ~2,300 PH brands, products, dishes and services, with sources |
+| `abbreviations_ph3.csv` | round 3 short forms, merged into the app's table |
+| `holdout_guard.py`, `vocab_before_holdout.json` | the leak guard (below) |
 
 `expand_variants.py` writes each product the way a POS terminal prints it:
 vowels dropped (`Dwbry`), words truncated, CamelCase gluing, sizes appended,
@@ -51,6 +71,18 @@ train, scored 0.514 receipt-style held-out vs maxEnt's 0.504 (within noise), and
 embedding model is an OS asset the device doesn't have offline, and this app
 never downloads. It also made confidently wrong calls (1.00 confidence) that
 slip past the 0.5 cut-off. maxEnt stays the shipped model.
+
+## The honest test
+
+`holdout_eval.csv` comes from receipt photos added after the model was built
+(duplicates of training photos removed). `HoldoutEvalTests` runs each line
+through the full app pipeline and prints the score.
+
+New data was added under a leak guard: with `HOLDOUT_GUARD=1`, `merge_seed.py`
+and `merge_abbreviations.py` skip any row using a word first seen on those
+photos (one the data didn't already contain). The guarded score is the honest
+one; the shipped data then adds the held-back rows, so later scores on this
+set are optimistic. Collect another set of photos for the next honest check.
 
 ## Reading the numbers
 

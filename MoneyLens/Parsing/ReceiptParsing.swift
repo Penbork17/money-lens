@@ -16,6 +16,8 @@ struct ParsedLineItem {
     let name: String
     let quantity: Decimal
     let unitPrice: Decimal
+    /// The name exactly as printed, before decoding.
+    var printedText: String? = nil
 }
 
 struct RegexReceiptParser: ReceiptParsing {
@@ -33,8 +35,12 @@ struct RegexReceiptParser: ReceiptParsing {
         let total = detectTotal(in: merged)
         // A known chain wins over the first header line, which is often the
         // operating company ("GOLDEN ARCHES DEVELOPMENT CORP" → McDonald's).
-        let store = MerchantDirectory.find(in: merged, learned: learnedStores)
-        let merchant = store?.name ?? detectMerchant(in: merged)
+        let known = MerchantDirectory.find(in: merged, learned: learnedStores)
+        let merchant = known?.name ?? detectMerchant(in: merged)
+        // An unknown store whose receipt says "Dine In", "Table 4" or
+        // "Service Charge" is a restaurant, whatever its name.
+        let store = known ?? (Self.looksLikeRestaurant(merged)
+            ? Merchant(name: merchant ?? "", kind: .restaurant, aliases: []) : nil)
         let candidates = merged.filter(isCandidate)
 
         // Any line with a name and a price is an item — even a single one.
@@ -185,6 +191,17 @@ struct RegexReceiptParser: ReceiptParsing {
         return stripped
     }
 
+    /// Lines only restaurant receipts print.
+    static func looksLikeRestaurant(_ lines: [String]) -> Bool {
+        lines.contains { line in
+            restaurantMarker.firstMatch(in: line, range: NSRange(line.startIndex..., in: line)) != nil
+        }
+    }
+
+    private static let restaurantMarker = try! NSRegularExpression(
+        pattern: #"\b(?:dine[\s-]?in|take[\s-]?out|for\s+here|table\s*(?:no\.?|:|\x23)?\s*\d|service\s*ch(?:a?r)?ge?|svc\.?\s*chg|s\.?c\.?\s*\(?10\s*%|(?:cust(?:omer)?|guest|pax)\s*count|no\.?\s*of\s*guests?|server\s*:)"#,
+        options: .caseInsensitive)
+
     // MARK: - Item parsing
 
     private func parseItem(_ raw: String) -> ParsedLineItem? {
@@ -228,10 +245,11 @@ struct RegexReceiptParser: ReceiptParsing {
         // Decode twice: the first pass catches mixed-case glued forms ("McDo"),
         // the split exposes whole words inside longer runs ("NissinEggnogReg130"
         // → "Nissin Eggnog Reg 130"), the second pass decodes those.
+        let printed = name.trimmingCharacters(in: .whitespaces)
         let decoded = Self.expandShortcuts(Self.splitConcatenated(Self.expandShortcuts(name)))
         name = Self.displayName(Self.tidy(decoded))
         guard name.filter({ $0.isLetter }).count >= 2 else { return nil }
-        return ParsedLineItem(name: name, quantity: quantity, unitPrice: unitPrice)
+        return ParsedLineItem(name: name, quantity: quantity, unitPrice: unitPrice, printedText: printed)
     }
 
     private func integralQuotient(_ total: Decimal, _ unit: Decimal) -> Decimal? {
@@ -426,7 +444,18 @@ struct RegexReceiptParser: ReceiptParsing {
     // MARK: - Helpers
 
     private func matchesNoise(_ line: String) -> Bool {
-        Self.noiseRegex.firstMatch(in: line, range: NSRange(line.startIndex..., in: line)) != nil
+        guard Self.noiseRegex.firstMatch(in: line, range: NSRange(line.startIndex..., in: line)) != nil else {
+            return false
+        }
+        // Some payment words are also brands: "MAYA ORIGINAL HOTCAKE",
+        // "TENDER CARE BODY WASH", "GREETING CARD". With them removed, a
+        // product line still has words of its own and nothing else noisy.
+        let stripped = line.replacingOccurrences(of: Self.brandLikeNoise, with: " ",
+                                                 options: [.regularExpression, .caseInsensitive])
+        guard stripped != line else { return true }
+        let words = stripped.split(whereSeparator: { !$0.isLetter }).filter { $0.count >= 3 }
+        let stillNoise = Self.noiseRegex.firstMatch(in: stripped, range: NSRange(stripped.startIndex..., in: stripped)) != nil
+        return stillNoise || words.count < 2
     }
 
     private func lastAmount(in line: String) -> Decimal? {
@@ -484,6 +513,9 @@ struct RegexReceiptParser: ReceiptParsing {
         "bagger", "cashier", "invoice", "receipt", "order", "authcode", "auth",
         "customer", "cust", "address", "terminal", "pos", "min", "trans",
     ]
+
+    /// Noise words that are also product or brand words.
+    private static let brandLikeNoise = #"\b(?:maya|tender|card|points|savings)\b"#
 
     private static let noiseRegex = try! NSRegularExpression(
         pattern: "\\b(" + noiseWords

@@ -38,6 +38,9 @@ targets:
       # Real receipt strings, shared with Training/train_classifier.swift.
       - path: Training/receipt_eval.csv
         buildPhase: resources
+      # Lines from photos never used for training or seed curation.
+      - path: Training/holdout_eval.csv
+        buildPhase: resources
     dependencies:
       - target: MoneyLens
     settings:

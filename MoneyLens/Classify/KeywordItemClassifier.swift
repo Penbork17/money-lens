@@ -15,7 +15,16 @@ import Foundation
 /// the call to the trained model, which weighs every word instead of
 /// trusting whichever flavour or ingredient happened to be listed first.
 enum KeywordItemClassifier {
+    /// How sure a keyword match is: a restaurant brand or a multi-word phrase
+    /// ("corned beef") is specific; a lone word ("pork", "banana") can be part
+    /// of something else ("Pork and Beans", "Banana Catsup").
+    enum Strength { case brand, phrase, word }
+
     static func classify(_ name: String) -> CategoryID? {
+        match(name)?.category
+    }
+
+    static func match(_ name: String) -> (category: CategoryID, strength: Strength)? {
         let key = ItemKey.normalize(name)
         guard !key.isEmpty else { return nil }
         let tokens = Set(key.split(separator: " ").map(String.init))
@@ -23,11 +32,11 @@ enum KeywordItemClassifier {
         let matches = entries.filter { entry in
             entry.term.contains(" ") ? padded.contains(" \(entry.term) ") : tokens.contains(entry.term)
         }
-        if matches.contains(where: { restaurantBrands.contains($0.term) }) { return .dining }
+        if matches.contains(where: { restaurantBrands.contains($0.term) }) { return (.dining, .brand) }
         let phrases = Set(matches.filter { $0.term.contains(" ") }.map(\.category))
-        if !phrases.isEmpty { return phrases.count == 1 ? phrases.first : nil }
+        if !phrases.isEmpty { return phrases.count == 1 ? phrases.first.map { ($0, .phrase) } : nil }
         let words = Set(matches.map(\.category))
-        return words.count == 1 ? words.first : nil
+        return words.count == 1 ? words.first.map { ($0, .word) } : nil
     }
 
     private struct Entry {

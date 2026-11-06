@@ -314,4 +314,19 @@ final class RegexReceiptParserTests: XCTestCase {
             XCTAssertEqual(line.quantity, Decimal(1), "\(line.name) quantity")
         }
     }
+
+    func testMayaBrandLineIsAnItemButMayaPaymentIsNot() throws {
+        let receipt = try RegexReceiptParser(currencyCode: "PHP").parse(lines: [
+            "STORE", "MAYA ORIGINAL HOTCAKE 70.00", "TOTAL 70.00", "MAYA 70.00",
+        ])
+        XCTAssertEqual(receipt.lines.map(\.name), ["Maya Original Hotcake"])
+    }
+
+    func testDineInMarksAnUnknownStoreAsARestaurant() throws {
+        let receipt = try RegexReceiptParser(currencyCode: "PHP").parse(lines: [
+            "SARI SARAP KITCHEN", "Table: 4", "Sisig 250.00", "TOTAL 250.00",
+        ])
+        XCTAssertEqual(receipt.store?.kind, .restaurant)
+        XCTAssertFalse(RegexReceiptParser.looksLikeRestaurant(["VATable Sales 857.14", "Vegetable Oil 1L 95.00"]))
+    }
 }
