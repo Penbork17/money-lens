@@ -16,10 +16,41 @@ struct Merchant: Equatable {
     let kind: Kind
     let aliases: [String]
 
-    enum Kind: Equatable {
+    enum Kind: String, CaseIterable, Equatable {
         case restaurant, supermarket, convenience, pharmacy, department, clothing
         case hardware, appliance, bookstore, toys, pets, fuel, telco, utility
         case transport, furniture, beauty, online
+
+        /// Plain-language type, for the "what kind of store is this?" picker.
+        var title: String {
+            switch self {
+            case .restaurant: "Restaurant, café or carinderia"
+            case .supermarket: "Supermarket or palengke"
+            case .convenience: "Convenience or sari-sari store"
+            case .pharmacy: "Pharmacy or clinic"
+            case .department: "Department store or mall"
+            case .clothing: "Clothing or shoes"
+            case .hardware: "Hardware or construction"
+            case .appliance: "Gadgets and appliances"
+            case .bookstore: "Books and school supplies"
+            case .toys: "Toys, sports or entertainment"
+            case .pets: "Pet shop or vet"
+            case .fuel: "Gas station"
+            case .telco: "Load, internet or telco"
+            case .utility: "Electricity, water or bills"
+            case .transport: "Fares and rides"
+            case .furniture: "Furniture and home"
+            case .beauty: "Beauty and personal care"
+            case .online: "Online shop"
+            }
+        }
+
+        /// Kinds offered when teaching the app a new store, most common first.
+        static let pickerOrder: [Kind] = [
+            .restaurant, .supermarket, .convenience, .pharmacy, .clothing, .hardware,
+            .fuel, .department, .appliance, .bookstore, .beauty, .furniture,
+            .pets, .toys, .utility, .telco, .transport, .online,
+        ]
     }
 
     var forced: CategoryID? {
@@ -70,22 +101,36 @@ enum MerchantDirectory {
     /// The first known store named in the receipt header: the lines above the
     /// first priced line. Stopping there keeps an item such as "MANGO SHAKE
     /// 85.00" from being read as the store Mango.
-    static func find(in lines: [String]) -> Merchant? {
+    /// Stores the user taught the app are checked before the built-in list.
+    static func find(in lines: [String], learned: [Merchant] = []) -> Merchant? {
+        let learnedIndex = sortedIndex(learned)
         for line in lines.prefix(25) {
             if line.range(of: #"\d\.\d{2}\b"#, options: .regularExpression) != nil { break }
             let padded = " " + ItemKey.normalize(line) + " "
             guard padded.count > 2 else { continue }
-            for (alias, merchant) in index where padded.contains(alias) {
+            for (alias, merchant) in learnedIndex + index where padded.contains(alias) {
                 return merchant
             }
         }
         return nil
     }
 
+    /// Looks a merchant name up directly (e.g. one typed in Review).
+    static func find(name: String, learned: [Merchant] = []) -> Merchant? {
+        let padded = " " + ItemKey.normalize(name) + " "
+        guard padded.count > 2 else { return nil }
+        return (sortedIndex(learned) + index).first { padded.contains($0.0) }?.1
+    }
+
+    private static func sortedIndex(_ merchants: [Merchant]) -> [(String, Merchant)] {
+        merchants
+            .flatMap { store in ([store.name] + store.aliases).map { (" " + ItemKey.normalize($0) + " ", store) } }
+            .filter { $0.0.count > 2 }
+            .sorted { $0.0.count > $1.0.count }
+    }
+
     /// Longest alias first so "robinsons supermarket" beats "robinsons".
-    private static let index: [(String, Merchant)] = stores
-        .flatMap { store in ([store.name] + store.aliases).map { (" " + ItemKey.normalize($0) + " ", store) } }
-        .sorted { $0.0.count > $1.0.count }
+    private static let index: [(String, Merchant)] = sortedIndex(stores)
 
     private static func m(_ name: String, _ kind: Merchant.Kind, _ aliases: String...) -> Merchant {
         Merchant(name: name, kind: kind, aliases: aliases)

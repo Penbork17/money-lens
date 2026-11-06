@@ -8,6 +8,7 @@ struct ReviewView: View {
     @Bindable var receipt: Receipt
     @State private var showOverrideConfirmation = false
     @State private var overrideMessage = ""
+    @Query private var learnedStores: [LearnedStore]
 
     var body: some View {
         List {
@@ -15,6 +16,10 @@ struct ReviewView: View {
                 FieldRow(label: "Store") {
                     TextField("Merchant", text: $receipt.merchant)
                         .accessibilityIdentifier("Merchant")
+                }
+                if !receipt.merchant.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+                   !Learning.isKnownStore(receipt, learned: learnedStores) {
+                    newStorePrompt
                 }
                 HStack(spacing: 12) {
                     FieldRow(label: "Total") {
@@ -84,7 +89,7 @@ struct ReviewView: View {
                 } header: {
                     sectionHeader("Items", trailing: "\(receipt.lineItems.count) · " + Money.format(lineSum, currencyCode: receipt.currencyCode))
                 } footer: {
-                    Text("Tap a category to change it. Money Lens remembers your choice for next time. Swipe left to remove a line.")
+                    Text("Tap a category to change it, or fix a garbled name. Money Lens remembers both for next time. A question mark means it wasn't sure. Swipe left to remove a line.")
                         .font(Jost.caption(size: 13))
                         .foregroundStyle(Theme.color.secondary)
                 }
@@ -146,6 +151,7 @@ struct ReviewView: View {
     }
 
     private func confirmAndSave() {
+        Learning.commitRenames(in: receipt, into: context)
         try? context.save()
         dismiss()
         router.selectedTab = .dashboard
@@ -172,20 +178,47 @@ struct ReviewView: View {
     private func handleCategoryChange(item: LineItem, oldCategory: Category?, newCategory: Category?) {
         guard let newCategory,
               !item.name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return }
-        let categories = (try? context.fetch(FetchDescriptor<Category>())) ?? []
-        let classifier = ClassifierService(
-            classifier: CoreMLItemClassifier.loadFromBundle() ?? FallbackItemClassifier(),
-            overrides: [],
-            categories: categories
-        )
-        // Record an override only when the choice differs from the classifier's
-        // own answer (the built-in fallback for an unmapped item is `other`).
-        guard classifier.category(for: item.name)?.persistentModelID != newCategory.persistentModelID else { return }
-        OverrideStore.record(name: item.name, category: newCategory, into: context)
-        overrideMessage = "Got it — \(item.name) is \(newCategory.name)"
+        Learning.teachCategory(newCategory, for: item, into: context)
+        toast("Got it — \(item.name) is \(newCategory.name)")
+    }
+
+    private func toast(_ message: String) {
+        overrideMessage = message
         showOverrideConfirmation = true
         DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
             showOverrideConfirmation = false
+        }
+    }
+
+    /// Shown when the store isn't in the directory: one tap teaches it.
+    private var newStorePrompt: some View {
+        Menu {
+            ForEach(Merchant.Kind.pickerOrder, id: \.self) { kind in
+                Button(kind.title) {
+                    Learning.teachStore(kind: kind, for: receipt, into: context)
+                    toast("Saved \(receipt.merchant) as \(kind.title.lowercased())")
+                }
+            }
+        } label: {
+            HStack(spacing: 12) {
+                Image(systemName: "storefront")
+                    .font(.system(size: 15, weight: .semibold))
+                    .foregroundStyle(Theme.color.accent)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("New store? Tell us what it is")
+                        .font(Jost.headline(size: 15))
+                        .foregroundStyle(Theme.color.ink)
+                    Text("Future receipts from here get sorted automatically.")
+                        .font(Jost.caption(size: 13))
+                        .foregroundStyle(Theme.color.secondary)
+                }
+                Spacer()
+                Image(systemName: "chevron.up.chevron.down")
+                    .font(.system(size: 11, weight: .semibold))
+                    .foregroundStyle(Theme.color.secondary)
+            }
+            .padding(12)
+            .background(Theme.color.warningFill, in: RoundedRectangle(cornerRadius: Theme.radius, style: .continuous))
         }
     }
 }
@@ -242,6 +275,11 @@ struct LineItemEditor: View {
                         }
                     }
                     .onAppear { previousCategory = item.category }
+                if item.needsReview {
+                    Image(systemName: "questionmark.circle.fill")
+                        .foregroundStyle(Theme.color.warning)
+                        .accessibilityLabel("Not sure of this category")
+                }
                 Spacer(minLength: 4)
                 smallField("Qty", value: Binding(
                     get: { formatDecimal(item.quantity) },

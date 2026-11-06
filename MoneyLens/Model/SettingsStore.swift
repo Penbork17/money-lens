@@ -7,6 +7,44 @@ enum SettingsStore {
         return (["text,category"] + rows).joined(separator: "\n")
     }
 
+    /// Every receipt as a spreadsheet: one row per item (one row for a
+    /// receipt without items), oldest first. Opens in Excel, Numbers and
+    /// Google Sheets.
+    static func exportReceiptsCSV(_ receipts: [Receipt]) -> String {
+        let header = ["Date", "Store", "Item", "Quantity", "Unit price", "Amount",
+                      "Category", "Receipt total", "Currency"]
+        let dateFormat = Date.ISO8601FormatStyle().year().month().day()
+        func number(_ value: Decimal) -> String { NSDecimalNumber(decimal: value).stringValue }
+
+        var rows = [header.map(csvField).joined(separator: ",")]
+        for receipt in receipts.sorted(by: { $0.date < $1.date }) {
+            let date = receipt.date.formatted(dateFormat)
+            let total = number(receipt.total)
+            if receipt.lineItems.isEmpty {
+                rows.append([date, receipt.merchant, "", "", "", total,
+                             receipt.receiptCategory?.name ?? "", total, receipt.currencyCode]
+                    .map(csvField).joined(separator: ","))
+            }
+            for item in receipt.lineItems {
+                rows.append([date, receipt.merchant, item.name, number(item.quantity), number(item.unitPrice),
+                             number(item.lineTotal), item.category?.name ?? "", total, receipt.currencyCode]
+                    .map(csvField).joined(separator: ","))
+            }
+        }
+        return rows.joined(separator: "\n") + "\n"
+    }
+
+    /// RFC 4180 quoting, plus a leading apostrophe on text that a
+    /// spreadsheet would otherwise run as a formula.
+    static func csvField(_ value: String) -> String {
+        var text = value
+        if let first = text.first, "=+-@".contains(first), Decimal(string: text) == nil {
+            text = "'" + text
+        }
+        guard text.contains(where: { $0 == "," || $0 == "\"" || $0 == "\n" || $0 == "\r" }) else { return text }
+        return "\"" + text.replacingOccurrences(of: "\"", with: "\"\"") + "\""
+    }
+
     @discardableResult
     static func addCategory(name: String, into context: ModelContext) -> Category? {
         let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)

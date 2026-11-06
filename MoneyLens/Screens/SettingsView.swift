@@ -17,6 +17,8 @@ struct SettingsView: View {
     private let imageStore = ImageStore()
 
     @AppStorage("appearance") private var appearance: AppAppearance = .system
+    @Query(sort: \LearnedStore.name) private var learnedStores: [LearnedStore]
+    @Query private var budgets: [Budget]
 
     var body: some View {
         List {
@@ -83,6 +85,28 @@ struct SettingsView: View {
             .tint(Theme.color.ink)
 
             Section {
+                NavigationLink {
+                    BudgetsView()
+                } label: {
+                    row("target", "Monthly budgets") {
+                        Text(budgets.isEmpty ? "Not set" : "\(budgets.count) set")
+                            .font(Jost.body(size: 15))
+                            .foregroundStyle(Theme.color.secondary)
+                    }
+                }
+                ShareLink(item: receiptsExportFile, preview: SharePreview("Money Lens receipts")) {
+                    row("tablecells", "Export receipts (CSV)") { EmptyView() }
+                }
+            } header: {
+                header("Money")
+            } footer: {
+                Text("One row per item, ready for Excel or Google Sheets.")
+                    .font(Jost.caption(size: 13))
+                    .foregroundStyle(Theme.color.secondary)
+            }
+            .listRowBackground(Theme.color.surface)
+
+            Section {
                 ForEach(categories) { category in
                     @Bindable var category = category
                     HStack(spacing: 12) {
@@ -131,16 +155,24 @@ struct SettingsView: View {
 
             Section {
                 if overrides.isEmpty {
-                    Text("Nothing yet. When you change an item's category in Review, Money Lens remembers it here and uses it every time.")
+                    Text("Nothing yet. When you fix an item's name or category in Review, Money Lens remembers it here and uses it every time.")
                         .font(Jost.body(size: 15))
                         .foregroundStyle(Theme.color.secondary)
                 } else {
                     ForEach(overrides) { override in
                         HStack(spacing: 12) {
-                            Text(override.itemKey)
-                                .font(Jost.body())
-                                .foregroundStyle(Theme.color.ink)
-                                .lineLimit(1)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(override.displayName ?? override.itemKey)
+                                    .font(Jost.body())
+                                    .foregroundStyle(Theme.color.ink)
+                                    .lineLimit(1)
+                                if override.displayName != nil {
+                                    Text("printed “\(override.itemKey)”")
+                                        .font(Jost.caption(size: 13))
+                                        .foregroundStyle(Theme.color.secondary)
+                                        .lineLimit(1)
+                                }
+                            }
                             Spacer()
                             CategoryChip(category: override.category)
                         }
@@ -162,6 +194,35 @@ struct SettingsView: View {
                 header("Learned from you")
             }
             .listRowBackground(Theme.color.surface)
+
+            if !learnedStores.isEmpty {
+                Section {
+                    ForEach(learnedStores) { store in
+                        HStack(spacing: 12) {
+                            Image(systemName: "storefront")
+                                .font(.system(size: 15, weight: .semibold))
+                                .foregroundStyle(Theme.color.ink)
+                                .frame(width: 34, height: 34)
+                                .background(Theme.color.surfaceAlt, in: Circle())
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(store.name)
+                                    .font(Jost.body())
+                                    .foregroundStyle(Theme.color.ink)
+                                Text(store.kind.title)
+                                    .font(Jost.caption(size: 13))
+                                    .foregroundStyle(Theme.color.secondary)
+                            }
+                        }
+                        .frame(minHeight: 44)
+                    }
+                    .onDelete { indexSet in
+                        for index in indexSet { context.delete(learnedStores[index]) }
+                    }
+                } header: {
+                    header("Stores you taught")
+                }
+                .listRowBackground(Theme.color.surface)
+            }
         }
         .listStyle(.insetGrouped)
         .themedBackground()
@@ -217,6 +278,12 @@ struct SettingsView: View {
     private func applyHistoryCap(_ cap: Int) {
         AppSettings.shared.historyCap = cap
         try? imageStore.rotate(keeping: cap, receipts: receipts)
+    }
+
+    private var receiptsExportFile: URL {
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("moneylens-receipts.csv")
+        try? SettingsStore.exportReceiptsCSV(receipts).write(to: url, atomically: true, encoding: .utf8)
+        return url
     }
 
     private var exportFile: URL {

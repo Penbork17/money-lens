@@ -226,7 +226,8 @@ struct CaptureView: View {
             do {
                 guard let input = CIImage(image: image) else { throw CapturePipelineError.imageConversion }
                 let currency = AppSettings.shared.defaultCurrencyCode
-                let parser = RegexReceiptParser(currencyCode: currency)
+                let learned = ((try? context.fetch(FetchDescriptor<LearnedStore>())) ?? []).map(\.merchant)
+                let parser = RegexReceiptParser(currencyCode: currency, learnedStores: learned)
 
                 // A scanned page is already cropped and deskewed. A library photo
                 // is not, so try a perspective-corrected copy first, then the
@@ -314,11 +315,14 @@ struct CaptureView: View {
             store: parsed.store
         )
         let lineItems = parsed.lines.map { line in
-            LineItem(
-                name: line.name,
+            let resolved = classifier.resolve(line.name)
+            return LineItem(
+                name: resolved.displayName ?? line.name,
                 quantity: line.quantity,
                 unitPrice: line.unitPrice,
-                category: classifier.category(for: line.name)
+                category: resolved.category,
+                printedName: line.name,
+                needsReview: resolved.needsReview
             )
         }
         // Non-itemized receipts carry one receipt-level category; itemized ones
@@ -326,7 +330,7 @@ struct CaptureView: View {
         let receiptCategory = lineItems.isEmpty
             ? classifier.receiptCategory(merchant: parsed.merchant)
             : nil
-        return Receipt(
+        let receipt = Receipt(
             merchant: parsed.merchant ?? "",
             total: total,
             currencyCode: currencyCode,
@@ -335,6 +339,8 @@ struct CaptureView: View {
             rawText: rawText,
             lineItems: lineItems
         )
+        receipt.storeKind = parsed.store?.kind.rawValue
+        return receipt
     }
 }
 

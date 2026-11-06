@@ -13,26 +13,50 @@ struct ClassifierService {
         self.store = store
     }
 
-    /// Resolves the category for an item name, in priority order:
-    /// 1. the user's own correction (override) — always wins;
+    /// Where a category came from.
+    enum Source: Equatable {
+        case learned, store, keyword, specialty, model, storeGuess, unknown
+    }
+
+    struct Resolution {
+        let category: Category?
+        let source: Source
+        /// A better name the user taught for this printed item, if any.
+        let displayName: String?
+
+        /// The app only guessed: flag the item for the "Needs a look" inbox.
+        var needsReview: Bool { source == .storeGuess || source == .unknown }
+    }
+
+    /// Resolves an item, in priority order:
+    /// 1. what the user taught (override) — always wins;
     /// 2. a store whose every purchase is one category (restaurant → dining,
     ///    fuel station → transport, telco/utility → bills);
     /// 3. the curated keyword map;
     /// 4. a specialty shop's category (Uniqlo → clothing, Pet Express → pets);
     /// 5. the trained model;
-    /// 6. the store's likely category (a pharmacy line → health);
-    /// 7. `other`.
-    func category(for name: String) -> Category? {
-        if let learned = OverrideStore.resolve(name: name, overrides: overrides) {
-            return learned
+    /// 6. the store's likely category (a pharmacy line → health) — a guess;
+    /// 7. `other` — unknown.
+    func resolve(_ name: String) -> Resolution {
+        let learned = OverrideStore.match(name: name, overrides: overrides)
+        if let category = learned?.category {
+            return Resolution(category: category, source: .learned, displayName: learned?.displayName)
         }
-        let id = store?.forced
-            ?? KeywordItemClassifier.classify(name)
-            ?? store?.specialty
-            ?? classifier.classify(name)
-            ?? store?.fallback
-            ?? .other
-        return builtIn(id)
+        let rename = learned?.displayName
+        let lookup = rename ?? name
+        func result(_ id: CategoryID, _ source: Source) -> Resolution {
+            Resolution(category: builtIn(id), source: source, displayName: rename)
+        }
+        if let id = store?.forced { return result(id, .store) }
+        if let id = KeywordItemClassifier.classify(lookup) { return result(id, .keyword) }
+        if let id = store?.specialty { return result(id, .specialty) }
+        if let id = classifier.classify(lookup) { return result(id, .model) }
+        if let id = store?.fallback { return result(id, .storeGuess) }
+        return result(.other, .unknown)
+    }
+
+    func category(for name: String) -> Category? {
+        resolve(name).category
     }
 
     /// Category for a receipt with no readable items: the store's, else the

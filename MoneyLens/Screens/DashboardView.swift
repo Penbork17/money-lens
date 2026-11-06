@@ -6,9 +6,12 @@ struct DashboardView: View {
     @State private var period: SpendingPeriod = .month
     @State private var showManualEntry = false
     @State private var showAllCategories = false
+    @State private var showBudgets = false
+    @State private var showInbox = false
+    @Query private var budgets: [Budget]
+    @Query(filter: #Predicate<LineItem> { $0.needsReview == true }) private var unsureItems: [LineItem]
     var onScan: () -> Void = {}
 
-    private let imageStore = ImageStore()
 
     // MARK: Data
 
@@ -44,6 +47,19 @@ struct DashboardView: View {
         PeriodComparison.make(receipts, period: period, currency: mainCurrency)
     }
 
+    private var limits: [String: Decimal] { BudgetMath.limits(budgets) }
+
+    /// Budgets are monthly, so they only show on the Month view.
+    private var overallBudget: BudgetStatus? {
+        guard period == .month else { return nil }
+        return BudgetStatus.make(spent: mainTotal, limit: limits[Budget.overallKey])
+    }
+
+    private func budget(for entry: CategoryTotal) -> BudgetStatus? {
+        guard period == .month, let id = entry.category?.id else { return nil }
+        return BudgetStatus.make(spent: entry.total, limit: limits[id])
+    }
+
     private var recentReceipts: [Receipt] {
         Array(periodReceipts.prefix(8))
     }
@@ -56,6 +72,7 @@ struct DashboardView: View {
                 header
                 periodPicker
                 heroCard
+                if !unsureItems.isEmpty { inboxCard }
                 if receipts.isEmpty {
                     emptyState
                 } else {
@@ -70,6 +87,20 @@ struct DashboardView: View {
         .statusBarBacking()
         .sheet(isPresented: $showManualEntry) {
             NavigationStack { ManualEntryView() }
+        }
+        .sheet(isPresented: $showBudgets) {
+            NavigationStack {
+                BudgetsView()
+                    .toolbar {
+                        ToolbarItem(placement: .confirmationAction) {
+                            Button("Done") { showBudgets = false }
+                                .foregroundStyle(Theme.color.ink)
+                        }
+                    }
+            }
+        }
+        .sheet(isPresented: $showInbox) {
+            NavigationStack { NeedsReviewView() }
         }
     }
 
@@ -158,6 +189,17 @@ struct DashboardView: View {
             }
             .accessibilityElement(children: .combine)
 
+            if let status = overallBudget {
+                heroBudget(status)
+            } else if period == .month, receipts.isEmpty == false {
+                Button { showBudgets = true } label: {
+                    Label("Set a monthly budget", systemImage: "target")
+                        .font(Jost.headline(size: 15))
+                        .foregroundStyle(Theme.color.onHero)
+                        .frame(minHeight: 44)
+                }
+            }
+
             Button(action: onScan) {
                 Label("Scan a receipt", systemImage: "doc.viewfinder")
             }
@@ -175,6 +217,59 @@ struct DashboardView: View {
                 .accessibilityHidden(true)
         }
         .clipShape(RoundedRectangle(cornerRadius: Theme.cardRadius + 4, style: .continuous))
+    }
+
+    private func heroBudget(_ status: BudgetStatus) -> some View {
+        Button { showBudgets = true } label: {
+            VStack(alignment: .leading, spacing: 8) {
+                GeometryReader { geo in
+                    ZStack(alignment: .leading) {
+                        Capsule().fill(Theme.color.onHero.opacity(0.15))
+                        Capsule().fill(status.level == .comfortable ? Theme.color.primary : Theme.color.accent)
+                            .frame(width: max(6, geo.size.width * min(1, status.fraction)))
+                    }
+                }
+                .frame(height: 8)
+                HStack {
+                    Text(status.remaining >= 0
+                         ? "\(Money.format(status.remaining, currencyCode: mainCurrency)) left"
+                         : "\(Money.format(-status.remaining, currencyCode: mainCurrency)) over budget")
+                        .font(Jost.headline(size: 15))
+                        .foregroundStyle(Theme.color.onHero)
+                    Spacer()
+                    Text("of \(Money.format(status.limit, currencyCode: mainCurrency))")
+                        .font(Jost.body(size: 15))
+                        .foregroundStyle(Theme.color.onHeroSecondary)
+                }
+            }
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Budget: \(Int((status.fraction * 100).rounded())) percent used. Edit budgets.")
+    }
+
+    private var inboxCard: some View {
+        Button { showInbox = true } label: {
+            HStack(spacing: 12) {
+                Image(systemName: "questionmark.circle.fill")
+                    .font(.system(size: 22))
+                    .foregroundStyle(Theme.color.warning)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("\(unsureItems.count) item\(unsureItems.count == 1 ? "" : "s") need\(unsureItems.count == 1 ? "s" : "") a look")
+                        .font(Jost.headline())
+                        .foregroundStyle(Theme.color.ink)
+                    Text("Money Lens wasn't sure where these go. One tap each.")
+                        .font(Jost.caption(size: 13))
+                        .foregroundStyle(Theme.color.secondary)
+                }
+                Spacer()
+                Image(systemName: "chevron.right")
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundStyle(Theme.color.secondary)
+            }
+            .padding(Theme.space(2))
+            .background(Theme.color.warningFill, in: RoundedRectangle(cornerRadius: Theme.cardRadius, style: .continuous))
+        }
+        .buttonStyle(.plain)
     }
 
     private var comparisonLine: (text: String, up: Bool)? {
@@ -213,7 +308,13 @@ struct DashboardView: View {
     }
 
     private func categoryRow(_ entry: CategoryTotal) -> some View {
-        let share = mainTotal > 0 ? NSDecimalNumber(decimal: entry.total / mainTotal).doubleValue : 0
+        let budget = budget(for: entry)
+        let share = budget.map { min(1, $0.fraction) }
+            ?? (mainTotal > 0 ? NSDecimalNumber(decimal: entry.total / mainTotal).doubleValue : 0)
+        let barColor = budget.map { $0.level == .comfortable ? Theme.categoryColor(entry.category) : Theme.color.danger }
+            ?? Theme.categoryColor(entry.category)
+        let caption = budget.map { "of " + Money.format($0.limit, currencyCode: entry.currency) }
+            ?? "\(Int((share * 100).rounded()))%"
         return HStack(spacing: 12) {
             CategoryIcon(category: entry.category, size: 40)
             VStack(alignment: .leading, spacing: 6) {
@@ -231,15 +332,16 @@ struct DashboardView: View {
                     GeometryReader { geo in
                         ZStack(alignment: .leading) {
                             Capsule().fill(Theme.color.surfaceAlt)
-                            Capsule().fill(Theme.categoryColor(entry.category))
+                            Capsule().fill(barColor)
                                 .frame(width: max(4, geo.size.width * share))
                         }
                     }
                     .frame(height: 6)
-                    Text("\(Int((share * 100).rounded()))%")
+                    Text(caption)
                         .font(Jost.caption(size: 13))
-                        .foregroundStyle(Theme.color.secondary)
-                        .frame(width: 40, alignment: .trailing)
+                        .foregroundStyle(budget?.level == .over ? Theme.color.danger : Theme.color.secondary)
+                        .lineLimit(1)
+                        .fixedSize()
                 }
             }
         }
@@ -260,7 +362,7 @@ struct DashboardView: View {
                 } else {
                     VStack(spacing: 0) {
                         ForEach(Array(recentReceipts.enumerated()), id: \.element.id) { index, receipt in
-                            NavigationLink(value: receipt) { receiptRow(receipt) }
+                            NavigationLink(value: receipt) { ReceiptRow(receipt: receipt) }
                                 .buttonStyle(.plain)
                             if index < recentReceipts.count - 1 {
                                 Divider().overlay(Theme.color.hairline).padding(.leading, 64)
@@ -269,57 +371,6 @@ struct DashboardView: View {
                     }
                 }
             }
-        }
-    }
-
-    private func receiptRow(_ receipt: Receipt) -> some View {
-        let category = DashboardStats.mainCategory(of: receipt)
-        return HStack(spacing: 12) {
-            thumbnail(for: receipt, category: category)
-            VStack(alignment: .leading, spacing: 2) {
-                Text(receipt.merchant.isEmpty ? "Unknown store" : receipt.merchant)
-                    .font(Jost.body())
-                    .foregroundStyle(Theme.color.ink)
-                    .lineLimit(1)
-                Text(subtitle(for: receipt, category: category))
-                    .font(Jost.caption(size: 13))
-                    .foregroundStyle(Theme.color.secondary)
-                    .lineLimit(1)
-            }
-            Spacer(minLength: 8)
-            Text(Money.format(MoneyRules.dashboardTotal(receipt), currencyCode: receipt.currencyCode))
-                .font(Jost.headline())
-                .foregroundStyle(Theme.color.ink)
-            Image(systemName: "chevron.right")
-                .font(.system(size: 12, weight: .semibold))
-                .foregroundStyle(Theme.color.secondary)
-        }
-        .padding(8)
-        .frame(minHeight: 64)
-        .contentShape(Rectangle())
-        .accessibilityElement(children: .combine)
-    }
-
-    private func subtitle(for receipt: Receipt, category: Category?) -> String {
-        let date = receipt.date.formatted(.dateTime.month(.abbreviated).day())
-        let items = receipt.lineItems.count
-        // The category is already shown by the row's icon.
-        let detail: String? = items > 0 ? "\(items) item\(items == 1 ? "" : "s")" : category?.name
-        let parts: [String?] = [date, detail]
-        return parts.compactMap { $0 }.joined(separator: " · ")
-    }
-
-    @ViewBuilder
-    private func thumbnail(for receipt: Receipt, category: Category?) -> some View {
-        if let filename = receipt.imageFilename, let image = imageStore.load(filename: filename) {
-            Image(uiImage: image)
-                .resizable()
-                .scaledToFill()
-                .frame(width: 44, height: 44)
-                .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-                .accessibilityHidden(true)
-        } else {
-            CategoryIcon(category: category, size: 44)
         }
     }
 

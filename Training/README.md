@@ -42,6 +42,16 @@ vowels dropped (`Dwbry`), words truncated, CamelCase gluing, sizes appended,
 and a 16–22 character limit. It then decodes the result exactly as the app does,
 so the model trains on the text it will actually see.
 
+## Why not BERT?
+
+`INCLUDE_BERT=1 swift Training/train_classifier.swift` adds Apple's BERT
+embeddings as a candidate. Tried on 2026-11-06 (22.9k rows): it took 5h48m to
+train, scored 0.514 receipt-style held-out vs maxEnt's 0.504 (within noise), and
+**in the app it answered almost nothing** (41/43 → 23/43 end to end). Its
+embedding model is an OS asset the device doesn't have offline, and this app
+never downloads. It also made confidently wrong calls (1.00 confidence) that
+slip past the 0.5 cut-off. maxEnt stays the shipped model.
+
 ## Reading the numbers
 
 `train_classifier.swift` reports three scores. All of them count a prediction

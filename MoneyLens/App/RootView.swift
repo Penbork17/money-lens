@@ -2,7 +2,7 @@ import SwiftUI
 import SwiftData
 
 enum AppTab: Hashable {
-    case dashboard, capture, settings
+    case dashboard, receipts, capture, insights, settings
 }
 
 struct RootView: View {
@@ -22,11 +22,23 @@ struct RootView: View {
             .tag(AppTab.dashboard)
 
             NavigationStack {
+                ReceiptsView()
+            }
+            .tabItem { Label("Receipts", systemImage: "list.bullet.rectangle.fill") }
+            .tag(AppTab.receipts)
+
+            NavigationStack {
                 CaptureView()
                     .toolbar(.hidden, for: .navigationBar)
             }
             .tabItem { Label("Scan", systemImage: "doc.viewfinder") }
             .tag(AppTab.capture)
+
+            NavigationStack {
+                InsightsView()
+            }
+            .tabItem { Label("Insights", systemImage: "chart.bar.fill") }
+            .tag(AppTab.insights)
 
             NavigationStack {
                 SettingsView()

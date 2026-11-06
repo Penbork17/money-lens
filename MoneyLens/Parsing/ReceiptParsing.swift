@@ -20,9 +20,12 @@ struct ParsedLineItem {
 
 struct RegexReceiptParser: ReceiptParsing {
     let currencyCode: String
+    /// Stores the user taught the app, checked before the built-in directory.
+    let learnedStores: [Merchant]
 
-    init(currencyCode: String = "PHP") {
+    init(currencyCode: String = "PHP", learnedStores: [Merchant] = []) {
         self.currencyCode = currencyCode
+        self.learnedStores = learnedStores
     }
 
     func parse(lines: [String]) throws -> ParsedReceipt {
@@ -30,7 +33,7 @@ struct RegexReceiptParser: ReceiptParsing {
         let total = detectTotal(in: merged)
         // A known chain wins over the first header line, which is often the
         // operating company ("GOLDEN ARCHES DEVELOPMENT CORP" → McDonald's).
-        let store = MerchantDirectory.find(in: merged)
+        let store = MerchantDirectory.find(in: merged, learned: learnedStores)
         let merchant = store?.name ?? detectMerchant(in: merged)
         let candidates = merged.filter(isCandidate)
 
@@ -114,13 +117,23 @@ struct RegexReceiptParser: ReceiptParsing {
         return nil
     }
 
-    /// Fixes a glued store name ("savemoreMARKET" → "Savemore Market") while
-    /// leaving ordinary all-caps and multi-word names untouched.
+    /// Tidies a store name: title-cases all-caps names and splits a glued one
+    /// ("savemoreMARKET" → "Savemore Market").
     static func merchantName(_ input: String) -> String {
         let trimmed = input.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !trimmed.isEmpty, !trimmed.contains(" ") else { return trimmed }
         let letters = trimmed.filter { $0.isLetter }
-        guard !letters.isEmpty, letters != letters.uppercased() else { return trimmed }
+        guard !trimmed.isEmpty, !letters.isEmpty else { return trimmed }
+        // Receipts print store names in capitals; show them the way people
+        // write them ("ALING NENA'S CARINDERIA" → "Aling Nena's Carinderia"),
+        // keeping short acronyms such as "SM" or "JB" as they are.
+        if letters == letters.uppercased() {
+            return trimmed.split(separator: " ").map { word -> String in
+                let wordLetters = word.filter(\.isLetter)
+                guard wordLetters.count > 2 else { return String(word) }
+                return word.prefix(1).uppercased() + word.dropFirst().lowercased()
+            }.joined(separator: " ")
+        }
+        guard !trimmed.contains(" ") else { return trimmed }
         let split = trimmed.replacingOccurrences(
             of: #"(?<=[a-z0-9])(?=[A-Z])"#, with: " ", options: .regularExpression)
         return displayName(split)

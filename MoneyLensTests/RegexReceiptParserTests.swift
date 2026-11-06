@@ -15,7 +15,7 @@ final class RegexReceiptParserTests: XCTestCase {
 
         let receipt = try parser.parse(lines: lines)
 
-        XCTAssertEqual(receipt.merchant, "GROCERY MART")
+        XCTAssertEqual(receipt.merchant, "Grocery Mart")
         XCTAssertEqual(receipt.total, Decimal(300))
         XCTAssertEqual(receipt.lines.count, 3)
 
@@ -59,7 +59,7 @@ final class RegexReceiptParserTests: XCTestCase {
         let receipt = try parser.parse(lines: lines)
 
         XCTAssertEqual(receipt.total, Decimal(500))
-        XCTAssertEqual(receipt.merchant, "ACME REPAIR SHOP")
+        XCTAssertEqual(receipt.merchant, "Acme Repair Shop")
         XCTAssertTrue(receipt.lines.isEmpty)
     }
 

@@ -20,14 +20,17 @@ enum DemoData {
             let service = ClassifierService(classifier: model ?? FallbackItemClassifier(),
                                             overrides: [], categories: categories, store: store)
             let items = sample.items.map { name, qty, price in
-                LineItem(name: name, quantity: qty, unitPrice: price, category: service.category(for: name))
+                let resolved = service.resolve(name)
+                return LineItem(name: resolved.displayName ?? name, quantity: qty, unitPrice: price,
+                                category: resolved.category, printedName: name, needsReview: resolved.needsReview)
             }
             let total = items.reduce(Decimal(0)) { $0 + $1.lineTotal }
             let date = calendar.date(byAdding: .day, value: -sample.daysAgo, to: .now) ?? .now
-            let receipt = Receipt(date: date, merchant: store?.name ?? sample.header, total: total,
+            let receipt = Receipt(date: date, merchant: store?.name ?? RegexReceiptParser.merchantName(sample.header), total: total,
                                   currencyCode: "PHP",
                                   receiptCategory: items.isEmpty ? service.receiptCategory(merchant: sample.header) : nil,
                                   lineItems: items)
+            receipt.storeKind = store?.kind.rawValue
             context.insert(receipt)
         }
         try? context.save()
@@ -73,6 +76,12 @@ enum DemoData {
         ]),
         Sample(header: "PHILIPPINE SEVEN CORPORATION", daysAgo: 15, items: [
             ("Big Bite Hotdog", 1, 59), ("Kopiko Blanca", 2, 32), ("Globe Load 100", 1, 100),
+        ]),
+        Sample(header: "ALING NENA'S CARINDERIA", daysAgo: 1, items: [
+            ("Adobong Manok W Rice", 1, 95), ("Sinigang Na Baboy", 1, 120),
+        ]),
+        Sample(header: "MERCURY DRUG CORPORATION", daysAgo: 0, items: [
+            ("Gleegrtea Tpste", 1, 49.75), ("Xtrm Hlds 2s", 1, 38),
         ]),
         Sample(header: "PUREGOLD PRICE CLUB", daysAgo: 35, items: [
             ("Rice Sinandomeng 5kg", 1, 285), ("Century Tuna", 4, 39), ("Lucky Me Pancit Canton", 6, 15),

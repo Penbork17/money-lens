@@ -55,10 +55,19 @@ func score(_ classifier: MLTextClassifier, _ cases: [(String, String)], verbose:
     return Double(correct) / Double(cases.count)
 }
 
-let candidates: [(String, MLTextClassifier.ModelAlgorithmType)] = [
+var candidates: [(String, MLTextClassifier.ModelAlgorithmType)] = [
     ("maxEnt", .maxEnt(revision: 1)),
     ("staticEmbedding", .transferLearning(.staticEmbedding, revision: 1)),
 ]
+// BERT is opt-in (INCLUDE_BERT=1). Tried 2026-11-06 on 22.9k rows: 5h48m to
+// train, receipt-style held-out 0.514 vs maxEnt 0.504 (within noise), but in
+// the app it returned no answer for most items (end-to-end 23/43 vs 41/43)
+// because its embedding model is an OS asset that isn't available on device
+// without a download, which this offline app can't rely on. It also made
+// confidently wrong calls (1.00 confidence) that skip the 0.5 safety cut-off.
+if ProcessInfo.processInfo.environment["INCLUDE_BERT"] == "1" {
+    candidates.append(("bertEmbedding", .transferLearning(.bertEmbedding, revision: 1)))
+}
 
 var best: (name: String, algorithm: MLTextClassifier.ModelAlgorithmType, selection: Double)?
 for (name, algorithm) in candidates {

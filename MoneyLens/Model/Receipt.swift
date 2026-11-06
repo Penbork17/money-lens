@@ -12,6 +12,9 @@ final class Receipt {
     var imageFilename: String?
     var rawText: String
     @Relationship(deleteRule: .cascade, inverse: \LineItem.receipt) var lineItems: [LineItem]
+    /// `Merchant.Kind` raw value when the store is known (built-in or
+    /// learned); nil for a store the app doesn't recognise yet.
+    var storeKind: String?
 
     init(
         id: UUID = UUID(),
