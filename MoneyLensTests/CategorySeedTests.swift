@@ -3,11 +3,34 @@ import XCTest
 @testable import MoneyLens
 
 final class CategorySeedTests: XCTestCase {
-    func testSeedsTwelveBuiltIns() {
+    func testSeedsEveryBuiltInInDisplayOrder() {
         let seeded = SeedCategories.make()
-        XCTAssertEqual(seeded.count, 12)
-        XCTAssertEqual(seeded.map(\.id), CategoryID.allCases.map(\.rawValue))
-        XCTAssertEqual(seeded.compactMap(\.builtInID), CategoryID.allCases)
+        XCTAssertEqual(seeded.count, CategoryID.allCases.count)
+        XCTAssertEqual(Set(CategoryID.displayOrder), Set(CategoryID.allCases), "displayOrder misses a case")
+        XCTAssertEqual(seeded.compactMap(\.builtInID), CategoryID.displayOrder)
+    }
+
+    func testSyncAddsNewBuiltInsAndKeepsUserRenamesAndCustomCategories() {
+        // An install from before transport/bills/school/pets/leisure existed.
+        let old = ["groceries", "produce", "dining", "essentials", "household", "hardware",
+                   "electronics", "furniture", "health", "shopping", "services", "other"]
+        var existing = old.enumerated().map { index, id in
+            Category(id: id, name: id == "dining" ? "Eating Out" : id.capitalized, isBuiltIn: true, order: index)
+        }
+        let custom = MoneyLens.Category(id: "custom-1", name: "Gifts", isBuiltIn: false, order: 12)
+        existing.append(custom)
+
+        var inserted: [MoneyLens.Category] = []
+        SeedCategories.sync(existing) { inserted.append($0) }
+
+        XCTAssertEqual(Set(inserted.map(\.id)), ["transport", "bills", "school", "pets", "leisure"])
+        XCTAssertEqual(existing.first { $0.id == "shopping" }?.name, "Clothing & Fashion")
+        XCTAssertEqual(existing.first { $0.id == "dining" }?.name, "Eating Out", "user rename overwritten")
+        XCTAssertEqual(custom.order, CategoryID.displayOrder.count)
+
+        var again: [MoneyLens.Category] = []
+        SeedCategories.sync(existing + inserted) { again.append($0) }
+        XCTAssertTrue(again.isEmpty, "sync is not idempotent")
     }
 
     func testRelationshipDeleteRules() throws {

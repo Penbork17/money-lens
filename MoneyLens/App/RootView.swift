@@ -10,23 +10,29 @@ struct RootView: View {
     @StateObject private var router = AppRouter()
 
     var body: some View {
-        NavigationStack {
-            TabView(selection: $router.selectedTab) {
+        TabView(selection: $router.selectedTab) {
+            NavigationStack {
                 DashboardView(onScan: { router.selectedTab = .capture })
-                    .tabItem { Label("Dashboard", systemImage: "chart.bar") }
-                    .tag(AppTab.dashboard)
+                    .toolbar(.hidden, for: .navigationBar)
+                    .navigationDestination(for: Receipt.self) { receipt in
+                        ReviewView(receipt: receipt)
+                    }
+            }
+            .tabItem { Label("Home", systemImage: "house.fill") }
+            .tag(AppTab.dashboard)
 
+            NavigationStack {
                 CaptureView()
-                    .tabItem { Label("Capture", systemImage: "camera") }
-                    .tag(AppTab.capture)
+                    .toolbar(.hidden, for: .navigationBar)
+            }
+            .tabItem { Label("Scan", systemImage: "doc.viewfinder") }
+            .tag(AppTab.capture)
 
+            NavigationStack {
                 SettingsView()
-                    .tabItem { Label("Settings", systemImage: "gear") }
-                    .tag(AppTab.settings)
             }
-            .navigationDestination(for: Receipt.self) { receipt in
-                ReviewView(receipt: receipt)
-            }
+            .tabItem { Label("Settings", systemImage: "gearshape.fill") }
+            .tag(AppTab.settings)
         }
         .environmentObject(router)
         .task { seedCategoriesIfNeeded() }
@@ -34,10 +40,10 @@ struct RootView: View {
 
     private func seedCategoriesIfNeeded() {
         let existing = (try? context.fetch(FetchDescriptor<Category>())) ?? []
-        guard existing.isEmpty else { return }
-        for category in SeedCategories.make() {
-            context.insert(category)
-        }
+        SeedCategories.sync(existing) { context.insert($0) }
         try? context.save()
+        #if DEBUG
+        if DemoData.isRequested { DemoData.load(into: context) }
+        #endif
     }
 }

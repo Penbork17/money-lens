@@ -292,6 +292,49 @@ amox,amoxicillin
 oint,ointment
 antisep,antiseptic
 bndg,bandage
+# --- fuel and transport ---
+gsln,gasoline
+dsl,diesel
+unld,unleaded
+unlded,unleaded
+prem,premium
+kero,kerosene
+eng,engine
+tll,toll
+prkng,parking
+# --- clothing ---
+shrt,shirt
+jns,jeans
+pnts,pants
+shrts,shorts
+blse,blouse
+drss,dress
+jkt,jacket
+swtr,sweater
+hdy,hoodie
+sndl,sandals
+sndls,sandals
+shs,shoes
+snkr,sneakers
+snkrs,sneakers
+bckpck,backpack
+undrwr,underwear
+# --- school and office ---
+ntbk,notebook
+nbk,notebook
+bllpn,ballpen
+bpen,ballpen
+pncl,pencil
+ersr,eraser
+fldr,folder
+envlp,envelope
+crynz,crayons
+cryns,crayons
+# --- pets ---
+pdgr,pedigree
+pdgree,pedigree
+whsks,whiskas
+rylcnn,royal canin
 # --- hardware and electronics ---
 elec,electrical
 wre,wire

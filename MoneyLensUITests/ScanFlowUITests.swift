@@ -5,8 +5,8 @@ final class ScanFlowUITests: XCTestCase {
         let app = XCUIApplication()
         app.launch()
 
-        let captureTab = app.tabBars.buttons["Capture"]
-        XCTAssertTrue(captureTab.waitForExistence(timeout: 10), "Capture tab missing")
+        let captureTab = app.tabBars.buttons["Scan"]
+        XCTAssertTrue(captureTab.waitForExistence(timeout: 10), "Scan tab missing")
         captureTab.tap()
 
         let importButton = app.buttons["Import from Library"]

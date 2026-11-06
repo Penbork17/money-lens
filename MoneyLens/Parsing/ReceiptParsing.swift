@@ -8,6 +8,8 @@ struct ParsedReceipt {
     let merchant: String?
     let lines: [ParsedLineItem]
     let total: Decimal?
+    /// The known chain this receipt came from, if its header names one.
+    var store: Merchant? = nil
 }
 
 struct ParsedLineItem {
@@ -26,7 +28,10 @@ struct RegexReceiptParser: ReceiptParsing {
     func parse(lines: [String]) throws -> ParsedReceipt {
         let merged = mergeSplitNameAndPrice(lines)
         let total = detectTotal(in: merged)
-        let merchant = detectMerchant(in: merged)
+        // A known chain wins over the first header line, which is often the
+        // operating company ("GOLDEN ARCHES DEVELOPMENT CORP" → McDonald's).
+        let store = MerchantDirectory.find(in: merged)
+        let merchant = store?.name ?? detectMerchant(in: merged)
         let candidates = merged.filter(isCandidate)
 
         // Any line with a name and a price is an item — even a single one.
@@ -37,13 +42,14 @@ struct RegexReceiptParser: ReceiptParsing {
             return ParsedReceipt(
                 merchant: merchant,
                 lines: candidates.compactMap(parseItem),
-                total: total
+                total: total,
+                store: store
             )
         }
 
         // Non-itemized (labor, hospital, services): one receipt-level category
         // and total, zero line items. The category is assigned after parsing.
-        return ParsedReceipt(merchant: merchant, lines: [], total: total)
+        return ParsedReceipt(merchant: merchant, lines: [], total: total, store: store)
     }
 
     // MARK: - Line joining

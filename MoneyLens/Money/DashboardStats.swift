@@ -59,4 +59,17 @@ enum DashboardStats {
             .filter { !($0.category == nil && $0.total == 0) }
             .sorted { $0.total > $1.total }
     }
+
+    /// The category most of a receipt's money went to: the receipt-level
+    /// category when it has no items, else the item category with the
+    /// largest line total.
+    static func mainCategory(of receipt: Receipt) -> Category? {
+        guard !receipt.lineItems.isEmpty else { return receipt.receiptCategory }
+        var sums: [String: (Category, Decimal)] = [:]
+        for item in receipt.lineItems {
+            guard let category = item.category else { continue }
+            sums[category.id, default: (category, 0)].1 += item.lineTotal
+        }
+        return sums.values.max { $0.1 < $1.1 }?.0
+    }
 }

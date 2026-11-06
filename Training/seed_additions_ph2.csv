@@ -1,0 +1,584 @@
+text,category
+# Round 2: every kind of store a Filipino household buys from.
+# --- transport & fuel: Petron, Shell, Caltex, Seaoil, Phoenix, Cleanfuel, Unioil ---
+Gasoline,transport
+Diesel,transport
+Unleaded Gasoline,transport
+Premium Gasoline,transport
+Petron Blaze 100,transport
+Petron XCS,transport
+Petron Xtra Advance,transport
+Petron Turbo Diesel,transport
+Petron Diesel Max,transport
+Shell V-Power Gasoline,transport
+Shell FuelSave Gasoline,transport
+Shell FuelSave Diesel,transport
+Shell V-Power Diesel,transport
+Caltex Platinum with Techron,transport
+Caltex Silver with Techron,transport
+Caltex Diesel with Techron D,transport
+Seaoil Extreme 95,transport
+Seaoil Extreme U,transport
+Seaoil Exceed Diesel,transport
+Phoenix Super Premium 98,transport
+Phoenix Premium 95,transport
+Phoenix Diesel,transport
+Cleanfuel Premium,transport
+Unioil Euro 5 Gasoline,transport
+Fuel,transport
+Kerosene,transport
+Auto LPG,transport
+Engine Oil,transport
+Motor Oil,transport
+Petron Sprint 4T Motorcycle Oil,transport
+Shell Advance Motorcycle Oil,transport
+Castrol Magnatec,transport
+Brake Fluid,transport
+Coolant,transport
+Car Battery,transport
+Motolite Battery,transport
+Motorcycle Tire,transport
+Car Tire,transport
+Wiper Blade,transport
+Beep Card Load,transport
+Beep Card,transport
+Grab Car Fare,transport
+GrabCar,transport
+Grab Taxi,transport
+Move It Ride,transport
+Lalamove Delivery,transport
+UV Express Fare,transport
+P2P Bus Fare,transport
+Provincial Bus Ticket,transport
+Victory Liner Ticket,transport
+2GO Ferry Ticket,transport
+Cebu Pacific Ticket,transport
+Philippine Airlines Ticket,transport
+AirAsia Ticket,transport
+Travel Tax,transport
+Terminal Fee,transport
+NLEX Toll,transport
+SLEX Toll,transport
+Skyway Toll,transport
+Car Registration LTO,transport
+Driver's License Renewal,transport
+# --- bills & load: utilities, telco, internet, subscriptions ---
+Meralco Electricity,bills
+VECO Electric Bill,bills
+Davao Light Bill,bills
+Electric Cooperative Bill,bills
+Maynilad Water,bills
+Manila Water Services,bills
+Water District Bill,bills
+Prime Water Bill,bills
+LPG Refill,bills
+Gasul Refill,bills
+Solane LPG Refill,bills
+Petron Gasul 11kg,bills
+Globe Postpaid,bills
+Smart Postpaid,bills
+Globe GoSurf,bills
+Globe Go50,bills
+Smart Giga Video,bills
+Smart Magic Data,bills
+TNT Giga Surf,bills
+TM Easy Surf,bills
+DITO Level-Up,bills
+Load Wallet,bills
+Regular Load 100,bills
+Load 50,bills
+PLDT Home Fiber,bills
+Converge FiberX,bills
+Globe At Home Prepaid WiFi,bills
+Sky Fiber,bills
+Starlink Subscription,bills
+Cignal Prepaid Load,bills
+GSat Load,bills
+Netflix Premium,bills
+Spotify Premium,bills
+Disney+ Subscription,bills
+Amazon Prime Video,bills
+HBO Go,bills
+Viu Premium,bills
+iCloud Storage,bills
+Google One,bills
+ChatGPT Plus,bills
+Canva Pro,bills
+Apartment Rent,bills
+Boarding House Rent,bills
+Dorm Fee,bills
+Condo Association Dues,bills
+Barangay Clearance,bills
+Cedula,bills
+Pag-IBIG Housing Loan,bills
+GCash GLoan Payment,bills
+Home Credit Payment,bills
+Credit Card Bill,bills
+# --- school & office: National Book Store, Fully Booked, Expressions ---
+National Book Store Notebook,school
+Spiral Notebook,school
+Composition Notebook,school
+Grade 1 Pad Paper,school
+Bond Paper Short,school
+Bond Paper Long,school
+Bond Paper A4,school
+Hard Copy Bond Paper,school
+Panda Ballpen,school
+Pilot G-Tech,school
+HBW Ballpen,school
+Faber-Castell Pencil,school
+Mongol Pencil,school
+Staedtler Eraser,school
+Crayola Crayons,school
+Pentel Pen,school
+Sign Pen,school
+Permanent Marker,school
+Scotch Tape Office,school
+Elmer's Glue,school
+Clear Folder,school
+Long Folder,school
+Brown Envelope,school
+Plastic Envelope,school
+Index Card,school
+Printer Ink Refill,school
+Epson Ink,school
+Canon Ink Cartridge,school
+HP Ink Cartridge,school
+Textbook,school
+Workbook,school
+Paperback Book,school
+Novel,school
+Dictionary,school
+Bible,school
+Comic Book,school
+Manga,school
+Magazine,school
+Planner,school
+Journal Notebook,school
+Calendar Planner,school
+Art Materials,school
+Acrylic Paint,school
+Sketch Pad,school
+Oil Pastel,school
+Calligraphy Pen,school
+Book Cover Plastic,school
+Report Cover,school
+Ring Binder,school
+Puncher,school
+Paper Cutter,school
+School Supplies,school
+Enrollment Fee,school
+Miscellaneous Fee,school
+Graduation Fee,school
+Uniform Fee,school
+# --- pets: Pet Express, Pet Warehouse ---
+Pedigree Adult Beef,pets
+Pedigree Puppy,pets
+Pedigree Pouch,pets
+Royal Canin Dog Food,pets
+Royal Canin Cat Food,pets
+Whiskas Pouch Tuna,pets
+Whiskas Adult Ocean Fish,pets
+Friskies Cat Food,pets
+Me-O Cat Food,pets
+Vitality Dog Food,pets
+Aozi Dog Food,pets
+Holistic Recipe,pets
+Top Breed Dog Food,pets
+Special Dog Food,pets
+Smartheart Dog Food,pets
+Cat Litter Sand,pets
+Tofu Cat Litter,pets
+Dog Shampoo,pets
+Anti Tick Shampoo,pets
+Frontline Spray,pets
+NexGard,pets
+Bravecto,pets
+Dewormer for Dogs,pets
+Pet Grooming,pets
+Dog Grooming,pets
+Vet Consultation,pets
+Anti Rabies Vaccine Pet,pets
+Pet Clinic,pets
+Pet Carrier,pets
+Dog Bed,pets
+Scratching Post,pets
+Aquarium Fish,pets
+Fish Tank Filter,pets
+Bird Seed,pets
+Dentastix,pets
+# --- leisure & hobbies: Toy Kingdom, Toys R Us, Toby's, Decathlon, cinemas ---
+Hot Wheels,leisure
+Lego Set,leisure
+Lego City,leisure
+Barbie Dreamhouse,leisure
+Nerf Blaster,leisure
+Play-Doh,leisure
+Squishmallows,leisure
+Pokemon Cards,leisure
+Trading Cards,leisure
+Funko Pop,leisure
+Gundam Model Kit,leisure
+Remote Control Car,leisure
+Monopoly,leisure
+Scrabble,leisure
+Jigsaw Puzzle,leisure
+Nintendo Switch Game,leisure
+PlayStation Game,leisure
+PS5 Controller,leisure
+Gaming Mouse,leisure
+Steam Game,leisure
+Mobile Legends Weekly Diamond Pass,leisure
+Genshin Genesis Crystals,leisure
+Valorant Points,leisure
+Codashop Top Up,leisure
+Bicycle,leisure
+Mountain Bike,leisure
+Bike Helmet,leisure
+Yoga Mat,leisure
+Dumbbells,leisure
+Resistance Band,leisure
+Badminton Shuttlecock,leisure
+Yonex Racket,leisure
+Molten Basketball,leisure
+Spalding Basketball,leisure
+Mikasa Volleyball,leisure
+Swimming Goggles,leisure
+Camping Tent,leisure
+Fishing Rod,leisure
+Ukulele,leisure
+Acoustic Guitar,leisure
+Guitar Strings,leisure
+Keyboard Piano,leisure
+SM Cinema Ticket,leisure
+Ayala Cinema Ticket,leisure
+IMAX Ticket,leisure
+Popcorn Cinema,leisure
+Timezone Game Card,leisure
+Arcade Tokens,leisure
+Bowling,leisure
+Billiards,leisure
+Karaoke Room,leisure
+Resort Entrance,leisure
+Swimming Pool Entrance,leisure
+Water Park Ticket,leisure
+Enchanted Kingdom Ticket,leisure
+Star City Ride All You Can,leisure
+Staycation,leisure
+Airbnb Booking,leisure
+Spa Day Pass,leisure
+Gym Day Pass,leisure
+Anytime Fitness Membership,leisure
+Gift Wrap,leisure
+Birthday Cake Topper,leisure
+Party Balloons,leisure
+Party Supplies,leisure
+# --- clothing & fashion: Uniqlo, Penshoppe, Bench, H&M, Zara, SM Dept Store ---
+Uniqlo AIRism T-Shirt,shopping
+Uniqlo Heattech,shopping
+Uniqlo Ultra Light Down,shopping
+Uniqlo Jeans,shopping
+Uniqlo Dry-EX Polo,shopping
+Penshoppe Graphic Tee,shopping
+Penshoppe Denim,shopping
+Penshoppe Oversized Shirt,shopping
+Bench Basic Tee,shopping
+Bench Body Polo,shopping
+Bench Boxer Briefs,shopping
+H&M Shirt,shopping
+H&M Dress,shopping
+Zara Blazer,shopping
+Zara Trousers,shopping
+Mango Dress,shopping
+Bershka Jeans,shopping
+Pull and Bear Hoodie,shopping
+Cotton On Tee,shopping
+Forever 21 Top,shopping
+Oxygen Shirt,shopping
+Folded and Hung Polo,shopping
+Bayo Dress,shopping
+Kamiseta Blouse,shopping
+Plains and Prints Dress,shopping
+Regatta Shorts,shopping
+Jag Jeans,shopping
+Levi's 501,shopping
+Lee Jeans,shopping
+Giordano Polo,shopping
+Gingersnaps Kids Shirt,shopping
+Hush Puppies Shoes,shopping
+Bata Shoes,shopping
+Gibi Shoes,shopping
+Andanti Sandals,shopping
+Nike Air Force 1,shopping
+Nike Running Shoes,shopping
+Adidas Superstar,shopping
+Adidas Slides,shopping
+Converse Chuck Taylor,shopping
+Vans Old Skool,shopping
+New Balance 530,shopping
+World Balance Shoes,shopping
+Havaianas Flip Flops,shopping
+Ipanema Sandals,shopping
+Skechers Shoes,shopping
+Charles and Keith Bag,shopping
+Kipling Bag,shopping
+Jansport Backpack,shopping
+Herschel Backpack,shopping
+Hawk Bag,shopping
+Anello Bag,shopping
+Casio Watch,shopping
+Swatch Watch,shopping
+SM Dept Store Shirt,shopping
+SM Woman Blouse,shopping
+SM Man Polo,shopping
+SM Kids Shorts,shopping
+Robinsons Dept Store Pants,shopping
+Ukay-ukay Shirt,shopping
+Barong Tagalog,shopping
+Filipiniana Dress,shopping
+Terno,shopping
+Formal Gown Rental,shopping
+Tuxedo Rental,shopping
+Ladies Underwear Pack,shopping
+Mens Brief 3 Pack,shopping
+Hanes Undershirt,shopping
+Crew Socks 3 Pairs,shopping
+No Show Socks,shopping
+Graphic Tee,shopping
+Oversized Tee,shopping
+Polo Shirt Mens,shopping
+Ladies Blouse,shopping
+Office Blouse,shopping
+Wide Leg Pants,shopping
+Mom Jeans,shopping
+Cardigan,shopping
+Knit Sweater,shopping
+Puffer Jacket,shopping
+Track Pants,shopping
+Basketball Jersey,shopping
+Sports Shorts,shopping
+Dri-Fit Shirt,shopping
+Cap Adjustable,shopping
+Eyeglasses Frame,shopping
+Hair Clip Claw,shopping
+Earrings Set,shopping
+# --- convenience stores: 7-Eleven, Alfamart, Ministop, Lawson, Uncle John's ---
+7-Eleven Big Bite Hotdog,dining
+Big Bite Jumbo,dining
+7-Eleven Siopao Asado,dining
+7-Eleven Chicken Rice Meal,dining
+7-Eleven Spaghetti Meal,dining
+Slurpee,dining
+Kopi Brewed Coffee,dining
+Ministop Uncle John's Fried Chicken,dining
+Ministop Chicken Teriyaki Rice,dining
+Lawson Onigiri,dining
+Alfamart Siopao,dining
+Cup Noodles Hot Water,groceries
+Sari-sari Store Items,groceries
+# --- more fast food and cafes ---
+Max's Fried Chicken,dining
+Army Navy Burrito,dining
+Potato Corner Fries,dining
+Tokyo Tokyo Bento,dining
+Kenny Rogers Chicken,dining
+Pancake House Pancakes,dining
+Gerry's Grill Sisig,dining
+Kuya J Crispy Pata,dining
+Mesa Boneless Daing,dining
+Ramen Nagi,dining
+Wingstop Wings,dining
+Jollibee Peach Mango Pie,dining
+Jollibee Jolly Hotdog,dining
+Mang Inasal Unli Rice,dining
+Tim Hortons Iced Capp,dining
+Coffee Project Latte,dining
+But First Coffee Spanish Latte,dining
+Pickup Coffee Americano,dining
+Dunkin Munchkins,dining
+Krispy Kreme Original Glazed,dining
+CoCo Fresh Tea,dining
+Macao Imperial Milk Tea,dining
+Tiger Sugar Brown Sugar Boba,dining
+Gong Cha Pearl Milk Tea,dining
+GrabFood Order,dining
+Foodpanda Order,dining
+Delivery Fee Food,dining
+# --- pharmacy: Mercury Drug, Watsons, Rose, Southstar, Generika, TGP ---
+Biogesic 500mg Tablet,health
+Neozep Forte,health
+Decolgen Forte,health
+Bioflu Tablet,health
+Medicol Advance,health
+Alaxan FR,health
+Solmux Capsule,health
+Ascof Lagundi,health
+Tuseran Forte,health
+Kremil-S,health
+Diatabs,health
+Buscopan,health
+Cetirizine,health
+Loratadine,health
+Mefenamic Acid,health
+Ibuprofen 400mg,health
+Losartan 50mg,health
+Metformin 500mg,health
+Atorvastatin,health
+Amoxicillin 500mg Capsule,health
+Cefalexin,health
+Co-Amoxiclav,health
+Salbutamol Nebule,health
+Ceelin Syrup,health
+Tiki-Tiki Drops,health
+Poten-Cee,health
+Conzace,health
+Centrum Advance,health
+Stresstabs,health
+Myra E 400,health
+Berocca,health
+Ensure Milk,health
+Glucerna,health
+Anmum Materna,health
+Betadine Solution,health
+Band-Aid,health
+Hansaplast,health
+Efficascent Oil,health
+Vicks VapoRub,health
+Omega Pain Killer,health
+Salonpas Patch,health
+Tiger Balm,health
+Face Mask Surgical 50s,health
+KN95 Mask,health
+Antigen Test Kit,health
+Pregnancy Test,health
+Digital Thermometer,health
+Blood Pressure Monitor,health
+Doctor Consultation,health
+Clinic Fee,health
+Laboratory Test,health
+Dental Cleaning,health
+Tooth Extraction,health
+Eye Checkup,health
+Hi-Precision Lab Test,health
+Generika Paracetamol,health
+# --- personal care / beauty: Watsons, Beauty MNL, Sephora ---
+Watsons Cotton Pads,essentials
+Happy Skin Lipstick,essentials
+Sunnies Face Fluffmatte,essentials
+BLK Cosmetics Lip Tint,essentials
+Ever Bilena Lipstick,essentials
+Careline Lip Tint,essentials
+Maybelline Fit Me Foundation,essentials
+Cetaphil Gentle Cleanser,essentials
+CeraVe Moisturizer,essentials
+Pond's Bright Beauty,essentials
+Garnier Micellar Water,essentials
+Luxe Organix Serum,essentials
+Human Nature Sunflower Oil,essentials
+Human Nature Shampoo,essentials
+Kojie San Soap,essentials
+Gluta-C Soap,essentials
+Likas Papaya Lotion,essentials
+Vaseline Healthy White,essentials
+Nivea Men Facial Foam,essentials
+Gatsby Hair Wax,essentials
+Clear Men Shampoo,essentials
+Rexona Men Deodorant,essentials
+Bench Daily Scent,essentials
+Hairnet Salon,essentials
+# --- hardware: Ace Hardware, Wilcon, Handyman, True Value, CW Home ---
+Wilcon Tiles,hardware
+Floor Tiles 60x60,hardware
+Tile Adhesive,hardware
+Tile Grout,hardware
+Boysen Permacoat,hardware
+Boysen Quick Drying Enamel,hardware
+Davies Sun and Rain,hardware
+Rain or Shine Paint,hardware
+Pioneer Epoxy,hardware
+Vulcaseal,hardware
+Stikwel Wood Glue,hardware
+Royu Wiring Device,hardware
+Panasonic Switch,hardware
+Firefly LED Bulb,hardware
+Omni Extension Wire,hardware
+Akari LED Bulb,hardware
+Philips LED Bulb,hardware
+Hardware Store Items,hardware
+Bosch Drill,hardware
+Makita Grinder,hardware
+Stanley Tape Measure,hardware
+Padlock Yale,hardware
+Faucet Stainless,hardware
+Water Pump,hardware
+Water Heater,electronics
+# --- electronics & appliances: SM Appliance, Abenson, Anson's, Silicon Valley ---
+iPhone 16,electronics
+Samsung Galaxy A55,electronics
+Xiaomi Redmi Note,electronics
+Infinix Hot,electronics
+Tecno Spark,electronics
+Realme C Series,electronics
+Vivo Y Series,electronics
+Oppo A Series,electronics
+JBL Speaker,electronics
+Sony WH Headphones,electronics
+Anker Power Bank,electronics
+Baseus Charger,electronics
+Ugreen Cable,electronics
+Rice Cooker,electronics
+Electric Kettle,electronics
+Air Fryer,electronics
+Microwave Oven,electronics
+Oven Toaster,electronics
+Blender,electronics
+Induction Cooker,electronics
+Electric Stove,electronics
+Refrigerator,electronics
+Inverter Refrigerator,electronics
+Chest Freezer,electronics
+Washing Machine,electronics
+Twin Tub Washing Machine,electronics
+Inverter Aircon,electronics
+Vacuum Cleaner,electronics
+Flat Iron Electric,electronics
+Hair Dryer,electronics
+Hair Straightener,electronics
+Electric Shaver,electronics
+Asus Laptop,electronics
+Lenovo Laptop,electronics
+Acer Laptop,electronics
+MacBook Air,electronics
+Gaming Laptop,electronics
+Mechanical Keyboard,electronics
+Monitor 24 Inch,electronics
+Printer Epson L3210,electronics
+Smart TV 55 Inch,electronics
+TV Box,electronics
+Chromecast,electronics
+CCTV Camera,electronics
+Extended Warranty,electronics
+# --- home & furniture: Our Home, Mandaue Foam, Blims, IKEA, Japan Home ---
+Uratex Foam,furniture
+Mandaue Foam Mattress,furniture
+Salem Mattress,furniture
+Sofa Bed,furniture
+Dining Set 4 Seater,furniture
+Plastic Drawer,furniture
+Monobloc Chair,furniture
+Bean Bag,furniture
+IKEA Shelf,furniture
+IKEA Lamp,furniture
+Floor Lamp,furniture
+Table Lamp,furniture
+Throw Pillow,furniture
+Pillow Case,furniture
+Bed Sheet Set,furniture
+Comforter,furniture
+Blanket,furniture
+Bath Towel,furniture
+Kitchen Organizer,household
+Storage Box,household
+Japan Home Item,household
+Daiso Item,household
+Miniso Item,leisure

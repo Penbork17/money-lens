@@ -1100,7 +1100,7 @@ item_id,text,category
 1099,Uling,household
 1100,Firewood,household
 1101,LPG Tank,household
-1102,Gasul,household
+1102,Gasul,bills
 1103,Kalan,household
 1104,Stove Burner,household
 1105,Spice Rack,household
@@ -1514,11 +1514,11 @@ item_id,text,category
 1513,Ink Cartridge,electronics
 1514,Toner Cartridge,electronics
 1515,Photo Paper,electronics
-1516,Bond Paper,electronics
-1517,Sticky Notes,electronics
-1518,Calculator,electronics
-1519,Scientific Calculator,electronics
-1520,Desk Calculator,electronics
+1516,Bond Paper,school
+1517,Sticky Notes,school
+1518,Calculator,school
+1519,Scientific Calculator,school
+1520,Desk Calculator,school
 1521,Projector,electronics
 1522,Tripod,electronics
 1523,Camera,electronics
@@ -2073,8 +2073,8 @@ item_id,text,category
 2072,Trolley Bag,shopping
 2073,Gym Bag,shopping
 2074,Drawstring Bag,shopping
-2075,Eco Bag,shopping
-2076,Reusable Bag,shopping
+2075,Eco Bag,household
+2076,Reusable Bag,household
 2077,Leather Belt,shopping
 2078,Suspenders,shopping
 2079,Buckle,shopping
@@ -2107,158 +2107,158 @@ item_id,text,category
 2106,Jewelry Set,shopping
 2107,Scrunchy,shopping
 2108,Headband,shopping
-2109,Doll,shopping
-2110,Barbie Doll,shopping
-2111,Action Figure,shopping
-2112,Toy Car,shopping
-2113,Toy Truck,shopping
-2114,Lego Blocks,shopping
-2115,Building Blocks,shopping
-2116,Puzzle,shopping
-2117,Board Game,shopping
-2118,Chess Set,shopping
-2119,Rubik's Cube,shopping
-2120,Yo-yo,shopping
-2121,Spinning Top,shopping
-2122,Marbles,shopping
-2123,Jackstone,shopping
-2124,Kite,shopping
-2125,Basketball,shopping
-2126,Soccer Ball,shopping
-2127,Volleyball,shopping
-2128,Football,shopping
-2129,Badminton Racket,shopping
-2130,Tennis Racket,shopping
-2131,Ping Pong Paddle,shopping
-2132,Jump Rope,shopping
-2133,Hula Hoop,shopping
-2134,Frisbee,shopping
-2135,Water Gun,shopping
-2136,Toy Gun,shopping
-2137,Toy Blaster,shopping
-2138,Stuffed Toy,shopping
-2139,Teddy Bear,shopping
-2140,Plush Toy,shopping
-2141,Toy Train,shopping
-2142,Toy Piano,shopping
-2143,Toy Guitar,shopping
-2144,Toy Kitchen,shopping
-2145,Play Dough,shopping
-2146,Slime,shopping
-2147,Bubble Wand,shopping
-2148,Playhouse,shopping
-2149,Toy Robot,shopping
-2150,RC Car,shopping
-2151,Drone Toy,shopping
-2152,Fidget Toy,shopping
-2153,Playing Cards,shopping
-2154,Uno Cards,shopping
-2155,Notebook,shopping
-2156,Pad Paper,shopping
-2157,Intermediate Pad,shopping
-2158,Yellow Pad,shopping
-2159,Ballpoint Pen,shopping
-2160,Gel Pen,shopping
-2161,Fountain Pen,shopping
-2162,Pencil,shopping
-2163,Pencil Case,shopping
-2164,Mechanical Pencil,shopping
-2165,Eraser,shopping
-2166,Sharpener,shopping
-2167,Ruler,shopping
-2168,Protractor,shopping
-2169,Compass,shopping
-2170,Crayon,shopping
-2171,Coloring Book,shopping
-2172,Watercolor,shopping
-2173,Paint Set,shopping
-2174,Marker,shopping
-2175,Highlighter,shopping
-2176,Correction Tape,shopping
-2177,Correction Fluid,shopping
-2178,Stapler,shopping
-2179,Staple Wire,shopping
-2180,Binder,shopping
-2181,Folder,shopping
-2182,Envelope,shopping
-2183,Expanding Envelope,shopping
-2184,Clipboard,shopping
-2185,Whiteboard,shopping
-2186,Chalk,shopping
-2187,Chalkboard,shopping
-2188,Glue Stick,shopping
-2189,Art Paper,shopping
-2190,Construction Paper,shopping
-2191,Cardboard,shopping
-2192,Illustration Board,shopping
-2193,Cartolina,shopping
-2194,Manila Paper,shopping
-2195,Graph Paper,shopping
-2196,Tracing Paper,shopping
-2197,Sticker,shopping
-2198,Name Tag,shopping
-2199,ID Lace,shopping
-2200,School ID,shopping
-2201,Water Bottle,shopping
-2202,Pencil Box,shopping
-2203,Photo Frame,shopping
-2204,Picture Frame,shopping
-2205,Wall Clock,shopping
-2206,Alarm Clock,shopping
-2207,Desk Clock,shopping
-2208,Wall Art,shopping
-2209,Poster,shopping
-2210,Painting,shopping
-2211,Flower Vase,shopping
-2212,Figurine,shopping
-2213,Ornament,shopping
-2214,Wind Chime,shopping
-2215,Candle Holder,shopping
-2216,Lantern,shopping
-2217,String Lights,shopping
-2218,Decorative Light,shopping
-2219,Night Light,shopping
-2220,Mirror,shopping
-2221,Full Length Mirror,shopping
-2222,Wall Mirror,shopping
-2223,Cork Board,shopping
-2224,Bulletin Board,shopping
-2225,Pin Board,shopping
-2226,Fridge Magnet,shopping
+2109,Doll,leisure
+2110,Barbie Doll,leisure
+2111,Action Figure,leisure
+2112,Toy Car,leisure
+2113,Toy Truck,leisure
+2114,Lego Blocks,leisure
+2115,Building Blocks,leisure
+2116,Puzzle,leisure
+2117,Board Game,leisure
+2118,Chess Set,leisure
+2119,Rubik's Cube,leisure
+2120,Yo-yo,leisure
+2121,Spinning Top,leisure
+2122,Marbles,leisure
+2123,Jackstone,leisure
+2124,Kite,leisure
+2125,Basketball,leisure
+2126,Soccer Ball,leisure
+2127,Volleyball,leisure
+2128,Football,leisure
+2129,Badminton Racket,leisure
+2130,Tennis Racket,leisure
+2131,Ping Pong Paddle,leisure
+2132,Jump Rope,leisure
+2133,Hula Hoop,leisure
+2134,Frisbee,leisure
+2135,Water Gun,leisure
+2136,Toy Gun,leisure
+2137,Toy Blaster,leisure
+2138,Stuffed Toy,leisure
+2139,Teddy Bear,leisure
+2140,Plush Toy,leisure
+2141,Toy Train,leisure
+2142,Toy Piano,leisure
+2143,Toy Guitar,leisure
+2144,Toy Kitchen,leisure
+2145,Play Dough,leisure
+2146,Slime,leisure
+2147,Bubble Wand,leisure
+2148,Playhouse,leisure
+2149,Toy Robot,leisure
+2150,RC Car,leisure
+2151,Drone Toy,leisure
+2152,Fidget Toy,leisure
+2153,Playing Cards,leisure
+2154,Uno Cards,leisure
+2155,Notebook,school
+2156,Pad Paper,school
+2157,Intermediate Pad,school
+2158,Yellow Pad,school
+2159,Ballpoint Pen,school
+2160,Gel Pen,school
+2161,Fountain Pen,school
+2162,Pencil,school
+2163,Pencil Case,school
+2164,Mechanical Pencil,school
+2165,Eraser,school
+2166,Sharpener,school
+2167,Ruler,school
+2168,Protractor,school
+2169,Compass,school
+2170,Crayon,school
+2171,Coloring Book,school
+2172,Watercolor,school
+2173,Paint Set,school
+2174,Marker,school
+2175,Highlighter,school
+2176,Correction Tape,school
+2177,Correction Fluid,school
+2178,Stapler,school
+2179,Staple Wire,school
+2180,Binder,school
+2181,Folder,school
+2182,Envelope,school
+2183,Expanding Envelope,school
+2184,Clipboard,school
+2185,Whiteboard,school
+2186,Chalk,school
+2187,Chalkboard,school
+2188,Glue Stick,school
+2189,Art Paper,school
+2190,Construction Paper,school
+2191,Cardboard,school
+2192,Illustration Board,school
+2193,Cartolina,school
+2194,Manila Paper,school
+2195,Graph Paper,school
+2196,Tracing Paper,school
+2197,Sticker,school
+2198,Name Tag,school
+2199,ID Lace,school
+2200,School ID,school
+2201,Water Bottle,household
+2202,Pencil Box,school
+2203,Photo Frame,furniture
+2204,Picture Frame,furniture
+2205,Wall Clock,furniture
+2206,Alarm Clock,furniture
+2207,Desk Clock,furniture
+2208,Wall Art,furniture
+2209,Poster,furniture
+2210,Painting,furniture
+2211,Flower Vase,furniture
+2212,Figurine,furniture
+2213,Ornament,furniture
+2214,Wind Chime,furniture
+2215,Candle Holder,furniture
+2216,Lantern,furniture
+2217,String Lights,furniture
+2218,Decorative Light,furniture
+2219,Night Light,furniture
+2220,Mirror,furniture
+2221,Full Length Mirror,furniture
+2222,Wall Mirror,furniture
+2223,Cork Board,furniture
+2224,Bulletin Board,furniture
+2225,Pin Board,furniture
+2226,Fridge Magnet,furniture
 2227,Keychain,shopping
-2228,Key Holder,shopping
-2229,Wall Hook,shopping
-2230,Coasters,shopping
-2231,Placemat,shopping
-2232,Table Runner,shopping
-2233,Tablecloth,shopping
-2234,Curtain Tie,shopping
-2235,Curtain Rod,shopping
-2236,Wallpaper,shopping
-2237,Wall Sticker,shopping
-2238,Wall Decal,shopping
-2239,Pet Food,shopping
-2240,Dog Food,shopping
-2241,Cat Food,shopping
-2242,Pedigree Dog Food,shopping
-2243,Whiskas Cat Food,shopping
-2244,Pet Treats,shopping
-2245,Dog Treats,shopping
-2246,Cat Treats,shopping
-2247,Dog Collar,shopping
-2248,Cat Collar,shopping
-2249,Leash,shopping
-2250,Harness,shopping
-2251,Pet Shampoo,shopping
-2252,Pet Soap,shopping
-2253,Litter Box,shopping
-2254,Cat Litter,shopping
-2255,Pet Bowl,shopping
-2256,Pet Toy,shopping
-2257,Pet Cage,shopping
-2258,Bird Cage,shopping
-2259,Fish Food,shopping
-2260,Pet Vitamins,shopping
+2228,Key Holder,furniture
+2229,Wall Hook,furniture
+2230,Coasters,furniture
+2231,Placemat,furniture
+2232,Table Runner,furniture
+2233,Tablecloth,furniture
+2234,Curtain Tie,furniture
+2235,Curtain Rod,furniture
+2236,Wallpaper,furniture
+2237,Wall Sticker,furniture
+2238,Wall Decal,furniture
+2239,Pet Food,pets
+2240,Dog Food,pets
+2241,Cat Food,pets
+2242,Pedigree Dog Food,pets
+2243,Whiskas Cat Food,pets
+2244,Pet Treats,pets
+2245,Dog Treats,pets
+2246,Cat Treats,pets
+2247,Dog Collar,pets
+2248,Cat Collar,pets
+2249,Leash,pets
+2250,Harness,pets
+2251,Pet Shampoo,pets
+2252,Pet Soap,pets
+2253,Litter Box,pets
+2254,Cat Litter,pets
+2255,Pet Bowl,pets
+2256,Pet Toy,pets
+2257,Pet Cage,pets
+2258,Bird Cage,pets
+2259,Fish Food,pets
+2260,Pet Vitamins,pets
 2261,Gents Haircut,services
 2262,Ladies Haircut,services
 2263,Kids Haircut,services
@@ -2320,13 +2320,13 @@ item_id,text,category
 2319,T-shirt Printing,services
 2320,Tarpaulin Printing,services
 2321,Photo Printing,services
-2322,Document Printing,services
-2323,Xerox,services
-2324,Photocopy,services
+2322,Document Printing,school
+2323,Xerox,school
+2324,Photocopy,school
 2325,Scanning,services
-2326,Laminating,services
-2327,Book Binding,services
-2328,Computer Printing,services
+2326,Laminating,school
+2327,Book Binding,school
+2328,Computer Printing,school
 2329,ID Printing,services
 2330,Passport Photo,services
 2331,Photo Studio,services
@@ -2366,124 +2366,124 @@ item_id,text,category
 2365,Trucking Service,services
 2366,Hauling,services
 2367,Towing,services
-2368,Car Wash,services
+2368,Car Wash,transport
 2369,Car Detailing,services
-2370,Change Oil,services
-2371,Vulcanizing,services
-2372,Tire Repair,services
+2370,Change Oil,transport
+2371,Vulcanizing,transport
+2372,Tire Repair,transport
 2373,Car Repair,services
 2374,Auto Repair,services
 2375,Motorcycle Repair,services
-2376,PMS Service,services
-2377,Tune Up,services
-2378,Wheel Alignment,services
-2379,Cellphone Load,services
-2380,Prepaid Load,services
-2381,E-load,services
-2382,Globe Load,services
-2383,Smart Load,services
-2384,Sun Load,services
-2385,TNT Load,services
-2386,TM Load,services
-2387,GOMO Load,services
-2388,DITO Load,services
-2389,Data Promo,services
-2390,Mobile Data,services
-2391,Unli Data,services
-2392,Wifi Load,services
-2393,Internet Load,services
-2394,Cable TV Subscription,services
-2395,Cignal Subscription,services
-2396,Sky Cable,services
-2397,Internet Subscription,services
-2398,Converge ICT,services
-2399,PLDT Fibr,services
-2400,Globe Broadband,services
-2401,DSL Internet,services
-2402,Postpaid Plan,services
-2403,Prepaid Wifi,services
-2404,Pocket Wifi,services
-2405,Game Load,services
-2406,Mobile Legends Diamonds,services
-2407,Roblox Credits,services
-2408,Steam Wallet,services
-2409,Google Play Card,services
-2410,iTunes Card,services
-2411,Netflix Subscription,services
-2412,Spotify Subscription,services
-2413,Disney Plus,services
-2414,YouTube Premium,services
-2415,Stream Subscription,services
-2416,Electric Bill,services
-2417,Meralco Bill,services
-2418,Water Bill,services
-2419,Maynilad Bill,services
-2420,Manila Water Bill,services
-2421,Internet Bill,services
-2422,Phone Bill,services
-2423,Credit Card Payment,services
-2424,Loan Payment,services
-2425,SSS Contribution,services
-2426,Pag-IBIG Contribution,services
-2427,PhilHealth Contribution,services
-2428,Tax Payment,services
-2429,BIR Payment,services
-2430,Tuition Fee,services
-2431,School Fee,services
-2432,Association Dues,services
-2433,Condo Dues,services
-2434,HOA Dues,services
-2435,House Rent,services
-2436,Office Rent,services
-2437,Parking Fee,services
-2438,Toll Fee,services
-2439,RFID Load,services
-2440,Easytrip,services
-2441,Autosweep,services
-2442,Insurance Premium,services
-2443,Health Insurance,services
-2444,Car Insurance,services
-2445,Life Insurance,services
+2376,PMS Service,transport
+2377,Tune Up,transport
+2378,Wheel Alignment,transport
+2379,Cellphone Load,bills
+2380,Prepaid Load,bills
+2381,E-load,bills
+2382,Globe Load,bills
+2383,Smart Load,bills
+2384,Sun Load,bills
+2385,TNT Load,bills
+2386,TM Load,bills
+2387,GOMO Load,bills
+2388,DITO Load,bills
+2389,Data Promo,bills
+2390,Mobile Data,bills
+2391,Unli Data,bills
+2392,Wifi Load,bills
+2393,Internet Load,bills
+2394,Cable TV Subscription,bills
+2395,Cignal Subscription,bills
+2396,Sky Cable,bills
+2397,Internet Subscription,bills
+2398,Converge ICT,bills
+2399,PLDT Fibr,bills
+2400,Globe Broadband,bills
+2401,DSL Internet,bills
+2402,Postpaid Plan,bills
+2403,Prepaid Wifi,bills
+2404,Pocket Wifi,electronics
+2405,Game Load,leisure
+2406,Mobile Legends Diamonds,leisure
+2407,Roblox Credits,leisure
+2408,Steam Wallet,leisure
+2409,Google Play Card,leisure
+2410,iTunes Card,leisure
+2411,Netflix Subscription,bills
+2412,Spotify Subscription,bills
+2413,Disney Plus,bills
+2414,YouTube Premium,bills
+2415,Stream Subscription,bills
+2416,Electric Bill,bills
+2417,Meralco Bill,bills
+2418,Water Bill,bills
+2419,Maynilad Bill,bills
+2420,Manila Water Bill,bills
+2421,Internet Bill,bills
+2422,Phone Bill,bills
+2423,Credit Card Payment,bills
+2424,Loan Payment,bills
+2425,SSS Contribution,bills
+2426,Pag-IBIG Contribution,bills
+2427,PhilHealth Contribution,bills
+2428,Tax Payment,bills
+2429,BIR Payment,bills
+2430,Tuition Fee,school
+2431,School Fee,school
+2432,Association Dues,bills
+2433,Condo Dues,bills
+2434,HOA Dues,bills
+2435,House Rent,bills
+2436,Office Rent,bills
+2437,Parking Fee,transport
+2438,Toll Fee,transport
+2439,RFID Load,transport
+2440,Easytrip,transport
+2441,Autosweep,transport
+2442,Insurance Premium,bills
+2443,Health Insurance,bills
+2444,Car Insurance,bills
+2445,Life Insurance,bills
 2446,Funeral Service,services
 2447,Cremation Service,services
 2448,Notary Service,services
 2449,Legal Service,services
 2450,Accounting Service,services
-2451,Taxi Fare,services
-2452,Grab Ride,services
-2453,Angkas,services
-2454,Joyride,services
-2455,Tricycle Fare,services
-2456,Jeepney Fare,services
-2457,Bus Fare,services
-2458,MRT Fare,services
-2459,LRT Fare,services
-2460,PNR Fare,services
-2461,Ferry Fare,services
-2462,Boat Fare,services
-2463,Airfare,services
-2464,Plane Ticket,services
-2465,Hotel Booking,services
-2466,Resort Fee,services
-2467,Entrance Fee,services
-2468,Movie Ticket,services
-2469,Cinema,services
-2470,Concert Ticket,services
-2471,Event Ticket,services
-2472,Theme Park,services
-2473,Museum Fee,services
-2474,Gym Membership,services
-2475,Fitness Membership,services
-2476,Yoga Class,services
-2477,Zumba Class,services
-2478,Dance Class,services
-2479,Swimming Lesson,services
-2480,Tutorial Service,services
-2481,Review Center,services
+2451,Taxi Fare,transport
+2452,Grab Ride,transport
+2453,Angkas,transport
+2454,Joyride,transport
+2455,Tricycle Fare,transport
+2456,Jeepney Fare,transport
+2457,Bus Fare,transport
+2458,MRT Fare,transport
+2459,LRT Fare,transport
+2460,PNR Fare,transport
+2461,Ferry Fare,transport
+2462,Boat Fare,transport
+2463,Airfare,transport
+2464,Plane Ticket,transport
+2465,Hotel Booking,leisure
+2466,Resort Fee,leisure
+2467,Entrance Fee,leisure
+2468,Movie Ticket,leisure
+2469,Cinema,leisure
+2470,Concert Ticket,leisure
+2471,Event Ticket,leisure
+2472,Theme Park,leisure
+2473,Museum Fee,leisure
+2474,Gym Membership,leisure
+2475,Fitness Membership,leisure
+2476,Yoga Class,leisure
+2477,Zumba Class,leisure
+2478,Dance Class,leisure
+2479,Swimming Lesson,leisure
+2480,Tutorial Service,school
+2481,Review Center,school
 2482,Driving School,services
-2483,Short Course,services
-2484,Seminar Fee,services
-2485,Workshop Fee,services
+2483,Short Course,school
+2484,Seminar Fee,school
+2485,Workshop Fee,school
 2486,Church Offering,services
 2487,Donation,services
 2488,Bank Fee,services
@@ -2744,3 +2744,529 @@ item_id,text,category
 2743,Iced Tea Large,dining
 2744,Pineapple Juice Glass,dining
 2745,Softdrinks Regular,dining
+2746,Gasoline,transport
+2747,Diesel,transport
+2748,Unleaded Gasoline,transport
+2749,Premium Gasoline,transport
+2750,Petron Blaze 100,transport
+2751,Petron XCS,transport
+2752,Petron Xtra Advance,transport
+2753,Petron Turbo Diesel,transport
+2754,Petron Diesel Max,transport
+2755,Shell V-Power Gasoline,transport
+2756,Shell FuelSave Gasoline,transport
+2757,Shell FuelSave Diesel,transport
+2758,Shell V-Power Diesel,transport
+2759,Caltex Platinum with Techron,transport
+2760,Caltex Silver with Techron,transport
+2761,Caltex Diesel with Techron D,transport
+2762,Seaoil Extreme 95,transport
+2763,Seaoil Extreme U,transport
+2764,Seaoil Exceed Diesel,transport
+2765,Phoenix Super Premium 98,transport
+2766,Phoenix Premium 95,transport
+2767,Phoenix Diesel,transport
+2768,Cleanfuel Premium,transport
+2769,Unioil Euro 5 Gasoline,transport
+2770,Fuel,transport
+2771,Kerosene,transport
+2772,Auto LPG,transport
+2773,Engine Oil,transport
+2774,Motor Oil,transport
+2775,Petron Sprint 4T Motorcycle Oil,transport
+2776,Shell Advance Motorcycle Oil,transport
+2777,Castrol Magnatec,transport
+2778,Brake Fluid,transport
+2779,Coolant,transport
+2780,Car Battery,transport
+2781,Motolite Battery,transport
+2782,Motorcycle Tire,transport
+2783,Car Tire,transport
+2784,Wiper Blade,transport
+2785,Beep Card Load,transport
+2786,Beep Card,transport
+2787,Grab Car Fare,transport
+2788,GrabCar,transport
+2789,Grab Taxi,transport
+2790,Move It Ride,transport
+2791,Lalamove Delivery,transport
+2792,UV Express Fare,transport
+2793,P2P Bus Fare,transport
+2794,Provincial Bus Ticket,transport
+2795,Victory Liner Ticket,transport
+2796,2GO Ferry Ticket,transport
+2797,Cebu Pacific Ticket,transport
+2798,Philippine Airlines Ticket,transport
+2799,AirAsia Ticket,transport
+2800,Travel Tax,transport
+2801,Terminal Fee,transport
+2802,NLEX Toll,transport
+2803,SLEX Toll,transport
+2804,Skyway Toll,transport
+2805,Car Registration LTO,transport
+2806,Driver's License Renewal,transport
+2807,Meralco Electricity,bills
+2808,VECO Electric Bill,bills
+2809,Davao Light Bill,bills
+2810,Electric Cooperative Bill,bills
+2811,Maynilad Water,bills
+2812,Manila Water Services,bills
+2813,Water District Bill,bills
+2814,Prime Water Bill,bills
+2815,LPG Refill,bills
+2816,Gasul Refill,bills
+2817,Solane LPG Refill,bills
+2818,Petron Gasul 11kg,bills
+2819,Globe Postpaid,bills
+2820,Smart Postpaid,bills
+2821,Globe GoSurf,bills
+2822,Globe Go50,bills
+2823,Smart Giga Video,bills
+2824,Smart Magic Data,bills
+2825,TNT Giga Surf,bills
+2826,TM Easy Surf,bills
+2827,DITO Level-Up,bills
+2828,Load Wallet,bills
+2829,Regular Load 100,bills
+2830,Load 50,bills
+2831,PLDT Home Fiber,bills
+2832,Converge FiberX,bills
+2833,Globe At Home Prepaid WiFi,bills
+2834,Sky Fiber,bills
+2835,Starlink Subscription,bills
+2836,Cignal Prepaid Load,bills
+2837,GSat Load,bills
+2838,Netflix Premium,bills
+2839,Spotify Premium,bills
+2840,Disney+ Subscription,bills
+2841,Amazon Prime Video,bills
+2842,HBO Go,bills
+2843,Viu Premium,bills
+2844,iCloud Storage,bills
+2845,Google One,bills
+2846,ChatGPT Plus,bills
+2847,Canva Pro,bills
+2848,Apartment Rent,bills
+2849,Boarding House Rent,bills
+2850,Dorm Fee,bills
+2851,Condo Association Dues,bills
+2852,Barangay Clearance,bills
+2853,Cedula,bills
+2854,Pag-IBIG Housing Loan,bills
+2855,GCash GLoan Payment,bills
+2856,Home Credit Payment,bills
+2857,Credit Card Bill,bills
+2858,National Book Store Notebook,school
+2859,Spiral Notebook,school
+2860,Composition Notebook,school
+2861,Grade 1 Pad Paper,school
+2862,Bond Paper Short,school
+2863,Bond Paper Long,school
+2864,Bond Paper A4,school
+2865,Hard Copy Bond Paper,school
+2866,Panda Ballpen,school
+2867,Pilot G-Tech,school
+2868,HBW Ballpen,school
+2869,Faber-Castell Pencil,school
+2870,Mongol Pencil,school
+2871,Staedtler Eraser,school
+2872,Crayola Crayons,school
+2873,Pentel Pen,school
+2874,Sign Pen,school
+2875,Permanent Marker,school
+2876,Scotch Tape Office,school
+2877,Elmer's Glue,school
+2878,Clear Folder,school
+2879,Long Folder,school
+2880,Brown Envelope,school
+2881,Plastic Envelope,school
+2882,Index Card,school
+2883,Printer Ink Refill,school
+2884,Epson Ink,school
+2885,Canon Ink Cartridge,school
+2886,HP Ink Cartridge,school
+2887,Textbook,school
+2888,Workbook,school
+2889,Paperback Book,school
+2890,Novel,school
+2891,Dictionary,school
+2892,Bible,school
+2893,Comic Book,school
+2894,Manga,school
+2895,Magazine,school
+2896,Planner,school
+2897,Journal Notebook,school
+2898,Calendar Planner,school
+2899,Art Materials,school
+2900,Acrylic Paint,school
+2901,Sketch Pad,school
+2902,Oil Pastel,school
+2903,Calligraphy Pen,school
+2904,Book Cover Plastic,school
+2905,Report Cover,school
+2906,Ring Binder,school
+2907,Puncher,school
+2908,Paper Cutter,school
+2909,School Supplies,school
+2910,Enrollment Fee,school
+2911,Miscellaneous Fee,school
+2912,Graduation Fee,school
+2913,Uniform Fee,school
+2914,Pedigree Adult Beef,pets
+2915,Pedigree Puppy,pets
+2916,Pedigree Pouch,pets
+2917,Royal Canin Dog Food,pets
+2918,Royal Canin Cat Food,pets
+2919,Whiskas Pouch Tuna,pets
+2920,Whiskas Adult Ocean Fish,pets
+2921,Friskies Cat Food,pets
+2922,Me-O Cat Food,pets
+2923,Vitality Dog Food,pets
+2924,Aozi Dog Food,pets
+2925,Holistic Recipe,pets
+2926,Top Breed Dog Food,pets
+2927,Special Dog Food,pets
+2928,Smartheart Dog Food,pets
+2929,Cat Litter Sand,pets
+2930,Tofu Cat Litter,pets
+2931,Dog Shampoo,pets
+2932,Anti Tick Shampoo,pets
+2933,Frontline Spray,pets
+2934,NexGard,pets
+2935,Bravecto,pets
+2936,Dewormer for Dogs,pets
+2937,Pet Grooming,pets
+2938,Dog Grooming,pets
+2939,Vet Consultation,pets
+2940,Anti Rabies Vaccine Pet,pets
+2941,Pet Clinic,pets
+2942,Pet Carrier,pets
+2943,Dog Bed,pets
+2944,Scratching Post,pets
+2945,Aquarium Fish,pets
+2946,Fish Tank Filter,pets
+2947,Bird Seed,pets
+2948,Dentastix,pets
+2949,Hot Wheels,leisure
+2950,Lego Set,leisure
+2951,Lego City,leisure
+2952,Barbie Dreamhouse,leisure
+2953,Nerf Blaster,leisure
+2954,Play-Doh,leisure
+2955,Squishmallows,leisure
+2956,Pokemon Cards,leisure
+2957,Trading Cards,leisure
+2958,Funko Pop,leisure
+2959,Gundam Model Kit,leisure
+2960,Remote Control Car,leisure
+2961,Monopoly,leisure
+2962,Scrabble,leisure
+2963,Jigsaw Puzzle,leisure
+2964,Nintendo Switch Game,leisure
+2965,PlayStation Game,leisure
+2966,PS5 Controller,leisure
+2967,Gaming Mouse,leisure
+2968,Steam Game,leisure
+2969,Mobile Legends Weekly Diamond Pass,leisure
+2970,Genshin Genesis Crystals,leisure
+2971,Valorant Points,leisure
+2972,Codashop Top Up,leisure
+2973,Bicycle,leisure
+2974,Mountain Bike,leisure
+2975,Bike Helmet,leisure
+2976,Yoga Mat,leisure
+2977,Dumbbells,leisure
+2978,Resistance Band,leisure
+2979,Badminton Shuttlecock,leisure
+2980,Yonex Racket,leisure
+2981,Molten Basketball,leisure
+2982,Spalding Basketball,leisure
+2983,Mikasa Volleyball,leisure
+2984,Swimming Goggles,leisure
+2985,Camping Tent,leisure
+2986,Fishing Rod,leisure
+2987,Ukulele,leisure
+2988,Acoustic Guitar,leisure
+2989,Guitar Strings,leisure
+2990,Keyboard Piano,leisure
+2991,SM Cinema Ticket,leisure
+2992,Ayala Cinema Ticket,leisure
+2993,IMAX Ticket,leisure
+2994,Popcorn Cinema,leisure
+2995,Timezone Game Card,leisure
+2996,Arcade Tokens,leisure
+2997,Bowling,leisure
+2998,Billiards,leisure
+2999,Karaoke Room,leisure
+3000,Resort Entrance,leisure
+3001,Swimming Pool Entrance,leisure
+3002,Water Park Ticket,leisure
+3003,Enchanted Kingdom Ticket,leisure
+3004,Star City Ride All You Can,leisure
+3005,Staycation,leisure
+3006,Airbnb Booking,leisure
+3007,Spa Day Pass,leisure
+3008,Gym Day Pass,leisure
+3009,Anytime Fitness Membership,leisure
+3010,Gift Wrap,leisure
+3011,Birthday Cake Topper,leisure
+3012,Party Balloons,leisure
+3013,Party Supplies,leisure
+3014,Uniqlo AIRism T-Shirt,shopping
+3015,Uniqlo Heattech,shopping
+3016,Uniqlo Ultra Light Down,shopping
+3017,Uniqlo Jeans,shopping
+3018,Uniqlo Dry-EX Polo,shopping
+3019,Penshoppe Graphic Tee,shopping
+3020,Penshoppe Denim,shopping
+3021,Penshoppe Oversized Shirt,shopping
+3022,Bench Basic Tee,shopping
+3023,Bench Body Polo,shopping
+3024,Bench Boxer Briefs,shopping
+3025,H&M Shirt,shopping
+3026,H&M Dress,shopping
+3027,Zara Blazer,shopping
+3028,Zara Trousers,shopping
+3029,Mango Dress,shopping
+3030,Bershka Jeans,shopping
+3031,Pull and Bear Hoodie,shopping
+3032,Cotton On Tee,shopping
+3033,Forever 21 Top,shopping
+3034,Oxygen Shirt,shopping
+3035,Folded and Hung Polo,shopping
+3036,Bayo Dress,shopping
+3037,Kamiseta Blouse,shopping
+3038,Plains and Prints Dress,shopping
+3039,Regatta Shorts,shopping
+3040,Jag Jeans,shopping
+3041,Levi's 501,shopping
+3042,Lee Jeans,shopping
+3043,Giordano Polo,shopping
+3044,Gingersnaps Kids Shirt,shopping
+3045,Hush Puppies Shoes,shopping
+3046,Bata Shoes,shopping
+3047,Gibi Shoes,shopping
+3048,Andanti Sandals,shopping
+3049,Nike Air Force 1,shopping
+3050,Nike Running Shoes,shopping
+3051,Adidas Superstar,shopping
+3052,Adidas Slides,shopping
+3053,Converse Chuck Taylor,shopping
+3054,Vans Old Skool,shopping
+3055,New Balance 530,shopping
+3056,World Balance Shoes,shopping
+3057,Havaianas Flip Flops,shopping
+3058,Ipanema Sandals,shopping
+3059,Skechers Shoes,shopping
+3060,Charles and Keith Bag,shopping
+3061,Kipling Bag,shopping
+3062,Jansport Backpack,shopping
+3063,Herschel Backpack,shopping
+3064,Hawk Bag,shopping
+3065,Anello Bag,shopping
+3066,Casio Watch,shopping
+3067,Swatch Watch,shopping
+3068,SM Dept Store Shirt,shopping
+3069,SM Woman Blouse,shopping
+3070,SM Man Polo,shopping
+3071,SM Kids Shorts,shopping
+3072,Robinsons Dept Store Pants,shopping
+3073,Ukay-ukay Shirt,shopping
+3074,Barong Tagalog,shopping
+3075,Filipiniana Dress,shopping
+3076,Terno,shopping
+3077,Formal Gown Rental,shopping
+3078,Tuxedo Rental,shopping
+3079,Ladies Underwear Pack,shopping
+3080,Mens Brief 3 Pack,shopping
+3081,Hanes Undershirt,shopping
+3082,Crew Socks 3 Pairs,shopping
+3083,No Show Socks,shopping
+3084,Graphic Tee,shopping
+3085,Oversized Tee,shopping
+3086,Polo Shirt Mens,shopping
+3087,Ladies Blouse,shopping
+3088,Office Blouse,shopping
+3089,Wide Leg Pants,shopping
+3090,Mom Jeans,shopping
+3091,Cardigan,shopping
+3092,Knit Sweater,shopping
+3093,Puffer Jacket,shopping
+3094,Track Pants,shopping
+3095,Basketball Jersey,shopping
+3096,Sports Shorts,shopping
+3097,Dri-Fit Shirt,shopping
+3098,Cap Adjustable,shopping
+3099,Eyeglasses Frame,shopping
+3100,Hair Clip Claw,shopping
+3101,Earrings Set,shopping
+3102,7-Eleven Big Bite Hotdog,dining
+3103,Big Bite Jumbo,dining
+3104,7-Eleven Siopao Asado,dining
+3105,7-Eleven Chicken Rice Meal,dining
+3106,7-Eleven Spaghetti Meal,dining
+3107,Slurpee,dining
+3108,Kopi Brewed Coffee,dining
+3109,Ministop Uncle John's Fried Chicken,dining
+3110,Ministop Chicken Teriyaki Rice,dining
+3111,Lawson Onigiri,dining
+3112,Alfamart Siopao,dining
+3113,Cup Noodles Hot Water,groceries
+3114,Sari-sari Store Items,groceries
+3115,Max's Fried Chicken,dining
+3116,Army Navy Burrito,dining
+3117,Potato Corner Fries,dining
+3118,Tokyo Tokyo Bento,dining
+3119,Kenny Rogers Chicken,dining
+3120,Pancake House Pancakes,dining
+3121,Gerry's Grill Sisig,dining
+3122,Kuya J Crispy Pata,dining
+3123,Mesa Boneless Daing,dining
+3124,Ramen Nagi,dining
+3125,Wingstop Wings,dining
+3126,Mang Inasal Unli Rice,dining
+3127,Tim Hortons Iced Capp,dining
+3128,Coffee Project Latte,dining
+3129,But First Coffee Spanish Latte,dining
+3130,Pickup Coffee Americano,dining
+3131,Dunkin Munchkins,dining
+3132,Krispy Kreme Original Glazed,dining
+3133,CoCo Fresh Tea,dining
+3134,Macao Imperial Milk Tea,dining
+3135,Tiger Sugar Brown Sugar Boba,dining
+3136,Gong Cha Pearl Milk Tea,dining
+3137,GrabFood Order,dining
+3138,Foodpanda Order,dining
+3139,Delivery Fee Food,dining
+3140,Biogesic 500mg Tablet,health
+3141,Decolgen Forte,health
+3142,Bioflu Tablet,health
+3143,Medicol Advance,health
+3144,Solmux Capsule,health
+3145,Ascof Lagundi,health
+3146,Buscopan,health
+3147,Loratadine,health
+3148,Ibuprofen 400mg,health
+3149,Losartan 50mg,health
+3150,Metformin 500mg,health
+3151,Amoxicillin 500mg Capsule,health
+3152,Co-Amoxiclav,health
+3153,Salbutamol Nebule,health
+3154,Ceelin Syrup,health
+3155,Tiki-Tiki Drops,health
+3156,Centrum Advance,health
+3157,Stresstabs,health
+3158,Myra E 400,health
+3159,Ensure Milk,health
+3160,Glucerna,health
+3161,Anmum Materna,health
+3162,Betadine Solution,health
+3163,Band-Aid,health
+3164,Hansaplast,health
+3165,Salonpas Patch,health
+3166,Face Mask Surgical 50s,health
+3167,KN95 Mask,health
+3168,Antigen Test Kit,health
+3169,Doctor Consultation,health
+3170,Clinic Fee,health
+3171,Laboratory Test,health
+3172,Dental Cleaning,health
+3173,Tooth Extraction,health
+3174,Eye Checkup,health
+3175,Hi-Precision Lab Test,health
+3176,Generika Paracetamol,health
+3177,Watsons Cotton Pads,essentials
+3178,Happy Skin Lipstick,essentials
+3179,Sunnies Face Fluffmatte,essentials
+3180,BLK Cosmetics Lip Tint,essentials
+3181,Ever Bilena Lipstick,essentials
+3182,Careline Lip Tint,essentials
+3183,Maybelline Fit Me Foundation,essentials
+3184,Cetaphil Gentle Cleanser,essentials
+3185,CeraVe Moisturizer,essentials
+3186,Pond's Bright Beauty,essentials
+3187,Garnier Micellar Water,essentials
+3188,Luxe Organix Serum,essentials
+3189,Human Nature Sunflower Oil,essentials
+3190,Human Nature Shampoo,essentials
+3191,Kojie San Soap,essentials
+3192,Gluta-C Soap,essentials
+3193,Likas Papaya Lotion,essentials
+3194,Vaseline Healthy White,essentials
+3195,Nivea Men Facial Foam,essentials
+3196,Gatsby Hair Wax,essentials
+3197,Clear Men Shampoo,essentials
+3198,Rexona Men Deodorant,essentials
+3199,Bench Daily Scent,essentials
+3200,Hairnet Salon,essentials
+3201,Wilcon Tiles,hardware
+3202,Floor Tiles 60x60,hardware
+3203,Tile Adhesive,hardware
+3204,Tile Grout,hardware
+3205,Boysen Permacoat,hardware
+3206,Boysen Quick Drying Enamel,hardware
+3207,Davies Sun and Rain,hardware
+3208,Rain or Shine Paint,hardware
+3209,Pioneer Epoxy,hardware
+3210,Vulcaseal,hardware
+3211,Stikwel Wood Glue,hardware
+3212,Royu Wiring Device,hardware
+3213,Panasonic Switch,hardware
+3214,Firefly LED Bulb,hardware
+3215,Omni Extension Wire,hardware
+3216,Akari LED Bulb,hardware
+3217,Philips LED Bulb,hardware
+3218,Hardware Store Items,hardware
+3219,Bosch Drill,hardware
+3220,Makita Grinder,hardware
+3221,Stanley Tape Measure,hardware
+3222,Padlock Yale,hardware
+3223,Faucet Stainless,hardware
+3224,Water Pump,hardware
+3225,iPhone 16,electronics
+3226,Samsung Galaxy A55,electronics
+3227,Xiaomi Redmi Note,electronics
+3228,Infinix Hot,electronics
+3229,Tecno Spark,electronics
+3230,Realme C Series,electronics
+3231,Vivo Y Series,electronics
+3232,Oppo A Series,electronics
+3233,JBL Speaker,electronics
+3234,Sony WH Headphones,electronics
+3235,Anker Power Bank,electronics
+3236,Baseus Charger,electronics
+3237,Ugreen Cable,electronics
+3238,Inverter Refrigerator,electronics
+3239,Inverter Aircon,electronics
+3240,Flat Iron Electric,electronics
+3241,Hair Dryer,electronics
+3242,Hair Straightener,electronics
+3243,Electric Shaver,electronics
+3244,Asus Laptop,electronics
+3245,Lenovo Laptop,electronics
+3246,Acer Laptop,electronics
+3247,MacBook Air,electronics
+3248,Gaming Laptop,electronics
+3249,Mechanical Keyboard,electronics
+3250,Monitor 24 Inch,electronics
+3251,Printer Epson L3210,electronics
+3252,Smart TV 55 Inch,electronics
+3253,TV Box,electronics
+3254,Chromecast,electronics
+3255,CCTV Camera,electronics
+3256,Extended Warranty,electronics
+3257,Uratex Foam,furniture
+3258,Mandaue Foam Mattress,furniture
+3259,Salem Mattress,furniture
+3260,Dining Set 4 Seater,furniture
+3261,Plastic Drawer,furniture
+3262,IKEA Shelf,furniture
+3263,IKEA Lamp,furniture
+3264,Floor Lamp,furniture
+3265,Table Lamp,furniture
+3266,Bed Sheet Set,furniture
+3267,Bath Towel,furniture
+3268,Kitchen Organizer,household
+3269,Japan Home Item,household
+3270,Daiso Item,household
+3271,Miniso Item,leisure

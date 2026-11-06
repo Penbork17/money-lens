@@ -16,87 +16,87 @@ struct SettingsView: View {
     private let capOptions = [0, 20, 50, 100]
     private let imageStore = ImageStore()
 
+    @AppStorage("appearance") private var appearance: AppAppearance = .system
+
     var body: some View {
         List {
             Section {
-                Text("Settings")
-                    .font(Jost.title(size: 28))
-                    .foregroundColor(Theme.color.ink)
-            }
-
-            Section("Currency") {
-                Picker("Default currency", selection: $currencyCode) {
-                    ForEach(currencies, id: \.self) { code in
-                        Text(code).tag(code)
+                HStack(spacing: 14) {
+                    LensMark()
+                        .frame(width: 52, height: 52)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Money Lens")
+                            .font(Jost.title(size: 22))
+                            .foregroundStyle(Theme.color.ink)
+                        Text("Every resibo, sorted. Stays on your phone.")
+                            .font(Jost.caption())
+                            .foregroundStyle(Theme.color.secondary)
                     }
                 }
-                .pickerStyle(.menu)
-                .onChange(of: currencyCode) {
-                    AppSettings.shared.defaultCurrencyCode = currencyCode
-                }
-                Text("Applies to new receipts only.")
-                    .font(Jost.body(size: 17))
-                    .foregroundColor(Theme.color.secondary)
+                .padding(.vertical, 6)
             }
+            .listRowBackground(Theme.color.surface)
 
-            Section("Image History") {
-                Picker("Keep images", selection: $historyCap) {
-                    Text("Forever").tag(0)
-                    ForEach(capOptions.filter { $0 > 0 }, id: \.self) { cap in
-                        Text("\(cap) most recent").tag(cap)
+            Section {
+                row("paintpalette", "Appearance") {
+                    Picker("Appearance", selection: $appearance) {
+                        ForEach(AppAppearance.allCases) { Text($0.title).tag($0) }
                     }
+                    .labelsHidden()
                 }
-                .pickerStyle(.menu)
-                .onChange(of: historyCap) { _, newValue in
-                    // Shrinking the cap deletes older image files, so confirm first.
-                    if newValue > 0, imageCount > newValue {
-                        pendingHistoryCap = newValue
-                    } else {
-                        applyHistoryCap(newValue)
-                    }
-                }
-            }
-
-            Section("Overrides") {
-                if overrides.isEmpty {
-                    Text("None yet. Categories you change in Review are remembered here and always win over the classifier.")
-                        .font(Jost.body(size: 17))
-                        .foregroundColor(Theme.color.secondary)
-                } else {
-                    ForEach(overrides) { override in
-                        HStack {
-                            Text(override.itemKey)
-                                .font(Jost.body(size: 17))
-                                .foregroundColor(Theme.color.ink)
-                                .lineLimit(1)
-                            Spacer()
-                            Text(override.category?.name ?? "Other")
-                                .font(Jost.body(size: 17))
-                                .foregroundColor(Theme.color.ink)
+                row("pesosign.circle", "Default currency") {
+                    Picker("Default currency", selection: $currencyCode) {
+                        ForEach(currencies, id: \.self) { code in
+                            Text(code).tag(code)
                         }
-                        .padding(.vertical, Theme.space(1) / 2)
                     }
-                    .onDelete { indexSet in
-                        for index in indexSet {
-                            context.delete(overrides[index])
+                    .labelsHidden()
+                    .onChange(of: currencyCode) {
+                        AppSettings.shared.defaultCurrencyCode = currencyCode
+                    }
+                }
+                row("photo.stack", "Keep receipt photos") {
+                    Picker("Keep images", selection: $historyCap) {
+                        Text("Forever").tag(0)
+                        ForEach(capOptions.filter { $0 > 0 }, id: \.self) { cap in
+                            Text("Latest \(cap)").tag(cap)
+                        }
+                    }
+                    .labelsHidden()
+                    .onChange(of: historyCap) { _, newValue in
+                        // Shrinking the cap deletes older image files, so confirm first.
+                        if newValue > 0, imageCount > newValue {
+                            pendingHistoryCap = newValue
+                        } else {
+                            applyHistoryCap(newValue)
                         }
                     }
                 }
+            } header: {
+                header("Preferences")
+            } footer: {
+                Text("A new currency applies to new receipts only.")
+                    .font(Jost.caption(size: 13))
+                    .foregroundStyle(Theme.color.secondary)
             }
+            .listRowBackground(Theme.color.surface)
+            .tint(Theme.color.ink)
 
-            Section("Categories") {
+            Section {
                 ForEach(categories) { category in
                     @Bindable var category = category
-                    HStack {
+                    HStack(spacing: 12) {
+                        CategoryIcon(category: category, size: 34)
                         TextField("Name", text: $category.name)
-                            .font(Jost.body(size: 17))
-                            .foregroundColor(Theme.color.ink)
-                        Spacer()
-                        Text(category.isBuiltIn ? "Built-in" : "Custom")
-                            .font(Jost.body(size: 15))
-                            .foregroundColor(Theme.color.secondary)
+                            .font(Jost.body())
+                            .foregroundStyle(Theme.color.ink)
+                        if !category.isBuiltIn {
+                            Text("Yours")
+                                .font(Jost.caption(size: 13))
+                                .foregroundStyle(Theme.color.secondary)
+                        }
                     }
-                    .padding(.vertical, Theme.space(1) / 2)
+                    .frame(minHeight: 44)
                 }
                 .onDelete { indexSet in
                     for index in indexSet {
@@ -104,50 +104,77 @@ struct SettingsView: View {
                     }
                 }
 
-                HStack(spacing: Theme.space(1)) {
+                HStack(spacing: 12) {
+                    Image(systemName: "plus")
+                        .font(.system(size: 14, weight: .bold))
+                        .foregroundStyle(Theme.color.ink)
+                        .frame(width: 34, height: 34)
+                        .background(Theme.color.surfaceAlt, in: Circle())
                     TextField("New category", text: $newCategoryName)
-                        .font(Jost.body(size: 17))
-                        .frame(height: 44)
-                        .padding(.horizontal, Theme.space(1))
-                        .background(Theme.color.surface)
-                        .cornerRadius(Theme.radius)
+                        .font(Jost.body())
                         .submitLabel(.done)
+                        .onSubmit(addCategory)
+                    Button("Add", action: addCategory)
+                        .font(Jost.headline(size: 15))
+                        .foregroundStyle(Theme.color.ink)
+                        .disabled(newCategoryName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                }
+                .frame(minHeight: 44)
+            } header: {
+                header("Categories")
+            } footer: {
+                Text("Rename any category. Deleting one moves its items to Other.")
+                    .font(Jost.caption(size: 13))
+                    .foregroundStyle(Theme.color.secondary)
+            }
+            .listRowBackground(Theme.color.surface)
 
-                    Button(action: addCategory) {
-                        Text("Add")
-                            .font(Jost.body(size: 17))
-                            .padding(.horizontal, Theme.space(2))
-                            .frame(minHeight: 44)
-                            .contentShape(Rectangle())
+            Section {
+                if overrides.isEmpty {
+                    Text("Nothing yet. When you change an item's category in Review, Money Lens remembers it here and uses it every time.")
+                        .font(Jost.body(size: 15))
+                        .foregroundStyle(Theme.color.secondary)
+                } else {
+                    ForEach(overrides) { override in
+                        HStack(spacing: 12) {
+                            Text(override.itemKey)
+                                .font(Jost.body())
+                                .foregroundStyle(Theme.color.ink)
+                                .lineLimit(1)
+                            Spacer()
+                            CategoryChip(category: override.category)
+                        }
+                        .frame(minHeight: 44)
                     }
-                    .disabled(newCategoryName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                    .onDelete { indexSet in
+                        for index in indexSet {
+                            context.delete(overrides[index])
+                        }
+                    }
                 }
-                .padding(.vertical, Theme.space(1))
-            }
-
-            Section("Dataset") {
-                ShareLink(
-                    item: exportFile,
-                    preview: SharePreview("Overrides export")
-                ) {
-                    Text("Export overrides (CSV)")
-                        .font(Jost.body(size: 17))
-                        .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
-                        .contentShape(Rectangle())
+                ShareLink(item: exportFile, preview: SharePreview("Overrides export")) {
+                    Label("Export as CSV", systemImage: "square.and.arrow.up")
+                        .font(Jost.headline(size: 15))
+                        .foregroundStyle(Theme.color.ink)
+                        .frame(minHeight: 44)
                 }
+            } header: {
+                header("Learned from you")
             }
+            .listRowBackground(Theme.color.surface)
         }
-        .background(Theme.color.base)
-        .scrollContentBackground(.hidden)
+        .listStyle(.insetGrouped)
+        .themedBackground()
+        .navigationTitle("Settings")
         .confirmationDialog(
-            "Delete older receipt images?",
+            "Delete older receipt photos?",
             isPresented: Binding(
                 get: { pendingHistoryCap != nil },
                 set: { if !$0 { pendingHistoryCap = nil } }
             ),
             titleVisibility: .visible
         ) {
-            Button("Delete older images", role: .destructive) {
+            Button("Delete older photos", role: .destructive) {
                 if let cap = pendingHistoryCap { applyHistoryCap(cap) }
                 pendingHistoryCap = nil
             }
@@ -156,8 +183,31 @@ struct SettingsView: View {
                 pendingHistoryCap = nil
             }
         } message: {
-            Text("Only older receipt images are deleted. Receipt data is kept.")
+            Text("Only the photos are deleted. Your receipts and totals are kept.")
         }
+    }
+
+    private func header(_ text: String) -> some View {
+        Text(text)
+            .font(Jost.caption())
+            .foregroundStyle(Theme.color.secondary)
+            .textCase(nil)
+    }
+
+    private func row<Control: View>(_ symbol: String, _ title: String, @ViewBuilder control: () -> Control) -> some View {
+        HStack(spacing: 12) {
+            Image(systemName: symbol)
+                .font(.system(size: 15, weight: .semibold))
+                .foregroundStyle(Theme.color.ink)
+                .frame(width: 34, height: 34)
+                .background(Theme.color.surfaceAlt, in: Circle())
+            Text(title)
+                .font(Jost.body())
+                .foregroundStyle(Theme.color.ink)
+            Spacer()
+            control()
+        }
+        .frame(minHeight: 44)
     }
 
     private var imageCount: Int {

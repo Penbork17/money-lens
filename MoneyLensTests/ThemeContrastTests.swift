@@ -1,47 +1,44 @@
-import SwiftUI
 import XCTest
 @testable import MoneyLens
 
-private enum ThemeTone {
-    case ink, secondary, accent, mint, base, surface, danger
-}
+/// WCAG checks for every text/background pairing the screens use, in both
+/// light and dark mode.
+final class ThemeContrastTests: XCTestCase {
+    private typealias T = Theme.tone
 
-private extension Theme.color {
-    static func tone(_ tone: ThemeTone) -> Color {
-        switch tone {
-        case .ink: ink
-        case .secondary: secondary
-        case .accent: accent
-        case .mint: mint
-        case .base: base
-        case .surface: surface
-        case .danger: danger
+    private func assertContrast(_ fg: Theme.Tone, on bg: Theme.Tone, atLeast minimum: Double,
+                                _ label: String, file: StaticString = #filePath, line: UInt = #line) {
+        for (mode, f, b) in [("light", fg.light, bg.light), ("dark", fg.dark, bg.dark)] {
+            let ratio = Theme.wcagContrastRatio(f, b)
+            XCTAssertGreaterThanOrEqual(ratio, minimum, "\(label) in \(mode): \(String(format: "%.2f", ratio))",
+                                        file: file, line: line)
         }
     }
-}
 
-final class ThemeContrastTests: XCTestCase {
-    private func ratio(_ lhs: ThemeTone, _ rhs: ThemeTone) -> Double {
-        Theme.wcagContrastRatio(Theme.color.tone(lhs), Theme.color.tone(rhs))
+    func testBodyTextOnScreensAndCards() {
+        for bg in [T.background, T.surface, T.surfaceAlt] {
+            assertContrast(T.ink, on: bg, atLeast: 4.5, "ink")
+            assertContrast(T.secondary, on: bg, atLeast: 4.5, "secondary")
+        }
+        assertContrast(T.ink, on: T.warningFill, atLeast: 4.5, "ink on warning")
     }
 
-    func testAllTextOnBaseClearsFourPointFive() {
-        XCTAssertGreaterThanOrEqual(ratio(.ink, .base), 4.5)
-        XCTAssertGreaterThanOrEqual(ratio(.secondary, .base), 4.5)
+    func testButtonAndHeroText() {
+        assertContrast(T.onPrimary, on: T.primary, atLeast: 4.5, "primary button label")
+        assertContrast(T.onHero, on: T.hero, atLeast: 4.5, "hero amount")
+        assertContrast(T.onHeroSecondary, on: T.hero, atLeast: 4.5, "hero caption")
     }
 
-    func testButtonTextOnInkClearsFourPointFive() {
-        XCTAssertGreaterThanOrEqual(ratio(.base, .ink), 4.5)
+    func testStatusColorsAreReadable() {
+        assertContrast(T.danger, on: T.surface, atLeast: 4.5, "danger text")
+        assertContrast(T.warning, on: T.warningFill, atLeast: 3.0, "warning icon")
+        assertContrast(T.accent, on: T.surface, atLeast: 3.0, "accent icon")
+        assertContrast(T.primary, on: T.hero, atLeast: 3.0, "mango arrow on hero")
     }
 
-    func testDangerClearsFourPointFiveOnBaseAndSurface() {
-        XCTAssertGreaterThanOrEqual(ratio(.danger, .base), 4.5)
-        XCTAssertGreaterThanOrEqual(ratio(.danger, .surface), 4.5)
-    }
-
-    func testAccentIsNonTextChromeOnly() {
-        // Accent is reserved for indicators (selection dots, strokes) where 3:1 suffices.
-        XCTAssertLessThan(ratio(.accent, .base), 4.5)
-        XCTAssertGreaterThanOrEqual(ratio(.accent, .base), 3.0)
+    func testEveryCategoryColorIsVisibleOnCards() {
+        for id in CategoryID.allCases {
+            assertContrast(Theme.categoryTone(id), on: T.surface, atLeast: 3.0, "category \(id)")
+        }
     }
 }

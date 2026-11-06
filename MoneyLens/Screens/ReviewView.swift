@@ -8,166 +8,153 @@ struct ReviewView: View {
     @Bindable var receipt: Receipt
     @State private var showOverrideConfirmation = false
     @State private var overrideMessage = ""
-    
+
     var body: some View {
         List {
-            Section("Receipt Info") {
-                VStack(spacing: Theme.space(1)) {
-                    HStack {
-                        Text("Merchant")
-                            .font(Jost.body(size: 17))
-                        Spacer()
-                    }
+            Section {
+                FieldRow(label: "Store") {
                     TextField("Merchant", text: $receipt.merchant)
-                        .font(Jost.body(size: 17))
-                        .frame(height: 44)
-                        .padding(.horizontal, Theme.space(1))
-                        .background(Theme.color.surface)
-                        .cornerRadius(Theme.radius)
+                        .accessibilityIdentifier("Merchant")
                 }
-                .padding(.vertical, Theme.space(1))
-                
-                VStack(spacing: Theme.space(1)) {
-                    HStack {
-                        Text("Date")
-                            .font(Jost.body(size: 17))
-                        Spacer()
+                HStack(spacing: 12) {
+                    FieldRow(label: "Total") {
+                        TextField("Total", text: Binding(
+                            get: { formatDecimal(receipt.total) },
+                            set: { receipt.total = Money.parse($0, currency: receipt.currencyCode) ?? receipt.total }
+                        ))
+                        .keyboardType(.decimalPad)
+                        .accessibilityIdentifier("Total")
                     }
+                    FieldRow(label: "Currency") {
+                        TextField("Currency", text: $receipt.currencyCode)
+                            .textInputAutocapitalization(.characters)
+                            .autocorrectionDisabled()
+                    }
+                    .frame(width: 110)
+                }
+                HStack {
+                    Text("Date")
+                        .font(Jost.body())
+                        .foregroundStyle(Theme.color.ink)
+                    Spacer()
                     DatePicker("Date", selection: $receipt.date, displayedComponents: .date)
-                        .datePickerStyle(.compact)
                         .labelsHidden()
-                        .accessibilityLabel("Date")
-                        .frame(height: 44)
+                        .tint(Theme.color.ink)
                 }
-                .padding(.vertical, Theme.space(1))
-                
-                VStack(spacing: Theme.space(1)) {
-                    HStack {
-                        Text("Total")
-                            .font(Jost.body(size: 17))
-                        Spacer()
-                    }
-                    TextField("Total", text: Binding(
-                        get: { formatDecimal(receipt.total) },
-                        set: { receipt.total = Money.parse($0, currency: receipt.currencyCode) ?? receipt.total }
-                    ))
-                    .font(Jost.body(size: 17))
-                    .keyboardType(.decimalPad)
-                    .frame(height: 44)
-                    .padding(.horizontal, Theme.space(1))
-                    .background(Theme.color.surface)
-                    .cornerRadius(Theme.radius)
-                }
-                .padding(.vertical, Theme.space(1))
-                
-                VStack(spacing: Theme.space(1)) {
-                    HStack {
-                        Text("Currency")
-                            .font(Jost.body(size: 17))
-                        Spacer()
-                    }
-                    TextField("Currency", text: $receipt.currencyCode)
-                        .font(Jost.body(size: 17))
-                        .frame(height: 44)
-                        .padding(.horizontal, Theme.space(1))
-                        .background(Theme.color.surface)
-                        .cornerRadius(Theme.radius)
-                }
-                .padding(.vertical, Theme.space(1))
+                .frame(minHeight: 44)
             }
-            
-            if receipt.lineItems.isEmpty {
-                Section("Category") {
-                    VStack(spacing: Theme.space(1)) {
-                        HStack {
-                            Text("Receipt Category")
-                                .font(Jost.body(size: 17))
-                            Spacer()
-                        }
-                        CategoryPicker(selectedCategory: $receipt.receiptCategory)
+            .listRowBackground(Theme.color.surface)
+            .listRowSeparator(.hidden)
+
+            if !receipt.lineItems.isEmpty,
+               MoneyRules.mismatch(lineSum: lineSum, printedTotal: receipt.total, tolerance: 0.01) != nil {
+                Section {
+                    HStack(alignment: .top, spacing: 12) {
+                        Image(systemName: "exclamationmark.triangle.fill")
+                            .foregroundStyle(Theme.color.warning)
+                        Text("Items add up to \(formatDecimal(lineSum)), but the receipt says \(formatDecimal(receipt.total)). Check for a missed or misread line.")
+                            .font(Jost.body(size: 15))
+                            .foregroundStyle(Theme.color.ink)
                     }
-                    .padding(.vertical, Theme.space(1))
+                    .padding(.vertical, 4)
                 }
+                .listRowBackground(Theme.color.warningFill)
+            }
+
+            if receipt.lineItems.isEmpty {
+                Section {
+                    CategoryPicker(selectedCategory: $receipt.receiptCategory)
+                        .frame(minHeight: 44)
+                } header: {
+                    sectionHeader("Category")
+                }
+                .listRowBackground(Theme.color.surface)
             } else {
-                Section("Line Items") {
+                Section {
                     ForEach(receipt.lineItems) { item in
-                        LineItemEditor(
-                            item: item,
-                            onCategoryChanged: { oldCategory, newCategory in
-                                handleCategoryChange(item: item, oldCategory: oldCategory, newCategory: newCategory)
-                            }
-                        )
+                        LineItemEditor(item: item) { oldCategory, newCategory in
+                            handleCategoryChange(item: item, oldCategory: oldCategory, newCategory: newCategory)
+                        }
                     }
                     .onDelete { indices in
                         for index in indices {
                             context.delete(receipt.lineItems[index])
                         }
                     }
-                    
-                    Button(action: addLineItem) {
-                        HStack {
-                            Image(systemName: "plus")
-                            Text("Add Line Item")
-                        }
-                        .font(Jost.body(size: 17))
-                        .frame(height: 44)
-                    }
+                } header: {
+                    sectionHeader("Items", trailing: "\(receipt.lineItems.count) · " + Money.format(lineSum, currencyCode: receipt.currencyCode))
+                } footer: {
+                    Text("Tap a category to change it. Money Lens remembers your choice for next time. Swipe left to remove a line.")
+                        .font(Jost.caption(size: 13))
+                        .foregroundStyle(Theme.color.secondary)
+                }
+                .listRowBackground(Theme.color.surface)
+            }
+
+            Section {
+                Button(action: addLineItem) {
+                    Label("Add an item", systemImage: "plus.circle.fill")
+                        .font(Jost.headline(size: 15))
+                        .foregroundStyle(Theme.color.ink)
+                        .frame(minHeight: 44)
                 }
             }
-            
-            if !receipt.lineItems.isEmpty,
-               let mismatch = MoneyRules.mismatch(lineSum: lineSum, printedTotal: receipt.total, tolerance: 0.01) {
-                Section {
-                    Text("Lines add to \(formatDecimal(lineSum)), receipt says \(formatDecimal(receipt.total)) — fix?")
-                        .font(Jost.body(size: 17))
-                        .foregroundColor(Theme.color.ink)
-                }
-            }
-            
+            .listRowBackground(Theme.color.surface)
+        }
+        .listStyle(.insetGrouped)
+        .themedBackground()
+        .overlay(alignment: .top) {
             if showOverrideConfirmation {
-                Section {
-                    Text(overrideMessage)
-                        .font(Jost.body(size: 17))
-                        .foregroundColor(Theme.color.ink)
-                }
+                Label(overrideMessage, systemImage: "checkmark.circle.fill")
+                    .font(Jost.headline(size: 15))
+                    .foregroundStyle(Theme.color.onHero)
+                    .padding(.horizontal, 16)
+                    .frame(minHeight: 44)
+                    .background(Theme.color.hero, in: Capsule())
+                    .padding(.top, 8)
+                    .transition(.move(edge: .top).combined(with: .opacity))
             }
         }
-        .background(Theme.color.base)
-        .scrollContentBackground(.hidden)
+        .animation(.easeOut(duration: 0.25), value: showOverrideConfirmation)
         .safeAreaInset(edge: .bottom) {
             Button(action: confirmAndSave) {
-                Text("Confirm & Save")
-                    .font(Jost.body(size: 17))
-                    .foregroundColor(Theme.color.base)
-                    .frame(maxWidth: .infinity)
-                    .frame(height: 52)
-                    .background(canConfirm ? Theme.color.ink : Theme.color.secondary)
-                    .cornerRadius(Theme.radius)
+                Label("Save receipt", systemImage: "checkmark")
             }
+            .buttonStyle(PrimaryButtonStyle())
             .disabled(!canConfirm)
             .padding(.horizontal, Theme.space(2))
-            .padding(.top, Theme.space(1))
-            .padding(.bottom, Theme.space(2))
-            .background(Theme.color.base)
+            .padding(.vertical, Theme.space(1))
+            .background(Theme.color.background.opacity(0.96))
         }
-        
         .navigationTitle("Review")
+        .navigationBarTitleDisplayMode(.inline)
     }
-    
+
+    private func sectionHeader(_ text: String, trailing: String? = nil) -> some View {
+        HStack {
+            Text(text)
+            Spacer()
+            if let trailing { Text(trailing) }
+        }
+        .font(Jost.caption())
+        .foregroundStyle(Theme.color.secondary)
+        .textCase(nil)
+    }
+
     private var canConfirm: Bool {
         !receipt.merchant.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && receipt.total > 0
     }
-    
+
     private func confirmAndSave() {
         try? context.save()
         dismiss()
         router.selectedTab = .dashboard
     }
-    
+
     private var lineSum: Decimal {
         MoneyRules.lineSum(receipt)
     }
-    
+
     private func formatDecimal(_ value: Decimal) -> String {
         let formatter = NumberFormatter()
         formatter.numberStyle = .decimal
@@ -175,13 +162,13 @@ struct ReviewView: View {
         formatter.minimumFractionDigits = 0
         return formatter.string(from: value as NSDecimalNumber) ?? "0"
     }
-    
+
     private func addLineItem() {
         let newItem = LineItem(name: "", quantity: 1, unitPrice: 0, receipt: receipt)
         context.insert(newItem)
         receipt.lineItems.append(newItem)
     }
-    
+
     private func handleCategoryChange(item: LineItem, oldCategory: Category?, newCategory: Category?) {
         guard let newCategory,
               !item.name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return }
@@ -195,7 +182,7 @@ struct ReviewView: View {
         // own answer (the built-in fallback for an unmapped item is `other`).
         guard classifier.category(for: item.name)?.persistentModelID != newCategory.persistentModelID else { return }
         OverrideStore.record(name: item.name, category: newCategory, into: context)
-        overrideMessage = "Remembered: \(item.name) → \(newCategory.name)"
+        overrideMessage = "Got it — \(item.name) is \(newCategory.name)"
         showOverrideConfirmation = true
         DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
             showOverrideConfirmation = false
@@ -203,34 +190,31 @@ struct ReviewView: View {
     }
 }
 
+/// Category menu shown as a coloured chip.
 struct CategoryPicker: View {
     @Binding var selectedCategory: Category?
     @Query(sort: \Category.order) private var categories: [Category]
-    
+
     var body: some View {
         Menu {
             ForEach(categories) { category in
-                Button(action: {
+                Button {
                     selectedCategory = category
-                }) {
-                    Text(category.name)
+                } label: {
+                    Label(category.name, systemImage: category.symbol)
                 }
             }
         } label: {
-            HStack {
-                Text(selectedCategory?.name ?? "Select Category")
-                    .font(Jost.body(size: 17))
-                    .foregroundColor(selectedCategory == nil ? Theme.color.secondary : Theme.color.ink)
-                Spacer()
-                Image(systemName: "chevron.down")
-                    .foregroundColor(Theme.color.secondary)
-                    .accessibilityHidden(true)
+            HStack(spacing: 6) {
+                CategoryChip(category: selectedCategory)
+                Image(systemName: "chevron.up.chevron.down")
+                    .font(.system(size: 11, weight: .semibold))
+                    .foregroundStyle(Theme.color.secondary)
             }
-            .frame(height: 44)
-            .padding(.horizontal, Theme.space(1))
-            .background(Theme.color.surface)
-            .cornerRadius(Theme.radius)
+            .frame(minHeight: 44)
+            .contentShape(Rectangle())
         }
+        .accessibilityLabel("Category, \(selectedCategory?.name ?? "none")")
     }
 }
 
@@ -238,79 +222,59 @@ struct LineItemEditor: View {
     @Bindable var item: LineItem
     var onCategoryChanged: ((Category?, Category?) -> Void)?
     @State private var previousCategory: Category?
-    
+
     var body: some View {
-        VStack(spacing: Theme.space(1)) {
-            TextField("Item Name", text: $item.name)
-                .font(Jost.body(size: 17))
-                .frame(height: 44)
-                .padding(.horizontal, Theme.space(1))
-                .background(Theme.color.surface)
-                .cornerRadius(Theme.radius)
-            
-            HStack(spacing: Theme.space(1)) {
-                VStack(spacing: Theme.space(1)) {
-                    HStack {
-                        Text("Qty")
-                            .font(Jost.body(size: 14))
-                        Spacer()
-                    }
-                    TextField("Qty", text: Binding(
-                        get: { formatDecimal(item.quantity) },
-                        set: { item.quantity = Money.parse($0, currency: item.receipt?.currencyCode ?? AppSettings.shared.defaultCurrencyCode) ?? item.quantity }
-                    ))
-                    .font(Jost.body(size: 17))
-                    .keyboardType(.decimalPad)
-                    .frame(height: 44)
-                    .padding(.horizontal, Theme.space(1))
-                    .background(Theme.color.surface)
-                    .cornerRadius(Theme.radius)
-                }
-                .frame(maxWidth: .infinity)
-                
-                VStack(spacing: Theme.space(1)) {
-                    HStack {
-                        Text("Unit Price")
-                            .font(Jost.body(size: 14))
-                        Spacer()
-                    }
-                    TextField("Unit Price", text: Binding(
-                        get: { formatDecimal(item.unitPrice) },
-                        set: { item.unitPrice = Money.parse($0, currency: item.receipt?.currencyCode ?? AppSettings.shared.defaultCurrencyCode) ?? item.unitPrice }
-                    ))
-                    .font(Jost.body(size: 17))
-                    .keyboardType(.decimalPad)
-                    .frame(height: 44)
-                    .padding(.horizontal, Theme.space(1))
-                    .background(Theme.color.surface)
-                    .cornerRadius(Theme.radius)
-                }
-                .frame(maxWidth: .infinity)
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(alignment: .firstTextBaseline) {
+                TextField("Item name", text: $item.name)
+                    .font(Jost.body())
+                    .foregroundStyle(Theme.color.ink)
+                Text(Money.format(item.lineTotal, currencyCode: currency))
+                    .font(Jost.headline())
+                    .foregroundStyle(Theme.color.ink)
             }
-            
-            VStack(spacing: Theme.space(1)) {
-                HStack {
-                    Text("Category")
-                        .font(Jost.body(size: 14))
-                    Spacer()
-                }
+            HStack(spacing: 8) {
                 CategoryPicker(selectedCategory: $item.category)
-                    .onChange(of: item.category) { oldValue, newValue in
-                        if previousCategory != nil || oldValue != nil || newValue != nil {
-                            if previousCategory?.persistentModelID != newValue?.persistentModelID {
-                                onCategoryChanged?(previousCategory, newValue)
-                                previousCategory = newValue
-                            }
+                    .onChange(of: item.category) { _, newValue in
+                        if previousCategory?.persistentModelID != newValue?.persistentModelID {
+                            onCategoryChanged?(previousCategory, newValue)
+                            previousCategory = newValue
                         }
                     }
-                    .onAppear {
-                        previousCategory = item.category
-                    }
+                    .onAppear { previousCategory = item.category }
+                Spacer(minLength: 4)
+                smallField("Qty", value: Binding(
+                    get: { formatDecimal(item.quantity) },
+                    set: { item.quantity = Money.parse($0, currency: currency) ?? item.quantity }
+                ), width: 48)
+                Text("×")
+                    .font(Jost.body(size: 15))
+                    .foregroundStyle(Theme.color.secondary)
+                smallField("Unit price", value: Binding(
+                    get: { formatDecimal(item.unitPrice) },
+                    set: { item.unitPrice = Money.parse($0, currency: currency) ?? item.unitPrice }
+                ), width: 76)
             }
         }
-        .padding(.vertical, Theme.space(1))
+        .padding(.vertical, 6)
     }
-    
+
+    private var currency: String {
+        item.receipt?.currencyCode ?? AppSettings.shared.defaultCurrencyCode
+    }
+
+    private func smallField(_ label: String, value: Binding<String>, width: CGFloat) -> some View {
+        TextField(label, text: value)
+            .font(Jost.body(size: 15))
+            .keyboardType(.decimalPad)
+            .multilineTextAlignment(.trailing)
+            .foregroundStyle(Theme.color.ink)
+            .padding(.horizontal, 8)
+            .frame(width: width, height: 36)
+            .background(Theme.color.surfaceAlt, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+            .accessibilityLabel(label)
+    }
+
     private func formatDecimal(_ value: Decimal) -> String {
         let formatter = NumberFormatter()
         formatter.numberStyle = .decimal

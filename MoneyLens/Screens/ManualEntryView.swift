@@ -74,115 +74,107 @@ struct ManualEntryView: View {
         List {
             if isRecovery {
                 Section {
-                    Text("We couldn't read this one. Retake, or type it in.")
-                        .font(Jost.body(size: 17))
-                        .foregroundColor(Theme.color.ink)
+                    HStack(alignment: .top, spacing: 12) {
+                        Image(systemName: "exclamationmark.triangle.fill")
+                            .foregroundStyle(Theme.color.warning)
+                        Text("We couldn't read the total on that one. Retake the photo, or type the receipt in below. The photo stays attached.")
+                            .font(Jost.body(size: 15))
+                            .foregroundStyle(Theme.color.ink)
+                    }
+                    .padding(.vertical, 4)
                 }
+                .listRowBackground(Theme.color.warningFill)
             }
 
             Section {
-                Text("Add Receipt")
-                    .font(Jost.title(size: 28))
-                    .foregroundColor(Theme.color.ink)
+                FieldRow(label: "Store") {
+                    TextField("Merchant", text: $draft.merchant)
+                }
+                HStack(spacing: 12) {
+                    FieldRow(label: "Total") {
+                        TextField("0.00", text: $draft.totalText)
+                            .keyboardType(.decimalPad)
+                            .accessibilityLabel("Total")
+                    }
+                    FieldRow(label: "Currency") {
+                        TextField("PHP", text: $draft.currencyCode)
+                            .autocorrectionDisabled()
+                            .textInputAutocapitalization(.characters)
+                    }
+                    .frame(width: 110)
+                }
+                HStack {
+                    Text("Date")
+                        .font(Jost.body())
+                        .foregroundStyle(Theme.color.ink)
+                    Spacer()
+                    DatePicker("Date", selection: $draft.date, displayedComponents: .date)
+                        .labelsHidden()
+                        .tint(Theme.color.ink)
+                }
+                .frame(minHeight: 44)
             }
+            .listRowBackground(Theme.color.surface)
+            .listRowSeparator(.hidden)
 
-            Section("Receipt Info") {
-                TextField("Merchant", text: $draft.merchant)
-                    .font(Jost.body(size: 17))
-                    .frame(height: 44)
-                    .padding(.horizontal, Theme.space(1))
-                    .background(Theme.color.surface)
-                    .cornerRadius(Theme.radius)
-
-                DatePicker("Date", selection: $draft.date, displayedComponents: .date)
-                    .font(Jost.body(size: 17))
-                    .datePickerStyle(.compact)
-                    .frame(height: 44)
-
-                TextField("Total", text: $draft.totalText)
-                    .font(Jost.body(size: 17))
-                    .keyboardType(.decimalPad)
-                    .frame(height: 44)
-                    .padding(.horizontal, Theme.space(1))
-                    .background(Theme.color.surface)
-                    .cornerRadius(Theme.radius)
-
-                TextField("Currency", text: $draft.currencyCode)
-                    .font(Jost.body(size: 17))
-                    .autocorrectionDisabled()
-                    .textInputAutocapitalization(.characters)
-                    .frame(height: 44)
-                    .padding(.horizontal, Theme.space(1))
-                    .background(Theme.color.surface)
-                    .cornerRadius(Theme.radius)
-            }
-
-            Section("Category") {
+            Section {
                 CategoryPicker(selectedCategory: $draft.category)
+            } header: {
+                header("Category")
+            } footer: {
+                Text("Used when you don't list items.")
+                    .font(Jost.caption(size: 13))
+                    .foregroundStyle(Theme.color.secondary)
             }
+            .listRowBackground(Theme.color.surface)
 
-            Section("Line Items") {
+            Section {
                 ForEach($draft.lines) { $line in
-                    VStack(spacing: Theme.space(1)) {
-                        TextField("Item Name", text: $line.name)
-                            .font(Jost.body(size: 17))
-                            .frame(height: 44)
-                            .padding(.horizontal, Theme.space(1))
-                            .background(Theme.color.surface)
-                            .cornerRadius(Theme.radius)
-
-                        HStack(spacing: Theme.space(1)) {
-                            TextField("Qty", text: $line.quantityText)
-                                .font(Jost.body(size: 17))
-                                .keyboardType(.decimalPad)
-                                .frame(height: 44)
-                                .padding(.horizontal, Theme.space(1))
-                                .background(Theme.color.base)
-                                .cornerRadius(Theme.radius)
-
-                            TextField("Unit Price", text: $line.unitPriceText)
-                                .font(Jost.body(size: 17))
-                                .keyboardType(.decimalPad)
-                                .frame(height: 44)
-                                .padding(.horizontal, Theme.space(1))
-                                .background(Theme.color.base)
-                                .cornerRadius(Theme.radius)
+                    VStack(spacing: 8) {
+                        TextField("Item name", text: $line.name)
+                            .font(Jost.body())
+                            .foregroundStyle(Theme.color.ink)
+                            .frame(minHeight: 36)
+                        HStack(spacing: 8) {
+                            smallField("Qty", text: $line.quantityText)
+                            Text("×").foregroundStyle(Theme.color.secondary)
+                            smallField("Unit price", text: $line.unitPriceText)
                         }
                     }
-                    .padding(.vertical, Theme.space(1))
+                    .padding(.vertical, 4)
                 }
                 .onDelete { draft.lines.remove(atOffsets: $0) }
 
                 Button {
                     draft.lines.append(ManualReceiptDraft.DraftLine())
                 } label: {
-                    HStack {
-                        Image(systemName: "plus")
-                        Text("Add Line Item")
-                    }
-                    .font(Jost.body(size: 17))
-                    .frame(height: 44)
+                    Label("Add an item", systemImage: "plus.circle.fill")
+                        .font(Jost.headline(size: 15))
+                        .foregroundStyle(Theme.color.ink)
+                        .frame(minHeight: 44)
                 }
+            } header: {
+                header("Items (optional)")
             }
+            .listRowBackground(Theme.color.surface)
 
             if showValidation, let error = draft.validationError {
                 Section {
                     Text(error)
-                        .font(Jost.body(size: 17))
-                        .foregroundColor(Theme.color.ink)
+                        .font(Jost.body(size: 15))
+                        .foregroundStyle(Theme.color.danger)
                 }
+                .listRowBackground(Theme.color.surface)
             }
-
-            Section {
+        }
+        .listStyle(.insetGrouped)
+        .themedBackground()
+        .safeAreaInset(edge: .bottom) {
+            VStack(spacing: 8) {
                 Button(action: save) {
-                    Text("Save Receipt")
-                        .font(Jost.body(size: 17))
-                        .foregroundColor(Theme.color.base)
-                        .frame(maxWidth: .infinity)
-                        .frame(height: 44)
-                        .background(draft.isValid ? Theme.color.ink : Theme.color.ink.opacity(0.3))
-                        .cornerRadius(Theme.radius)
+                    Label("Save receipt", systemImage: "checkmark")
                 }
+                .buttonStyle(PrimaryButtonStyle())
                 .disabled(!draft.isValid)
 
                 if isRecovery, let onRetake {
@@ -190,18 +182,41 @@ struct ManualEntryView: View {
                         onRetake()
                         dismiss()
                     } label: {
-                        Text("Retake Photo")
-                            .font(Jost.body(size: 17))
-                            .foregroundColor(Theme.color.ink)
-                            .frame(maxWidth: .infinity)
-                            .frame(height: 44)
+                        Label("Retake photo", systemImage: "camera")
                     }
+                    .buttonStyle(SecondaryButtonStyle())
                 }
             }
+            .padding(.horizontal, Theme.space(2))
+            .padding(.vertical, Theme.space(1))
+            .background(Theme.color.background.opacity(0.96))
         }
-        .background(Theme.color.base)
-        .scrollContentBackground(.hidden)
-        
+        .navigationTitle(isRecovery ? "Finish this receipt" : "Add a receipt")
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .cancellationAction) {
+                Button("Cancel") { dismiss() }
+                    .foregroundStyle(Theme.color.ink)
+            }
+        }
+    }
+
+    private func header(_ text: String) -> some View {
+        Text(text)
+            .font(Jost.caption())
+            .foregroundStyle(Theme.color.secondary)
+            .textCase(nil)
+    }
+
+    private func smallField(_ label: String, text: Binding<String>) -> some View {
+        TextField(label, text: text)
+            .font(Jost.body(size: 15))
+            .keyboardType(.decimalPad)
+            .foregroundStyle(Theme.color.ink)
+            .padding(.horizontal, 10)
+            .frame(maxWidth: .infinity, minHeight: 40)
+            .background(Theme.color.surfaceAlt, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+            .accessibilityLabel(label)
     }
 
     private func save() {

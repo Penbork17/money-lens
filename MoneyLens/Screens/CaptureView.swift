@@ -22,6 +22,7 @@ struct CaptureView: View {
     @State private var showRecovery = false
     @State private var showCamera = false
     @State private var showLibrary = false
+    @State private var showManual = false
     @State private var libraryItem: PhotosPickerItem?
 
     enum CaptureStatus: Equatable {
@@ -31,66 +32,67 @@ struct CaptureView: View {
     }
 
     var body: some View {
-        VStack(spacing: Theme.space(3)) {
-            Text("Capture")
-                .font(Jost.title(size: 28))
-                .foregroundColor(Theme.color.ink)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(.top, Theme.space(2))
+        ScrollView {
+            VStack(alignment: .leading, spacing: Theme.space(3)) {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("Scan a receipt")
+                        .font(Jost.title())
+                        .foregroundStyle(Theme.color.ink)
+                        .accessibilityAddTraits(.isHeader)
+                    Text("Snap it and every item gets sorted into a category for you.")
+                        .font(Jost.body(size: 15))
+                        .foregroundStyle(Theme.color.secondary)
+                }
+                .padding(.top, Theme.space(1))
 
-            Text("Scan a receipt to turn it into categorized spending.")
-                .font(Jost.body(size: 17))
-                .foregroundColor(Theme.color.secondary)
-                .frame(maxWidth: .infinity, alignment: .leading)
+                statusCard
 
-            VStack(spacing: Theme.space(2)) {
-                Button(action: takePhoto) {
-                    Label("Take Photo", systemImage: "camera")
-                        .font(Jost.body(size: 17))
-                        .foregroundColor(Theme.color.base)
-                        .frame(maxWidth: .infinity)
-                        .frame(height: 52)
-                        .background(Theme.color.ink)
-                        .cornerRadius(Theme.radius)
+                VStack(spacing: 12) {
+                    Button(action: takePhoto) {
+                        Label("Scan with camera", systemImage: "camera.viewfinder")
+                    }
+                    .buttonStyle(PrimaryButtonStyle())
+                    .accessibilityIdentifier("Take Photo")
+
+                    Button(action: importPhoto) {
+                        Label("Choose from Photos", systemImage: "photo.on.rectangle")
+                    }
+                    .buttonStyle(SecondaryButtonStyle())
+                    .accessibilityIdentifier("Import from Library")
+
+                    Button { showManual = true } label: {
+                        Text("No receipt? Type it in")
+                            .font(Jost.headline(size: 15))
+                            .foregroundStyle(Theme.color.ink)
+                            .underline()
+                            .frame(maxWidth: .infinity, minHeight: 44)
+                    }
                 }
                 .disabled(status == .processing)
 
-                Button(action: importPhoto) {
-                    Label("Import from Library", systemImage: "photo.on.rectangle")
-                        .font(Jost.body(size: 17))
-                        .foregroundColor(Theme.color.ink)
-                        .frame(maxWidth: .infinity)
-                        .frame(height: 52)
-                        .background(Theme.color.base)
-                        .cornerRadius(Theme.radius)
-                        .overlay(
-                            RoundedRectangle(cornerRadius: Theme.radius)
-                                .stroke(Theme.color.ink, lineWidth: 2)
-                        )
-                }
-                .disabled(status == .processing)
+                tips
             }
-
-            statusView
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-
-            Spacer(minLength: 0)
+            .padding(.horizontal, Theme.space(2))
+            .padding(.bottom, Theme.space(4))
         }
-        .padding(.horizontal, Theme.space(2))
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-        .background(Theme.color.base)
-        .scrollContentBackground(.hidden)
+        .themedBackground()
+        .statusBarBacking()
         .navigationDestination(isPresented: $showReview) {
             if let receipt = reviewReceipt {
                 ReviewView(receipt: receipt)
             }
         }
         .sheet(isPresented: $showRecovery, onDismiss: discardRecoveryImageIfUnused) {
-            ManualEntryView(
-                isRecovery: true,
-                onRetake: { showRecovery = false },
-                attachedImageFilename: recoveryImageFilename
-            )
+            NavigationStack {
+                ManualEntryView(
+                    isRecovery: true,
+                    onRetake: { showRecovery = false },
+                    attachedImageFilename: recoveryImageFilename
+                )
+            }
+        }
+        .sheet(isPresented: $showManual) {
+            NavigationStack { ManualEntryView() }
         }
         .fullScreenCover(isPresented: $showCamera) {
             DocumentScanner { image in
@@ -120,46 +122,79 @@ struct CaptureView: View {
     }
 
     @ViewBuilder
-    private var statusView: some View {
+    private var statusCard: some View {
         switch status {
         case .idle:
-            VStack(spacing: Theme.space(1)) {
-                Image(systemName: "doc.viewfinder")
-                    .font(.system(size: 40))
-                    .foregroundColor(Theme.color.ink.opacity(0.5))
-                Text("One photo, one scan. The receipt appears in Review for correction.")
-                    .font(Jost.body(size: 17))
-                    .foregroundColor(Theme.color.secondary)
-                    .multilineTextAlignment(.center)
-            }
-            .padding(.top, Theme.space(4))
-            .accessibilityElement(children: .combine)
+            ReceiptIllustration()
+                .frame(maxWidth: .infinity)
+                .frame(height: 220)
+                .background(Theme.color.surface, in: RoundedRectangle(cornerRadius: Theme.cardRadius, style: .continuous))
+                .accessibilityHidden(true)
 
         case .processing:
             VStack(spacing: Theme.space(2)) {
-                ProgressView()
-                    .tint(Theme.color.ink)
-                Text("Reading receipt…")
-                    .font(Jost.body(size: 17))
-                    .foregroundColor(Theme.color.secondary)
+                ScanningLens()
+                    .frame(width: 96, height: 96)
+                Text("Reading your receipt…")
+                    .font(Jost.headline())
+                    .foregroundStyle(Theme.color.ink)
+                Text("Finding the store, the items and the total.")
+                    .font(Jost.body(size: 15))
+                    .foregroundStyle(Theme.color.secondary)
+                    .multilineTextAlignment(.center)
             }
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .frame(maxWidth: .infinity, minHeight: 220)
+            .background(Theme.color.surface, in: RoundedRectangle(cornerRadius: Theme.cardRadius, style: .continuous))
+            .accessibilityElement(children: .combine)
 
         case .failed:
-            VStack(spacing: Theme.space(2)) {
-                Label("Couldn't capture that one.", systemImage: "exclamationmark.triangle")
-                    .font(Jost.body(size: 17))
-                    .foregroundColor(Theme.color.ink)
+            VStack(spacing: 12) {
+                Image(systemName: "exclamationmark.triangle.fill")
+                    .font(.system(size: 30))
+                    .foregroundStyle(Theme.color.warning)
+                Text("Couldn't read that one")
+                    .font(Jost.headline())
+                    .foregroundStyle(Theme.color.ink)
                 Text(errorMessage ?? "Something went wrong.")
-                    .font(Jost.body(size: 17))
-                    .foregroundColor(Theme.color.secondary)
+                    .font(Jost.body(size: 15))
+                    .foregroundStyle(Theme.color.secondary)
                     .multilineTextAlignment(.center)
-                Button("Try Again", action: { status = .idle })
-                    .font(Jost.body(size: 17))
-                    .foregroundColor(Theme.color.ink)
+                Button("Try again") { status = .idle }
+                    .font(Jost.headline(size: 15))
+                    .foregroundStyle(Theme.color.ink)
                     .frame(minHeight: 44)
             }
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .padding(Theme.space(3))
+            .frame(maxWidth: .infinity, minHeight: 220)
+            .background(Theme.color.warningFill, in: RoundedRectangle(cornerRadius: Theme.cardRadius, style: .continuous))
+        }
+    }
+
+    private var tips: some View {
+        VStack(alignment: .leading, spacing: Theme.space(1)) {
+            SectionTitle(text: "For the best scan")
+            Card {
+                VStack(alignment: .leading, spacing: 14) {
+                    tip("sun.max", "Good light, flat surface, whole receipt in frame.")
+                    tip("scissors", "Long grocery receipt? Fold it, or scan the items part.")
+                    tip("storefront", "Works with SM, Puregold, Robinsons, 7-Eleven, Mercury Drug, Jollibee, Petron and more.")
+                    tip("lock", "Everything stays on your phone. Nothing is uploaded.")
+                }
+            }
+        }
+    }
+
+    private func tip(_ symbol: String, _ text: String) -> some View {
+        HStack(alignment: .top, spacing: 12) {
+            Image(systemName: symbol)
+                .font(.system(size: 16, weight: .semibold))
+                .foregroundStyle(Theme.color.accent)
+                .frame(width: 24)
+                .accessibilityHidden(true)
+            Text(text)
+                .font(Jost.body(size: 15))
+                .foregroundStyle(Theme.color.ink)
+                .fixedSize(horizontal: false, vertical: true)
         }
     }
 
@@ -275,7 +310,8 @@ struct CaptureView: View {
         let classifier = ClassifierService(
             classifier: CoreMLItemClassifier.loadFromBundle() ?? FallbackItemClassifier(),
             overrides: overrides,
-            categories: categories
+            categories: categories,
+            store: parsed.store
         )
         let lineItems = parsed.lines.map { line in
             LineItem(
@@ -288,7 +324,7 @@ struct CaptureView: View {
         // Non-itemized receipts carry one receipt-level category; itemized ones
         // derive their dashboard totals from line-item categories.
         let receiptCategory = lineItems.isEmpty
-            ? parsed.merchant.flatMap { classifier.category(for: $0) }
+            ? classifier.receiptCategory(merchant: parsed.merchant)
             : nil
         return Receipt(
             merchant: parsed.merchant ?? "",
