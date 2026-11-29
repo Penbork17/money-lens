@@ -10,10 +10,11 @@ import Foundation
 ///   2. otherwise multi-word phrases, so "corned beef" (groceries) beats
 ///      "beef" (produce);
 ///   3. otherwise single words.
-/// Within a tier, if the matches point at different categories ("Coco Mango
-/// Pudding": mango → produce, pudding → groceries) it returns nil and leaves
-/// the call to the trained model, which weighs every word instead of
-/// trusting whichever flavour or ingredient happened to be listed first.
+/// Within a tier, if the matches point at different categories it returns
+/// nil and leaves the call to the trained model, which weighs every word
+/// instead of trusting whichever word happened to be listed first. The one
+/// exception: a processed-food noun next to a produce word ("Coco Mango
+/// Pudding", "Banana Catsup") is groceries, since the produce is the flavour.
 enum KeywordItemClassifier {
     /// How sure a keyword match is: a restaurant brand or a multi-word phrase
     /// ("corned beef") is specific; a lone word ("pork", "banana") can be part
@@ -36,8 +37,24 @@ enum KeywordItemClassifier {
         let phrases = Set(matches.filter { $0.term.contains(" ") }.map(\.category))
         if !phrases.isEmpty { return phrases.count == 1 ? phrases.first.map { ($0, .phrase) } : nil }
         let words = Set(matches.map(\.category))
+        // "Papa Banana Catsup", "Potato Crisp", "Chicken Sotanghon": the
+        // fruit, vegetable or meat is a flavour; the processed-food noun says
+        // what the product is.
+        if words.contains(.produce), matches.contains(where: { processedFood.contains($0.term) }),
+           words.subtracting([.produce]) == [.groceries] {
+            return (.groceries, .phrase)
+        }
         return words.count == 1 ? words.first.map { ($0, .word) } : nil
     }
+
+    /// Words naming a packaged or processed food. Next to a produce word they
+    /// win, because the produce word is only the flavour.
+    private static let processedFood: Set<String> = [
+        "catsup", "ketchup", "chips", "chip", "crisp", "crisps", "crackers", "noodles",
+        "sotanghon", "bihon", "canton", "wafer", "biscuit", "biscuits", "cookies",
+        "snack", "snacks", "flavor", "flavour", "juice", "jam", "sauce", "candy",
+        "pudding", "cake", "cereal", "oats", "soup", "spread", "powder", "drink",
+    ]
 
     private struct Entry {
         let term: String
@@ -150,6 +167,20 @@ enum KeywordItemClassifier {
         .init(term: "kopiko", category: .groceries),
         .init(term: "milo", category: .groceries),
         .init(term: "beer", category: .groceries),
+        .init(term: "catsup", category: .groceries),
+        .init(term: "ketchup", category: .groceries),
+        .init(term: "crisp", category: .groceries),
+        .init(term: "crisps", category: .groceries),
+        .init(term: "sotanghon", category: .groceries),
+        .init(term: "bihon", category: .groceries),
+        .init(term: "wafer", category: .groceries),
+        .init(term: "biscuit", category: .groceries),
+        .init(term: "cookies", category: .groceries),
+        .init(term: "oats", category: .groceries),
+        .init(term: "snack", category: .groceries),
+        .init(term: "flavor", category: .groceries),
+        .init(term: "juice", category: .groceries),
+        .init(term: "sauce", category: .groceries),
 
         // household — cleaning and laundry
         .init(term: "fabric conditioner", category: .household),
@@ -165,6 +196,27 @@ enum KeywordItemClassifier {
         .init(term: "tide", category: .household),
         // paper goods sit in household, matching seed_items.csv
         .init(term: "toilet paper", category: .household),
+        // kitchen and storage ware
+        .init(term: "chopping board", category: .household),
+        .init(term: "stock box", category: .household),
+        .init(term: "storage box", category: .household),
+        .init(term: "food tong", category: .household),
+        .init(term: "water dipper", category: .household),
+        .init(term: "tray", category: .household),
+        .init(term: "basin", category: .household),
+        .init(term: "canister", category: .household),
+        .init(term: "dipper", category: .household),
+        .init(term: "tong", category: .household),
+        .init(term: "peeler", category: .household),
+        .init(term: "container", category: .household),
+        .init(term: "pail", category: .household),
+        .init(term: "hanger", category: .household),
+        .init(term: "broom", category: .household),
+        .init(term: "dustpan", category: .household),
+        .init(term: "mop", category: .household),
+        .init(term: "sponge", category: .household),
+        .init(term: "ladle", category: .household),
+        .init(term: "colander", category: .household),
         .init(term: "tissue", category: .household),
 
         // essentials — personal care

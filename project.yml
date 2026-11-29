@@ -41,6 +41,9 @@ targets:
       # Lines from photos never used for training or seed curation.
       - path: Training/holdout_eval.csv
         buildPhase: resources
+      # Printed short forms and the names they stand for.
+      - path: Training/name_eval.csv
+        buildPhase: resources
     dependencies:
       - target: MoneyLens
     settings:

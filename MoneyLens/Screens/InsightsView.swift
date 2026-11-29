@@ -37,6 +37,8 @@ struct InsightsView: View {
         }
         .themedBackground()
         .navigationTitle("Insights")
+        // The large title draws blank under the custom bar styling on iOS 26.
+        .navigationBarTitleDisplayMode(.inline)
     }
 
     /// Always the full six months, so quiet months show as gaps.

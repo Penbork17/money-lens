@@ -72,7 +72,7 @@ to undo it before committing), or everyone else's signing breaks.
 
 | Suite | Covers |
 |---|---|
-| `MoneyLensTests` (115 tests) | money parsing and rules, receipt parser, abbreviations, name matching, classifier order, store directory, budgets, stats, search, CSV export, image rotation, theme contrast |
+| `MoneyLensTests` (118 tests) | money parsing and rules, receipt parser, abbreviations, name matching, classifier order, store directory, budgets, stats, search, CSV export, image rotation, theme contrast, plus the benchmarks in [BENCHMARKS.md](BENCHMARKS.md) |
 | `MoneyLensUITests` | the scan → review flow. It picks the first photo in the simulator's library and expects a McDonald's receipt totalling 319.20, so it fails on a simulator without that photo. Use `-only-testing:MoneyLensTests` to skip it |
 
 Run one suite in Xcode with the diamond next to its name, or all with
@@ -81,32 +81,25 @@ Run one suite in Xcode with the diamond next to its name, or all with
 
 ## Accuracy
 
-Two tests run real receipt text through the full app pipeline (decode, name,
-categorize) and print a score:
+Benchmarks for the photo pipeline, short-form decoding and categories, with
+results and caveats: [BENCHMARKS.md](BENCHMARKS.md). Headline (holdout data,
+2026-11-29):
 
-| Test | Data | Score (2026-11-29) |
+| | Before | After |
 |---|---|---|
-| `ReceiptAbbreviationTests.testRealReceiptLinesAreCategorized` | 43 lines from `Fixtures/Receipts` | 43/43 (these photos guided which brands to add, so this checks coverage, not generalization) |
-| `HoldoutEvalTests` | 164 lines from `Fixtures/HoldoutReceipts`, never used for training | **83.5%** honest score when measured under the leak guard; 84.8% today |
+| Labelled lines found in receipt photos | 20.1% | 62.8% |
+| Short forms fully decoded | 76.0% | 92.8% |
+| Category right, typed lines | 84.8% | 90.2% |
 
-The holdout score went from 61.0% to 83.5% with the product catalog and
-store weighting. After that honest measurement, data from those photos was
-added to the app, so today's 84.8% is optimistic. For a new honest number,
-collect fresh receipt photos and don't add their products to the training
-data. The full story is in [Training/README.md](../Training/README.md).
-
-To see the scores:
-
-```bash
-xcodebuild test -scheme MoneyLens -destination 'platform=iOS Simulator,name=iPhone 17 Pro' -only-testing:MoneyLensTests/HoldoutEvalTests -only-testing:MoneyLensTests/ReceiptAbbreviationTests 2>&1 | grep -E 'HOLDOUT categories|real-receipt accuracy'
-```
+Run them after any change to parsing, decoding or categorizing, and check
+nothing dropped.
 
 ## Changing what the app knows
 
 | To | Edit |
 |---|---|
 | Teach a new store chain | `MoneyLens/Classify/MerchantDirectory.swift` (add both the brand and the company name printed on its receipts) |
-| Add a POS short form | `Training/abbreviations_*.csv`, then `python3 Training/merge_abbreviations.py` |
+| Add a POS short form | `Training/abbreviations_*.csv`, then `python3 Training/merge_abbreviations.py` (don't copy short forms from the benchmark CSVs: it inflates the scores without helping new receipts) |
 | Add products | `Training/seed_additions_*.csv`, then rebuild the catalog and retrain ([Training/README.md](../Training/README.md)) |
 | Add a sure-fire keyword | `MoneyLens/Classify/KeywordItemClassifier.swift` |
 | Help OCR read a brand | `MoneyLens/OCR/ReceiptLexicon.swift` |

@@ -227,6 +227,8 @@ struct SettingsView: View {
         .listStyle(.insetGrouped)
         .themedBackground()
         .navigationTitle("Settings")
+        // The large title draws blank under the custom bar styling on iOS 26.
+        .navigationBarTitleDisplayMode(.inline)
         .confirmationDialog(
             "Delete older receipt photos?",
             isPresented: Binding(

@@ -1,0 +1,174 @@
+# Printed receipt line -> the name a person would write for it (sizes and
+# quantities dropped). Scored by NameEvalTests: the share of expected words the
+# app's final name contains, and how many lines are fully decoded.
+# Lines whose codes can't be decoded with confidence are left out; unknown
+# brand codes are kept as printed. Do not add these exact short forms to the
+# abbreviation table or catalog to raise the score: that only memorises them.
+printed,expected,store,set
+FemmeTsu2Ply250,Femme Tissue 2 Ply,,curation
+MYSAN SkyFlakes,MY San Sky Flakes,,curation
+NissinEggnogReg130,Nissin Eggnog Regular,,curation
+JnJDwbryBlbryChsCk,Jack n Jill Dewberry Blueberry Cheesecake,,curation
+GleeGrTeaTpste150,Glee Green Tea Toothpaste,,curation
+DelMontePttCrspOrg,Del Monte Potato Crisps Original,,curation
+Sprite Can 320ml,Sprite Can,,curation
+GAR WhiteBreadRS,Gardenia White Bread,,curation
+Turon WithLangka,Turon with Langka,,curation
+JJ Pic-A Chdar180g,Jack n Jill Pic-A Cheddar,,curation
+DutchMillDelight,Dutch Mill Delight,,curation
+YAKULT Light 5s,Yakult Light,,curation
+H&SCoolMnt12x,Head Shoulders Cool Menthol,,curation
+DrWongsSulfrSp135,Dr Wongs Sulfur Soap,,curation
+BFrshSutSour450g,Bounty Fresh Sweet Sour,,curation
+MAGCS DRMSTCK,Magnolia Drumstick,,curation
+KinderJoy20G,Kinder Joy,,curation
+BFrshTeryaki450g,Bounty Fresh Teriyaki,,curation
+MAG CS CHIXTHIGH,Magnolia Chicken Thigh,,curation
+RDLPapayaExtrct150,RDL Papaya Extract,,curation
+SurfRoseFrsh1.1,Surf Rose Fresh,,curation
+SurfBarKlmnsi350,Surf Bar Kalamansi,,curation
+HanaPnkPssion200,Hana Pink Passion,,curation
+AngelKrmdnsda,Angel Kremdensada,,curation
+Yakult 5s,Yakult,,curation
+MARBYSperLoaf600,Marby Super Loaf,,curation
+LadyChoicMyo270mlx3,Lady's Choice Mayonnaise,,curation
+SELECTA FORTIFIED MILK 1L,Selecta Fortified Milk,,curation
+COCO MANGO PUDDING CUP,Coco Mango Pudding Cup,,curation
+MonsterMangLo355mL,Monster Mango Loco,,curation
+MonsterEnergyOrg355mL,Monster Energy Original,,curation
+MonsterZeroUltra355mL,Monster Zero Ultra,,curation
+COLORISTA 2-WK PINK,Colorista 2 Week Pink,,curation
+Ckn Snd,Chicken Sandwich,McDonald's,curation
+Med Fries,Medium Fries,McDonald's,curation
+Cpy Btrmilk Ckn Meal,Crispy Buttermilk Chicken Meal,McDonald's,curation
+Mozzarella Sticks,Mozzarella Sticks,McDonald's,curation
+6pc McNuggets,McNuggets,McDonald's,curation
+Burger McDo,Burger McDo,McDonald's,curation
+Large Fries,Large Fries,McDonald's,curation
+2pc Chickenjoy,Chickenjoy,Jollibee,curation
+Macaroni Soup,Macaroni Soup,Jollibee,curation
+CEFENINE 200mg,Cefenine,MERCURY DRUG,holdout
+PARACETAMOL 50g,Paracetamol,MERCURY DRUG,holdout
+BUSCOPAN PLUSFCT 50g,Buscopan Plus,MERCURY DRUG,holdout
+ALNIX TAB 10MG,Alnix Tablet,MERCURY DRUG,holdout
+GVSCN DA SUS10mL,Gaviscon Suspension,MERCURY DRUG,holdout
+MEDROL TAB 16MG,Medrol Tablet,MERCURY DRUG,holdout
+POTEN CEE SF500,Poten Cee,MERCURY DRUG,holdout
+NATAL PLUS CAP,Natal Plus Capsule,MERCURY DRUG,holdout
+CEELIN PLUS CTAB,Ceelin Plus,MERCURY DRUG,holdout
+SYR DISP TER10CC,Disposable Syringe,MERCURY DRUG,holdout
+SYR TER ORAL20CC,Oral Syringe,MERCURY DRUG,holdout
+BIOGESICTAB500mg,Biogesic Tablet,MERCURY DRUG,holdout
+CONZACE CAP,Conzace Capsule,MERCURY DRUG,holdout
+JOCET-10 FC TAB,Jocet Tablet,MERCURY DRUG,holdout
+IMODIUM CAP 2mg,Imodium Capsule,MERCURY DRUG,holdout
+NEOZEP TAB REF,Neozep Tablet,MERCURY DRUG,holdout
+NICARDLX INJ10mL,Nicardlx Injection,MERCURY DRUG,holdout
+PIPZO INJ 4.5G,Pipzo Injection,MERCURY DRUG,holdout
+PROSEC IV 40MG,Prosec IV,MERCURY DRUG,holdout
+SOLU CORTEF100MG,Solu Cortef,MERCURY DRUG,holdout
+FUNZELA TAB 50MG,Funzela Tablet,MERCURY DRUG,holdout
+K-LYTE TAB 600mg,K-Lyte Tablet,MERCURY DRUG,holdout
+MAALOX TAB NO.1,Maalox Tablet,MERCURY DRUG,holdout
+ALDACTONE 50mg,Aldactone,MERCURY DRUG,holdout
+LIFEZAR TAB100mg,Lifezar Tablet,MERCURY DRUG,holdout
+HEMOSTAN-500 CAP,Hemostan Capsule,MERCURY DRUG,holdout
+CARDIOSEL100 TAB,Cardiosel Tablet,MERCURY DRUG,holdout
+CALCI-AID C500MG,Calci-Aid,MERCURY DRUG,holdout
+CATAPRES 75MCG,Catapres,MERCURY DRUG,holdout
+BRECCORT NEB 2mL,Breccort Nebule,MERCURY DRUG,holdout
+ALLERZET SYR60ML,Allerzet Syrup,MERCURY DRUG,holdout
+ZITHROMAX IV500MG,Zithromax IV,MERCURY DRUG,holdout
+LANTUS SOLOST3ML,Lantus Solostar,MERCURY DRUG,holdout
+KOJI SOAP65g2S15,Kojic Soap,MERCURY DRUG,holdout
+ZONROX BLCHF 500,Zonrox Bleach,MERCURY DRUG,holdout
+MAYA ORIGINAL HOTCAK,Maya Original Hotcake,,holdout
+CLEAR SHMPOO COMPLET,Clear Shampoo Complete,,holdout
+SANICARE ABSORBENT C,Sanicare Absorbent,,holdout
+CENTURY TUNA AFRITAD,Century Tuna Afritada,,holdout
+HUNTS PORK BEANS 390,Hunts Pork Beans,,holdout
+JOY DISH LIQUID ANTI,Joy Dish Liquid,,holdout
+CENTURY TUNA ADOBO 1,Century Tuna Adobo,,holdout
+CHEERS TRASH BAG BLA,Cheers Trash Bag,,holdout
+DOWNY FS AB TRIPID 180/63ML,Downy,,holdout
+JOY HD LIQ CP KALAMANSI EXPERT 55,Joy Liquid Kalamansi Expert,,holdout
+CHERUB BB WIPES 20'SX48,Cherub Baby Wipes,,holdout
+TENDER CARE JASMINE COTTON BODY W,Tender Care Jasmine Cotton Body,,holdout
+TIDE PERFECT CLEAN ANTIBAC 74G JU,Tide Perfect Clean Antibacterial,,holdout
+CANISTER STUFF EM ALL 1.6L LARGE,Canister Stuff Em All Large,MERCHANDISING,holdout
+45CM BASIN 555 MAKAPAL,Basin Makapal,MERCHANDISING,holdout
+TRAY (HI-TOP),Tray Hi-Top,MERCHANDISING,holdout
+STOCK BOX W/ HANDLE 10L,Stock Box Handle,MERCHANDISING,holdout
+XL WATER DIPPER MOCHA,Water Dipper Mocha,MERCHANDISING,holdout
+PEELER,Peeler,MERCHANDISING,holdout
+14INCH FOOD TONG,Food Tong,MERCHANDISING,holdout
+CHOPPING BOARD,Chopping Board,MERCHANDISING,holdout
+PIATTOS SOUR CREAM & ONION 170G,Piattos Sour Cream Onion,,holdout
+ALASKA FRESH MILK 1L,Alaska Fresh Milk,,holdout
+CFC W/COOLING CRYSTALS MENTHOL FRSH-GRN 193G,Cooling Crystals Menthol Fresh Green,,holdout
+DATU PUTI WHITE VINEGAR GIN 350ML,Datu Puti White Vinegar,,holdout
+PALMOLIVE NAT SH SILKY STRAIGHT-PURPLE 180ML,Palmolive Naturals Shampoo Silky Straight Purple,,holdout
+SFGD BAR WHITE 130G,Safeguard Bar White,,holdout
+DOWNY SWEETHEART 63ML,Downy Sweetheart,,holdout
+NISSINS RAMEN BEEF 57G,Nissin Ramen Beef,,holdout
+PAPA BANANA CATSUP REG 320G,Papa Banana Catsup Regular,,holdout
+Vicente Vidal Original Potato Crisp 150,Vicente Vidal Original Potato Crisp,DALI,holdout
+LMGo Cup Chicken Sotanghon 28g,Lucky Me Go Cup Chicken Sotanghon,DALI,holdout
+Unoprimo Brown Sugar 1/2 kg,Unoprimo Brown Sugar,DALI,holdout
+AllGourmet Hashbrown 620g,All Gourmet Hashbrown,DALI,holdout
+Twist-O Super 250 Orange Drink 250ml,Twist-O Super Orange Drink,DALI,holdout
+Skyflakes Crackers 250g (25g x 10),Skyflakes Crackers,DALI,holdout
+Kulina Real Mayonnaise 200ml,Kulina Real Mayonnaise,DALI,holdout
+Ding Dong Mixed Nuts Original 100g,Ding Dong Mixed Nuts Original,DALI,holdout
+Pan Americano Wheat Bread 450g,Pan Americano Wheat Bread,DALI,holdout
+BMC PLAIN YOGURT 1LITER X 1,BMC Plain Yogurt,METRO GAISANO,holdout
+ALASKA FRESH MILK 12/1LTR,Alaska Fresh Milk,METRO GAISANO,holdout
+WELCH 100PRCENT GRAPE JUICE PURPL,Welch 100 Percent Grape Juice Purple,METRO GAISANO,holdout
+QUAKER QUICK COOKING OATS FOI 24X2,Quaker Quick Cooking Oats,METRO GAISANO,holdout
+SANDO BAG BASKET WEAVE DESIGN REG,Sando Bag Basket Weave Design Regular,METRO GAISANO,holdout
+SKYFLAKES CRACKERS 30/10/250,Skyflakes Crackers,METRO GAISANO,holdout
+YGRT CULTURE GREEK YGRT 450G,Yogurt Culture Greek Yogurt,METRO GAISANO,holdout
+CADBURY DAIRY MILK 6X12X200G,Cadbury Dairy Milk,METRO GAISANO,holdout
+CEL SEA CHAMOMILE TEA 6/20CT,Chamomile Tea,METRO GAISANO,holdout
+DENI'S OTAP WITH WRAPPER 36X210G,Deni's Otap with Wrapper,METRO GAISANO,holdout
+LE MINERALE 24/330ML,Le Minerale,METRO GAISANO,holdout
+Juan Burger Buns 6s 300g,Juan Burger Buns,DALI,holdout
+Snapea Hot & Spicy Pea Snack 108g,Snapea Hot Spicy Pea Snack,DALI,holdout
+Chipsy Potato Sticks Original Flavor 50g,Chipsy Potato Sticks Original Flavor,DALI,holdout
+Oishi O-Puff Chocolate 24s,Oishi O-Puff Chocolate,DALI,holdout
+Blissful Interfolded Paper Towel 175 pul,Blissful Interfolded Paper Towel,DALI,holdout
+Buena Foods Pork Samgyupsal 250g,Buena Foods Pork Samgyupsal,DALI,holdout
+IceDream Mango 450ml,Ice Dream Mango,DALI,holdout
+Lavita Premium Tofu Firm 300g,Lavita Premium Tofu Firm,DALI,holdout
+AllTime Mixed Vegetables 200g,All Time Mixed Vegetables,DALI,holdout
+Purefoods Corned Beef 150g,Purefoods Corned Beef,DALI,holdout
+Hapee Explosive Menthol Toothpaste 150g,Hapee Explosive Menthol Toothpaste,DALI,holdout
+Montenero Corned Beef 210g,Montenero Corned Beef,DALI,holdout
+Mello Marshmallow Pure Perfection 27g,Mello Marshmallow Pure Perfection,DALI,holdout
+Jardin Verde California Blend Vegetable,Jardin Verde California Blend Vegetable,DALI,holdout
+Gyoza6,Gyoza,IKKORYU FUKUOKA RAMEN,holdout
+CRISPY HITO D,Crispy Hito,ALL FILIPINO CORP.,holdout
+SISIG D,Sisig,ALL FILIPINO CORP.,holdout
+NILASING NA HIPON D,Nilasing na Hipon,ALL FILIPINO CORP.,holdout
+Suam na tahong D,Suam na Tahong,ALL FILIPINO CORP.,holdout
+SANGKATUTAK NA FISHBALLS D,Sangkatutak na Fishballs,ALL FILIPINO CORP.,holdout
+BEEF SPARERIBS CALDERETA D,Beef Spareribs Caldereta,ALL FILIPINO CORP.,holdout
+CHPSAHY CHC CHPS368G,Chips Ahoy Chocolate Chips,SHOPWISE SUCAT,holdout
+MARCA PNA C/WINE350M,Marca Pina Cooking Wine,SHOPWISE SUCAT,holdout
+MFV MINI DINNER ROLL,Mini Dinner Roll,SHOPWISE SUCAT,holdout
+NISSIN CHOCO WAFER 1,Nissin Wafer,SHOPWISE SUCAT,holdout
+PAMPERS BABY DRY JUM,Pampers Baby Dry Jumbo,SHOPWISE SUCAT,holdout
+POTCHI STRAWBERRY 50,Potchi Strawberry,SHOPWISE SUCAT,holdout
+MMAID PLPY ORANGE,Minute Maid Pulpy Orange,SHOPWISE SUCAT,holdout
+MOLO SOUP,Molo Soup,SARSA Kitchen + Bar,holdout
+SIZZLING KANSI,Sizzling Kansi,SARSA Kitchen + Bar,holdout
+PORK GINAMOS GATA,Pork Ginamos Gata,SARSA Kitchen + Bar,holdout
+KARE-KARE,Kare-Kare,SARSA Kitchen + Bar,holdout
+GARLIC RICE,Garlic Rice,SARSA Kitchen + Bar,holdout
+Whopper,Whopper,PERF RESTAURANTS INC,holdout
+Bulalong Tagalog,Bulalong Tagalog,SM ESGUERRA HOTELS,holdout
+Inihaw na Tuna Belly,Inihaw na Tuna Belly,SM ESGUERRA HOTELS,holdout
+Bangus Belly Salpicao,Bangus Belly Salpicao,SM ESGUERRA HOTELS,holdout
+Fresh Buko Juice,Fresh Buko Juice,SM ESGUERRA HOTELS,holdout
+Dokito Meal,Dokito Meal,ANDOKS,holdout
+Sprite in Can,Sprite in Can,ANDOKS,holdout

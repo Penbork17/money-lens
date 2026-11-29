@@ -19,7 +19,9 @@ It then decides the category in this order
    store that prints "Dine In", "Table 4" or "Service Charge" is treated as a
    restaurant.
 3. **Past purchases and confident catalog matches** bring their category.
-4. **Keyword map.** `KeywordItemClassifier.swift`, high-precision brand and
+4. **Medicine.** A strength (50MG, 75MCG) or a dosage form (TAB, CAP, INJ,
+   NEB) outside clothing and toy shops is Health. Then the **keyword map**:
+   `KeywordItemClassifier.swift`, high-precision brand and
    staple words. It stays silent when words disagree ("Coco Mango Pudding").
    A lone keyword ("pork" in "Hunts Pork Beans") gives way when the weighed
    model (step 6) is at least 0.7 sure of something else.

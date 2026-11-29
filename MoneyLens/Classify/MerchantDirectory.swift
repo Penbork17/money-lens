@@ -104,15 +104,50 @@ enum MerchantDirectory {
     /// Stores the user taught the app are checked before the built-in list.
     static func find(in lines: [String], learned: [Merchant] = []) -> Merchant? {
         let learnedIndex = sortedIndex(learned)
-        for line in lines.prefix(25) {
-            if line.range(of: #"\d\.\d{2}\b"#, options: .regularExpression) != nil { break }
+        let header = Array(lines.prefix(25).prefix { $0.range(of: #"\d\.\d{2}\b"#, options: .regularExpression) == nil })
+        // Each header line, then each pair of adjacent lines: a name can wrap
+        // ("Robinsons" / "Supermarket").
+        let pairs = zip(header, header.dropFirst()).map { $0 + " " + $1 }
+        for line in header + pairs {
             let padded = " " + ItemKey.normalize(line) + " "
             guard padded.count > 2 else { continue }
             for (alias, merchant) in learnedIndex + index where padded.contains(alias) {
                 return merchant
             }
         }
-        return nil
+        // Thermal print and OCR garble names ("MERCURY ORG", "Srcury Drug"):
+        // take the closest long alias in the first header lines, if close enough.
+        var best: (score: Double, merchant: Merchant)?
+        for line in header.prefix(8) {
+            let words = ItemKey.normalize(line).split(separator: " ").map(String.init)
+            for (alias, merchant) in learnedIndex + index {
+                let target = alias.trimmingCharacters(in: .whitespaces)
+                let count = target.split(separator: " ").count
+                guard target.count >= 8, words.count >= count else { continue }
+                for start in 0...(words.count - count) {
+                    let score = similarity(words[start..<(start + count)].joined(separator: " "), target)
+                    if score >= 0.8, score > (best?.score ?? 0) { best = (score, merchant) }
+                }
+            }
+        }
+        return best?.merchant
+    }
+
+    /// 1 − edit distance / longer length.
+    static func similarity(_ a: String, _ b: String) -> Double {
+        let a = Array(a), b = Array(b)
+        guard !a.isEmpty, !b.isEmpty else { return a.isEmpty && b.isEmpty ? 1 : 0 }
+        var row = Array(0...b.count)
+        for i in 1...a.count {
+            var previous = row[0]
+            row[0] = i
+            for j in 1...b.count {
+                let current = row[j]
+                row[j] = min(row[j] + 1, row[j - 1] + 1, previous + (a[i - 1] == b[j - 1] ? 0 : 1))
+                previous = current
+            }
+        }
+        return 1 - Double(row[b.count]) / Double(max(a.count, b.count))
     }
 
     /// Looks a merchant name up directly (e.g. one typed in Review).

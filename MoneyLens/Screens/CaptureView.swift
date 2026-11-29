@@ -7,11 +7,7 @@ import CoreImage
 struct CaptureView: View {
     @Environment(\.modelContext) private var context
 
-    private let detector = VisionRectangleDetector()
-    private let corrector = CIPerspectiveCorrector()
-    private let recognizer = VisionTextRecognizer()
-    private let enhancer = CoreImageEnhancer()
-    private let ciContext = CIContext(options: [.cacheIntermediates: false])
+    private let scanner = ReceiptScanner()
     private let imageStore = ImageStore()
 
     @State private var status: CaptureStatus = .idle
@@ -229,34 +225,9 @@ struct CaptureView: View {
                 let learned = ((try? context.fetch(FetchDescriptor<LearnedStore>())) ?? []).map(\.merchant)
                 let parser = RegexReceiptParser(currencyCode: currency, learnedStores: learned)
 
-                // A scanned page is already cropped and deskewed. A library photo
-                // is not, so try a perspective-corrected copy first, then the
-                // original — the pass that reads a total (or the most text) wins.
-                var candidates: [CIImage] = [input]
-                if !isScanned,
-                   let quad = try await detector.detect(in: input),
-                   let corrected = try? corrector.correct(input, quadrilateral: quad) {
-                    candidates.insert(corrected, at: 0)
-                }
-
-                var best: (lines: [String], parsed: ParsedReceipt, colorImage: CGImage)?
-                for candidate in candidates {
-                    guard let colorImage = ciContext.createCGImage(candidate, from: candidate.extent) else { continue }
-                    // OCR reads the high-contrast gray copy first and falls back
-                    // to the raw color image if the enhanced pass finds no total.
-                    let ocrInputs = [enhancer.enhance(candidate), candidate].compactMap { $0 }
-                    for ocrInput in ocrInputs {
-                        guard let cgImage = ciContext.createCGImage(ocrInput, from: ocrInput.extent) else { continue }
-                        let lines = try await recognizer.recognizeText(in: cgImage)
-                        let parsed = try parser.parse(lines: lines)
-                        if best == nil || parsed.total != nil || lines.count > best!.lines.count {
-                            best = (lines, parsed, colorImage)
-                        }
-                        if parsed.total != nil { break }
-                    }
-                    if best?.parsed.total != nil { break }
-                }
-                guard let (lines, parsed, colorImage) = best else {
+                guard let (lines, parsed, colorImage) = try await scanner
+                    .scan(input, isScanned: isScanned, parser: parser)
+                    .map({ ($0.lines, $0.parsed, $0.colorImage) }) else {
                     throw CapturePipelineError.imageConversion
                 }
 

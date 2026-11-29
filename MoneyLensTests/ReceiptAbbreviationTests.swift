@@ -37,7 +37,9 @@ final class ReceiptAbbreviationTests: XCTestCase {
     }
 
     func testConflictingKeywordsDeferToTheModel() {
-        XCTAssertNil(KeywordItemClassifier.classify("Coco Mango Pudding Cup"))   // produce vs groceries
+        // A processed-food noun beats a produce word: the produce is the flavour.
+        XCTAssertEqual(KeywordItemClassifier.classify("Coco Mango Pudding Cup"), .groceries)
+        XCTAssertEqual(KeywordItemClassifier.classify("Papa Banana Catsup"), .groceries)
         XCTAssertNil(KeywordItemClassifier.classify("Surf Bar Kalamansi"))       // household vs produce
         XCTAssertEqual(KeywordItemClassifier.classify("McDonald Chicken Sandwich"), .dining)
         XCTAssertEqual(KeywordItemClassifier.classify("BANANA 1KG"), .produce)

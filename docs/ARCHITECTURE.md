@@ -16,15 +16,39 @@ the app's storage.
 | Step | What happens | Code |
 |---|---|---|
 | Capture | VisionKit document scanner (camera) or a photo from the library | [`Capture/DocumentScanner.swift`](../MoneyLens/Capture/DocumentScanner.swift), [`Screens/CaptureView.swift`](../MoneyLens/Screens/CaptureView.swift) |
+| Scan | Runs the steps below on one image, trying a straightened copy and a high-contrast copy, and keeps the read that finds a total. Shared with the benchmark tests | [`Capture/ReceiptScanner.swift`](../MoneyLens/Capture/ReceiptScanner.swift) |
 | Straighten | For library photos: Vision finds the receipt's rectangle, Core Image corrects the perspective. Bad detections are rejected so they can't warp the image | [`Parsing/QuadrilateralDetecting.swift`](../MoneyLens/Parsing/QuadrilateralDetecting.swift), [`Parsing/PerspectiveCorrection.swift`](../MoneyLens/Parsing/PerspectiveCorrection.swift) |
-| Enhance | A high-contrast grayscale copy for OCR only (a hard black/white threshold was tried and erased faint text) | [`OCR/ImageEnhancer.swift`](../MoneyLens/OCR/ImageEnhancer.swift) |
+| Enhance | Small images are enlarged so text is big enough to read; then a high-contrast grayscale copy for OCR only (a hard black/white threshold was tried and erased faint text) | [`OCR/ImageEnhancer.swift`](../MoneyLens/OCR/ImageEnhancer.swift) |
 | OCR | Vision text recognition at the accurate level, primed with Philippine brand words so "Dewberry" isn't "corrected" to "Downy" | [`OCR/TextRecognizing.swift`](../MoneyLens/OCR/TextRecognizing.swift), [`OCR/ReceiptLexicon.swift`](../MoneyLens/OCR/ReceiptLexicon.swift) |
-| Parse | Joins names and prices split across columns, finds the total, the store (from the directory, since receipts often print the operating company: "GOLDEN ARCHES DEVELOPMENT CORP" is McDonald's), and the item lines; drops VAT, subtotal, cash and change lines | [`Parsing/ReceiptParsing.swift`](../MoneyLens/Parsing/ReceiptParsing.swift) |
-| Decode | Expands POS short forms (`SFGRD` → safeguard) from a CSV shared with the training scripts | [`Parsing/ReceiptAbbreviations.swift`](../MoneyLens/Parsing/ReceiptAbbreviations.swift), [`Resources/receipt_abbreviations.csv`](../MoneyLens/Resources/receipt_abbreviations.csv) |
+| Parse | Repairs the price column (VAT flags like `406.00T`, broken amounts like `495. 25`), joins two-line items (name + `barcode 14 @ 29.00`, name + `PC 35.00 70.00`), joins names and prices split across columns, finds the total, the store (from the directory, since receipts often print the operating company: "GOLDEN ARCHES DEVELOPMENT CORP" is McDonald's), and the item lines; drops VAT, subtotal, cash and change lines | [`Parsing/ReceiptParsing.swift`](../MoneyLens/Parsing/ReceiptParsing.swift) |
+| Decode | Expands POS short forms (`SFGRD` → safeguard) from a CSV shared with the training scripts, then reads unknown words against the catalog's vocabulary (see below) | [`Parsing/ReceiptAbbreviations.swift`](../MoneyLens/Parsing/ReceiptAbbreviations.swift), [`Resources/receipt_abbreviations.csv`](../MoneyLens/Resources/receipt_abbreviations.csv), [`Parsing/WordDecoder.swift`](../MoneyLens/Parsing/WordDecoder.swift) |
 | Name | Picks the display name (see below) | [`Classify/NameChooser.swift`](../MoneyLens/Classify/NameChooser.swift) |
 | Categorize | Picks the category (see below) | [`Classify/ClassifierService.swift`](../MoneyLens/Classify/ClassifierService.swift) |
 | Review | The user checks and fixes; every fix is recorded as learning | [`Screens/ReviewView.swift`](../MoneyLens/Screens/ReviewView.swift), [`Classify/Learning.swift`](../MoneyLens/Classify/Learning.swift) |
 | Save | SwiftData models; the photo is saved as a file | [`Model/`](../MoneyLens/Model), [`Storage/ImageStore.swift`](../MoneyLens/Storage/ImageStore.swift) |
+
+## Decoding short forms
+
+Receipts print names in 16–40 characters, so terminals shorten them. Decoding
+happens in three layers, from most to least certain:
+
+1. **The abbreviation table** (~420 known forms: `SFGRD` → Safeguard,
+   `CKN` → Chicken), plus splitting glued names (`JnJDwbryBlbryChsCk` →
+   Jn J Dwbry Blbry Chs Ck).
+2. **The word decoder** ([`WordDecoder`](../MoneyLens/Parsing/WordDecoder.swift))
+   for words the table doesn't know. It looks for catalog words the printed
+   word could be short for:
+   - *cut off* at the column limit, only for the last word of a full-width
+     line: `HOTCAK` → Hotcake, `COMPLET` → Complete;
+   - *vowels dropped*, with at most one consonant missing: `SFGD` →
+     Safeguard, `DRMSTCK` → Drumstick.
+
+   It only replaces a word when one candidate clearly wins, the candidate fits
+   what the store sells (`SNB` at a supermarket is never Sinutab), and the
+   printed word isn't already a real English word. On medicine lines it
+   expands pharmacy shorthand: TAB, CAP, SUS, NEB, SYR DISP.
+3. **The product catalog** (next section) replaces the whole line with a full
+   product name when it explains every printed word.
 
 ## Naming an item
 
@@ -54,13 +78,14 @@ goes down this list and stops at the first answer:
 | 2 | **Store that sells one thing** | anything at McDonald's → Dining; Shell → Transport & Fuel; Globe → Bills & Load |
 | 3 | **Past purchase** at this store | same item last week |
 | 4 | **Catalog product**, when the name match is confident | "Jack n Jill Dewberry..." → Groceries |
-| 5 | **Keyword map** (high-precision brands and staples; stays silent when words disagree) | "corned beef" → Groceries |
-| 6 | **Specialty shop** | Uniqlo → Clothing & Fashion; Pet Express → Pets |
-| 7 | **CoreML model**, weighed by what the store sells, used at ≥ 0.5 confidence | "Natal Plus Cap" at a pharmacy → Health |
-| 8 | **Store's likely category** (a guess: flagged "Needs a look") | a pharmacy line → Health |
-| 9 | **Other** (flagged "Needs a look") | |
+| 5 | **Medicine** (a strength like 50MG or 75MCG, or a dosage form like TAB, CAP, INJ outside clothing and toy shops) | "FUNZELA TAB 50MG" → Health |
+| 6 | **Keyword map** (high-precision brands and staples; stays silent when words disagree, except that a processed-food word beats a produce word) | "corned beef", "Banana Catsup" → Groceries |
+| 7 | **Specialty shop** | Uniqlo → Clothing & Fashion; Pet Express → Pets |
+| 8 | **CoreML model**, weighed by what the store sells, used at ≥ 0.5 confidence | "Natal Plus Cap" at a pharmacy → Health |
+| 9 | **Store's likely category** (a guess: flagged "Needs a look") | a pharmacy line → Health |
+| 10 | **Other** (flagged "Needs a look") | |
 
-Step 7 is Bayes' rule with the store as the prior: the model's probabilities
+Step 8 is Bayes' rule with the store as the prior: the model's probabilities
 are multiplied by rough shares of what each kind of store sells
 ([`StorePrior.swift`](../MoneyLens/Classify/StorePrior.swift)). A lone keyword
 ("pork" in "Hunts Pork Beans") gives way when the weighed model is at least
@@ -68,9 +93,12 @@ are multiplied by rough shares of what each kind of store sells
 
 The store knowledge is in
 [`MerchantDirectory.swift`](../MoneyLens/Classify/MerchantDirectory.swift)
-(~280 Philippine chains, by brand and by operating-company name). An unknown
-store whose receipt says "Dine In", "Table 4" or "Service Charge" is treated
-as a restaurant.
+(~280 Philippine chains, by brand and by operating-company name). Garbled
+names match the closest store ("MERCURY ORG" → Mercury Drug), and a name
+wrapped over two lines is joined. When the store isn't known, the receipt
+itself decides: "Dine In", "Table 4", "Guest Count" or "Service Charge" means a
+restaurant (also for a food order printed with "Grab" on it), and mostly
+medicine lines mean a pharmacy.
 
 The model ([`Resources/ItemClassifier.mlmodel`](../MoneyLens/Resources/ItemClassifier.mlmodel))
 is a maximum-entropy text classifier trained offline with CreateML from

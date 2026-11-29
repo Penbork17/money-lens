@@ -43,6 +43,8 @@ struct ReceiptsView: View {
         }
         .themedBackground()
         .navigationTitle("Receipts")
+        // The large title draws blank under the custom bar styling on iOS 26.
+        .navigationBarTitleDisplayMode(.inline)
         .searchable(text: $search.text, prompt: "Store or item, e.g. 7-Eleven, Milo")
         .navigationDestination(for: Receipt.self) { receipt in
             ReviewView(receipt: receipt)

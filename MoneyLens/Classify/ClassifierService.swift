@@ -51,11 +51,12 @@ struct ClassifierService {
     ///    fuel station → transport, telco/utility → bills);
     /// 3. what this item was the last time you bought it here;
     /// 4. the catalog product's category, when the name match is confident;
-    /// 5. the curated keyword map;
-    /// 6. a specialty shop's category (Uniqlo → clothing, Pet Express → pets);
-    /// 7. the trained model;
-    /// 8. the store's likely category (a pharmacy line → health) — a guess;
-    /// 9. `other` — unknown.
+    /// 5. medicine: a drug strength or dosage form (`looksLikeMedicine`);
+    /// 6. the curated keyword map;
+    /// 7. a specialty shop's category (Uniqlo → clothing, Pet Express → pets);
+    /// 8. the trained model;
+    /// 9. the store's likely category (a pharmacy line → health) — a guess;
+    /// 10. `other` — unknown.
     ///
     /// - Parameters:
     ///   - name: the decoded line, which learned corrections are keyed on.
@@ -85,6 +86,10 @@ struct ClassifierService {
         if let category = choice.category { return result(category, .history) }
         if let id = choice.catalogCategory { return result(builtIn(id), .catalog) }
 
+        if Self.looksLikeMedicine(printed ?? name, decoded: lookup, store: store?.kind) {
+            return result(builtIn(.health), .keyword)
+        }
+
         // The model's answer, weighed by what this kind of store sells.
         let model = StorePrior.apply(classifier.probabilities(lookup), kind: store?.kind)
             .max { $0.value < $1.value }
@@ -102,6 +107,25 @@ struct ClassifierService {
         if let id = store?.fallback { return result(builtIn(id), .storeGuess) }
         return result(builtIn(.other), .unknown)
     }
+
+    /// Medicine is printed with a strength ("FUNZELA TAB 50MG", "CATAPRES
+    /// 75MCG") or a dosage form ("CONZACE CAP", "BRECCORT NEB"). A strength in
+    /// mg, mcg or IU is medicine or a supplement anywhere; a dosage form alone
+    /// counts unless the shop sells things a "cap" could be (clothes, toys).
+    static func looksLikeMedicine(_ printed: String, decoded: String, store: Merchant.Kind?) -> Bool {
+        let text = printed + " " + decoded
+        let range = NSRange(text.startIndex..., in: text)
+        if strengthRegex.firstMatch(in: text, range: range) != nil { return true }
+        let nonMedicalShops: Set<Merchant.Kind> = [.clothing, .department, .toys, .hardware, .appliance, .bookstore, .pets, .restaurant]
+        if let store, nonMedicalShops.contains(store) { return false }
+        return dosageFormRegex.firstMatch(in: text, range: range) != nil
+    }
+
+    private static let strengthRegex = try! NSRegularExpression(
+        pattern: #"\d\s*(?:mg|mcg|µg|iu)(?![a-z])"#, options: .caseInsensitive)
+    private static let dosageFormRegex = try! NSRegularExpression(
+        pattern: #"(?<![a-z])(?:tabs?|tablets?|caps?|capsules?|inj|injection|nebs?|nebules?|susp|suspension|ampules?|vials?|syr\s+disp)(?![a-z])"#,
+        options: .caseInsensitive)
 
     /// Below this the model's answer is dropped (as CoreMLItemClassifier does).
     static let modelThreshold = 0.5

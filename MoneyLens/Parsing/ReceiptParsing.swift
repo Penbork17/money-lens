@@ -13,7 +13,7 @@ struct ParsedReceipt {
 }
 
 struct ParsedLineItem {
-    let name: String
+    var name: String
     let quantity: Decimal
     let unitPrice: Decimal
     /// The name exactly as printed, before decoding.
@@ -31,26 +31,34 @@ struct RegexReceiptParser: ReceiptParsing {
     }
 
     func parse(lines: [String]) throws -> ParsedReceipt {
-        let merged = mergeSplitNameAndPrice(lines)
+        let merged = mergeSplitNameAndPrice(attachDetailLines(lines.map(Self.cleanLine)))
         let total = detectTotal(in: merged)
         // A known chain wins over the first header line, which is often the
         // operating company ("GOLDEN ARCHES DEVELOPMENT CORP" → McDonald's).
         let known = MerchantDirectory.find(in: merged, learned: learnedStores)
         let merchant = known?.name ?? detectMerchant(in: merged)
-        // An unknown store whose receipt says "Dine In", "Table 4" or
-        // "Service Charge" is a restaurant, whatever its name.
-        let store = known ?? (Self.looksLikeRestaurant(merged)
-            ? Merchant(name: merchant ?? "", kind: .restaurant, aliases: []) : nil)
         let candidates = merged.filter(isCandidate)
+        let store = Self.inferStore(known: known, merchant: merchant, lines: merged, items: candidates)
 
         // Any line with a name and a price is an item — even a single one.
         // (Fee/tax rows are already filtered out by `matchesNoise`.) Treating a
         // receipt as non-itemized only when no such line exists avoids silently
         // dropping the item list of short receipts, the app's whole point.
         if !candidates.isEmpty {
+            let sells = store.map { Self.categoriesSold(by: $0.kind) } ?? []
+            let items = candidates.compactMap(parseItem).map { item in
+                // Short forms the table doesn't know, read against the catalog
+                // with what this store sells in mind.
+                let medical = store?.kind == .pharmacy
+                    || ClassifierService.looksLikeMedicine(item.printedText ?? item.name, decoded: item.name, store: store?.kind)
+                var decoded = item
+                decoded.name = WordDecoder.decode(item.name, categories: sells, medical: medical,
+                                                  printedLength: item.printedText?.count ?? 0)
+                return decoded
+            }
             return ParsedReceipt(
                 merchant: merchant,
-                lines: candidates.compactMap(parseItem),
+                lines: items,
                 total: total,
                 store: store
             )
@@ -60,6 +68,74 @@ struct RegexReceiptParser: ReceiptParsing {
         // and total, zero line items. The category is assigned after parsing.
         return ParsedReceipt(merchant: merchant, lines: [], total: total, store: store)
     }
+
+    // MARK: - Line cleanup
+
+    /// Repairs what OCR and POS layouts do to the price column, so the price
+    /// is the last thing on the line:
+    /// - VAT flags after the amount: "406.00T", "26.00 V", "59.75 VE"
+    ///   (V vatable, T taxable, X/E exempt, Z zero-rated; OCR reads T as "Г");
+    /// - a split or misread decimal point: "495. 25", "138 00T", "63,50", "59 OOT".
+    static func cleanLine(_ raw: String) -> String {
+        var line = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        let flag = #"(?:\s*(?:[TVXZEГ]|VE|VZ|NV)\*?)"#
+        // "59 OOT" → "59 00T": letter O for zero, only in the final cents.
+        line = line.replacingOccurrences(
+            of: #"(\d[.,\s])[Oo]{2}(?=\s*[A-Za-zГ]{0,2}\*?$)"#, with: "$100", options: .regularExpression)
+        // "495. 25T", "138 00T": a lost or spaced decimal point before a flag.
+        line = line.replacingOccurrences(
+            of: #"(\d)(?:\.\s+|\s+)(\d{2})(?=\#(flag)$)"#, with: "$1.$2", options: .regularExpression)
+        line = line.replacingOccurrences(
+            of: #"(\d)\.\s+(\d{2})$"#, with: "$1.$2", options: .regularExpression)
+        // "63,50" (European-style cents) when no other decimal follows.
+        line = line.replacingOccurrences(
+            of: #"(?<![\d,])(\d{1,4}),(\d{2})(?=\#(flag)?$)"#, with: "$1.$2", options: .regularExpression)
+        // Drop the flag itself.
+        line = line.replacingOccurrences(
+            of: #"(\d\.\d{2})\#(flag)$"#, with: "$1", options: .regularExpression)
+        return line
+    }
+
+    /// Some terminals (Mercury Drug, many Toshiba POS) print each item on two
+    /// lines: the name with its line total, then the barcode with
+    /// "quantity @ unit price". The detail line becomes the item's unit-price
+    /// marker; a barcode line that can't be read is dropped so it never ends
+    /// up in an item name.
+    private func attachDetailLines(_ lines: [String]) -> [String] {
+        var out: [String] = []
+        for line in lines {
+            let ns = line as NSString
+            // "ALL 1.6L LARGE @P55.00ea" under "2 338 CANISTER STUFF EM 110.00":
+            // the rest of the name and the unit price, wrapped to a new line.
+            if let wrap = Self.wrappedUnitRegex.firstMatch(in: line, range: NSRange(location: 0, length: ns.length)),
+               let previous = out.last, let range = lastPriceRange(in: previous), !previous.contains("@"),
+               previous[..<range.lowerBound].contains(where: \.isLetter) {
+                let rest = ns.substring(with: wrap.range(at: 1)).trimmingCharacters(in: .whitespaces)
+                let unit = ns.substring(with: wrap.range(at: 2))
+                out[out.count - 1] = previous[..<range.lowerBound] + rest + " @" + unit + " " + previous[range]
+                continue
+            }
+            guard let match = Self.barcodeDetailRegex.firstMatch(in: line, range: NSRange(location: 0, length: ns.length)) else {
+                out.append(line)
+                continue
+            }
+            let unit = match.range(at: 2).location != NSNotFound ? ns.substring(with: match.range(at: 2)) : nil
+            if let unit, let previous = out.last, lastPriceRange(in: previous) != nil,
+               let range = lastPriceRange(in: previous), !previous.contains("@") {
+                out[out.count - 1] = previous[..<range.lowerBound] + "@" + unit + " " + previous[range]
+            }
+        }
+        return out
+    }
+
+    /// A wrapped name tail ending in a unit price, with no line total.
+    private static let wrappedUnitRegex = try! NSRegularExpression(
+        pattern: #"^([^@]*?)\s*@\s*(?:P|PHP|₱)?\s*(\d[\d,]*\.\d{2})\s*(?:ea|each)$"#, options: .caseInsensitive)
+
+    /// A barcode (8+ digits), optionally followed by "qty @ unit price". OCR
+    /// reads the "@" as ₴, ₽, е or 8 on thermal paper.
+    private static let barcodeDetailRegex = try! NSRegularExpression(
+        pattern: #"^\d{8,14}(?:\s+(\d{1,3})\s*[@₴₽еe8]\s*(\d[\d,]*\.\d{2}))?\b.*$"#)
 
     // MARK: - Line joining
 
@@ -76,6 +152,13 @@ struct RegexReceiptParser: ReceiptParsing {
                isNameRow(line),
                let amountLine = loneAmountText(lines[index + 1]) {
                 out.append(line + " " + amountLine)
+                index += 2
+            } else if index + 1 < lines.count,
+                      let detail = quantityPriceRow(lines[index + 1]),
+                      looksLikeItemName(line) {
+                // "Chipsy Potato Sticks 50g" / "PC 35.00 70.00": the name, then
+                // a row with the quantity, unit price and line total.
+                out.append(detail.quantity + " " + line + (detail.unit.map { " @" + $0 } ?? "") + " " + detail.total)
                 index += 2
             } else {
                 out.append(line)
@@ -96,6 +179,33 @@ struct RegexReceiptParser: ReceiptParsing {
             return true
         }
         return line.range(of: #"[A-Za-z]+\d|\d+[A-Za-z]"#, options: .regularExpression) != nil
+    }
+
+    /// "PC 35.00 70.00", "1 PC 85.00", "26.75": a row holding only an
+    /// optional quantity and unit, then one or two amounts.
+    private func quantityPriceRow(_ raw: String) -> (quantity: String, unit: String?, total: String)? {
+        let line = raw.trimmingCharacters(in: .whitespaces)
+        let ns = line as NSString
+        guard let m = Self.quantityPriceRowRegex.firstMatch(in: line, range: NSRange(location: 0, length: ns.length)) else { return nil }
+        func group(_ i: Int) -> String? { m.range(at: i).location == NSNotFound ? nil : ns.substring(with: m.range(at: i)) }
+        guard let first = group(3) else { return nil }
+        // A bare amount is too weak a signal ("BDO ATM" / "689.75" is a
+        // payment); `isNameRow` handles that case more strictly.
+        guard group(1) != nil || group(2) != nil || group(4) != nil else { return nil }
+        let quantity = group(1) ?? "1"
+        if let second = group(4) { return (quantity, first, second) }
+        return (quantity, nil, first)
+    }
+
+    private static let quantityPriceRowRegex = try! NSRegularExpression(
+        pattern: #"^(?:(\d{1,3})(?=\s|[A-Za-z@])\s*)?(pcs?|pk|ea|x|@)?\s*(\d[\d,]*\.\d{2})(?:\s+(\d[\d,]*\.\d{2}))?$"#,
+        options: .caseInsensitive)
+
+    /// Looser than `isNameRow`, for when the next row is clearly the item's
+    /// quantity and price: words, no price, not a summary line.
+    private func looksLikeItemName(_ line: String) -> Bool {
+        line.filter({ $0.isLetter }).count >= 3 && !matchesNoise(line)
+            && lastPriceRange(in: line) == nil && quantityPriceRow(line) == nil
     }
 
     // MARK: - Line classification
@@ -151,7 +261,9 @@ struct RegexReceiptParser: ReceiptParsing {
             let line = raw.trimmingCharacters(in: .whitespacesAndNewlines)
             let lower = line.lowercased()
             guard !lower.contains("subtotal"), !lower.contains("sub total"),
-                  Self.totalKeywords.contains(where: { lower.contains($0) }) else { continue }
+                  Self.totalKeywords.contains(where: { lower.contains($0) }),
+                  // "TOTAL PAYMENT 1900.00" is the cash handed over, not the bill.
+                  !Self.notTheTotal.contains(where: { lower.contains($0) }) else { continue }
             if let amount = lastAmount(in: line) {
                 total = amount
             } else if let amount = adjacentLoneAmount(index, in: lines) {
@@ -191,6 +303,37 @@ struct RegexReceiptParser: ReceiptParsing {
         return stripped
     }
 
+    /// The store the receipt came from, or what kind of store it must be:
+    /// - an unknown store that prints "Dine In", "Table 4" or "Guest Count"
+    ///   is a restaurant, and so is a food order delivered by a ride or
+    ///   delivery platform (a Pizza Hut receipt marked "Grab");
+    /// - an unknown store whose items are mostly medicines is a pharmacy.
+    static func inferStore(known: Merchant?, merchant: String?, lines: [String], items: [String]) -> Merchant? {
+        let restaurant = looksLikeRestaurant(lines)
+        if let known {
+            guard restaurant, [.transport, .online].contains(known.kind) else { return known }
+            return Merchant(name: merchant ?? known.name, kind: .restaurant, aliases: [])
+        }
+        if restaurant { return Merchant(name: merchant ?? "", kind: .restaurant, aliases: []) }
+        let medicines = items.filter { ClassifierService.looksLikeMedicine($0, decoded: "", store: nil) }
+        if items.count >= 2, medicines.count * 2 >= items.count {
+            return Merchant(name: merchant ?? "", kind: .pharmacy, aliases: [])
+        }
+        return nil
+    }
+
+    /// What a kind of store mostly sells, to prefer those words when decoding.
+    static func categoriesSold(by kind: Merchant.Kind) -> Set<CategoryID> {
+        switch kind {
+        case .supermarket, .convenience: [.groceries, .produce, .household, .essentials]
+        case .pharmacy: [.health, .essentials]
+        case .department: [.shopping, .household, .essentials, .electronics]
+        case .beauty: [.essentials]
+        default:
+            Set([Merchant(name: "", kind: kind, aliases: []).fallback].compactMap { $0 })
+        }
+    }
+
     /// Lines only restaurant receipts print.
     static func looksLikeRestaurant(_ lines: [String]) -> Bool {
         lines.contains { line in
@@ -215,7 +358,7 @@ struct RegexReceiptParser: ReceiptParsing {
 
         // "@33.50" / "$34.50": the printed marker is the unit price (the trailing
         // amount on the line is the extended line total).
-        if let m = firstMatch(Self.unitPriceRegex, in: name, group: 2),
+        if let m = firstMatch(Self.unitPriceRegex, in: name),
            let unit = Money.parse(m.value, currency: currencyCode) {
             unitPrice = unit
             name.removeSubrange(m.whole)
@@ -491,6 +634,10 @@ struct RegexReceiptParser: ReceiptParsing {
     // MARK: - Patterns
 
     private static let totalKeywords = ["total", "amount due", "balance due"]
+    private static let notTheTotal = [
+        "payment", "tender", "paid", "cash", "change", "discount", "savings",
+        "qty", "item", "points",
+    ]
 
     /// Price-bearing summary lines: taxes, fees, discounts, payments, totals.
     /// Metadata without a price (TIN, address, phone) is already rejected by the
@@ -539,8 +686,10 @@ struct RegexReceiptParser: ReceiptParsing {
     /// The trailing two-decimal price.
     private static let priceAtEndRegex = try! NSRegularExpression(pattern: #"(\d[\d,]*\.\d{2})\s*$"#)
     /// A unit-price marker followed by its amount: "@33.50", "$34.50", "*50.00".
-    private static let unitPriceRegex = try! NSRegularExpression(pattern: #"[@$*]\s*(\d[\d,]*\.\d{2})"#)
-    private static let leadingQtyRegex = try! NSRegularExpression(pattern: #"^\s*(\d{1,2})\s+(?=\S*[A-Za-z])"#)
+    private static let unitPriceRegex = try! NSRegularExpression(pattern: #"[@$*]\s*(?:P|PHP|₱)?\s*(\d[\d,]*\.\d{2})\s*(?:ea|each|/pc)?"#, options: .caseInsensitive)
+    /// "2 Rice", and "1 348 TRAY" (quantity, then a store item code that is
+    /// dropped with it).
+    private static let leadingQtyRegex = try! NSRegularExpression(pattern: #"^\s*(\d{1,2})\s+(?:\d{3,6}\s+)?(?=\S*[A-Za-z])"#)
     private static let qtyMarkerRegex = try! NSRegularExpression(pattern: #"(?:^|\s)(\d{1,2})\s*[xX@$*]\s*$"#)
     private static let trailingQtyRegex = try! NSRegularExpression(pattern: #"(?:^|\s)(\d{1,2})\s*$"#)
     private static let leadingQtyRowRegex = try! NSRegularExpression(pattern: #"^\s*\d{1,2}\s+\S"#)

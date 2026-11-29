@@ -42,9 +42,10 @@ Everything runs on the phone: no account, no internet, no cloud.
   breakdown, six-month trends, monthly budgets, and search.
 - **Exports to CSV** for Excel or Google Sheets.
 
-How well does it sort? On 164 lines from receipt photos kept out of training,
-it got the category right **83.5%** of the time (up from 61.0% before the
-product catalog). See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md#accuracy).
+How well does it work? On receipt lines kept out of the app's data it decodes
+**92.8%** of short-form names fully and picks the right category **90.2%** of
+the time. See [docs/BENCHMARKS.md](docs/BENCHMARKS.md) for how this is
+measured and its caveats.
 
 ## Try it on your Mac (5 minutes)
 
@@ -81,7 +82,8 @@ then in the app tap **Scan → Choose from Photos**. Sample receipts are in
 |---|---|
 | [User guide](docs/USER_GUIDE.md) | Using the app, screen by screen |
 | [Architecture](docs/ARCHITECTURE.md) | How a photo becomes categorized spending, and where the code lives |
-| [Development](docs/DEVELOPMENT.md) | Building, testing, running on a device, accuracy numbers |
+| [Development](docs/DEVELOPMENT.md) | Building, testing, running on a device |
+| [Benchmarks](docs/BENCHMARKS.md) | How accuracy is measured, current scores, known gaps |
 | [Training/README.md](Training/README.md) | Rebuilding the classifier and its data |
 | [docs/superpowers/](docs/superpowers/) | The original design spec and build plan (historical; the app has grown since) |
 
