@@ -12,22 +12,23 @@ It then decides the category in this order
 (`MoneyLens/Classify/ClassifierService.swift`):
 
 1. **Your corrections.** A category you pick in Review always wins.
-2. **Store rules.** `MerchantDirectory.swift` knows ~170 Philippine chains by
+2. **Store rules.** `MerchantDirectory.swift` knows ~280 Philippine chains by
    brand *and* operating-company name (receipts print "GOLDEN ARCHES
    DEVELOPMENT CORP", not "McDonald's"). Restaurants force Dining, fuel
-   stations Transport, telcos and utilities Bills.
-3. **Keyword map.** `KeywordItemClassifier.swift`, high-precision brand and
-   staple words. It stays silent when words disagree ("Coco Mango Pudding").
-   A receipt from an unknown store that prints "Dine In", "Table 4" or
-   "Service Charge" is treated as a restaurant.
+   stations Transport, telcos and utilities Bills. A receipt from an unknown
+   store that prints "Dine In", "Table 4" or "Service Charge" is treated as a
+   restaurant.
 3. **Past purchases and confident catalog matches** bring their category.
-4. **Specialty shops.** Uniqlo → Clothing, Pet Express → Pets, etc.
-5. **The CoreML model.** `MoneyLens/Resources/ItemClassifier.mlmodel`, which this
+4. **Keyword map.** `KeywordItemClassifier.swift`, high-precision brand and
+   staple words. It stays silent when words disagree ("Coco Mango Pudding").
+   A lone keyword ("pork" in "Hunts Pork Beans") gives way when the weighed
+   model (step 6) is at least 0.7 sure of something else.
+5. **Specialty shops.** Uniqlo → Clothing, Pet Express → Pets, etc.
+6. **The CoreML model.** `MoneyLens/Resources/ItemClassifier.mlmodel`, which this
    folder trains. Its answer is weighed by what the store sells
    (`StorePrior.swift`: at a pharmacy "Natal Plus Cap" is medicine, not
-   clothing). A lone keyword ("pork" in "Hunts Pork Beans") gives way when
-   the weighed model is confident about something else.
-6. **The store's likely category**, then **Other**.
+   clothing) and used at 0.5 confidence or more.
+7. **The store's likely category**, then **Other**.
 
 ## Rebuilding the model
 
@@ -42,15 +43,15 @@ python3 Training/expand_variants.py   # render training variants
 swift Training/train_classifier.swift # compare algorithms, ship the best (~15 min)
 ```
 
-All four are idempotent.
+All of them are idempotent.
 
 ## Data
 
 | File | What it is |
 |---|---|
-| `seed_items.csv` | ~3,300 products across 17 categories |
+| `seed_items.csv` | ~4,900 products across 17 categories |
 | `seed_additions_ph*.csv` | Philippine brands, stores and products, merged into the seed |
-| `../MoneyLens/Resources/receipt_abbreviations.csv` | ~350 POS short forms (`SFGRD` → safeguard). The app decodes with it; the generator uses it in reverse |
+| `../MoneyLens/Resources/receipt_abbreviations.csv` | ~420 POS short forms (`SFGRD` → safeguard). The app decodes with it; the generator uses it in reverse |
 | `receipt_eval.csv` | 43 lines as printed on the photos in `MoneyLensTests/Fixtures/Receipts` |
 | `holdout_eval.csv` | 164 lines from `MoneyLensTests/Fixtures/HoldoutReceipts`, never used for training |
 | `gen_seed_ph3.py` | round 3: ~2,300 PH brands, products, dishes and services, with sources |
