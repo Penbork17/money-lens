@@ -32,7 +32,6 @@ struct RegexReceiptParser: ReceiptParsing {
 
     func parse(lines: [String]) throws -> ParsedReceipt {
         let merged = mergeSplitNameAndPrice(attachDetailLines(lines.map(Self.cleanLine)))
-        let total = detectTotal(in: merged)
         // A known chain wins over the first header line, which is often the
         // operating company ("GOLDEN ARCHES DEVELOPMENT CORP" → McDonald's).
         let known = MerchantDirectory.find(in: merged, learned: learnedStores)
@@ -56,17 +55,18 @@ struct RegexReceiptParser: ReceiptParsing {
                                                   printedLength: item.printedText?.count ?? 0)
                 return decoded
             }
+            let sum = items.reduce(Decimal(0)) { $0 + $1.unitPrice * $1.quantity }
             return ParsedReceipt(
                 merchant: merchant,
                 lines: items,
-                total: total,
+                total: detectTotal(in: merged, itemSum: sum),
                 store: store
             )
         }
 
         // Non-itemized (labor, hospital, services): one receipt-level category
         // and total, zero line items. The category is assigned after parsing.
-        return ParsedReceipt(merchant: merchant, lines: [], total: total, store: store)
+        return ParsedReceipt(merchant: merchant, lines: [], total: detectTotal(in: merged, itemSum: nil), store: store)
     }
 
     // MARK: - Line cleanup
@@ -78,6 +78,11 @@ struct RegexReceiptParser: ReceiptParsing {
     /// - a split or misread decimal point: "495. 25", "138 00T", "63,50", "59 OOT".
     static func cleanLine(_ raw: String) -> String {
         var line = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        // "Php200.00", "P39.00", "₱ 85.00": the currency is not part of the
+        // name ("Pho" is OCR for Php).
+        line = line.replacingOccurrences(
+            of: #"(?<![A-Za-z])(?:php|pho|₱|p)\s?(?=\d[\d,]*\.\d{2}\b)"#, with: "",
+            options: [.regularExpression, .caseInsensitive])
         let flag = #"(?:\s*(?:[TVXZEГ]|VE|VZ|NV)\*?)"#
         // "59 OOT" → "59 00T": letter O for zero, only in the final cents.
         line = line.replacingOccurrences(
@@ -105,6 +110,24 @@ struct RegexReceiptParser: ReceiptParsing {
         var out: [String] = []
         for line in lines {
             let ns = line as NSString
+            // "6.3291 @ 31.60" under "Petron XTRA ADVANCE 200.00": litres (or
+            // kilos, or a count) at a unit price. A whole count that explains
+            // the line total becomes its unit price; a measured amount
+            // (6.3291 L) leaves the item at its printed total.
+            // Only under an item that already has its total; under a bare name
+            // ("CLEAR SHMPOO COMPLET" / "1 @ 279.00") it is that name's price.
+            if let detail = Self.measureDetailRegex.firstMatch(in: line, range: NSRange(location: 0, length: ns.length)),
+               let previous = out.last, let range = lastPriceRange(in: previous),
+               previous[..<range.lowerBound].contains(where: \.isLetter) {
+                if !previous.contains("@"),
+                   let count = Int(ns.substring(with: detail.range(at: 1))),
+                   let unit = Money.parse(ns.substring(with: detail.range(at: 2)), currency: currencyCode),
+                   let total = Money.parse(String(previous[range]), currency: currencyCode),
+                   Decimal(count) * unit == total {
+                    out[out.count - 1] = previous[..<range.lowerBound] + "@" + ns.substring(with: detail.range(at: 2)) + " " + previous[range]
+                }
+                continue
+            }
             // "ALL 1.6L LARGE @P55.00ea" under "2 338 CANISTER STUFF EM 110.00":
             // the rest of the name and the unit price, wrapped to a new line.
             if let wrap = Self.wrappedUnitRegex.firstMatch(in: line, range: NSRange(location: 0, length: ns.length)),
@@ -127,6 +150,12 @@ struct RegexReceiptParser: ReceiptParsing {
         }
         return out
     }
+
+    /// "6.3291 @ 31.60", "2 x 34.50", "1.25 kg @ 120.00": a measure and a
+    /// unit price, with no name.
+    private static let measureDetailRegex = try! NSRegularExpression(
+        pattern: #"^(\d+(?:\.\d+)?)\s*(?:l|ltr|liters?|litres?|kg|g|pcs?)?\s*[@x×]\s*(\d[\d,]*\.\d{2})$"#,
+        options: .caseInsensitive)
 
     /// A wrapped name tail ending in a unit price, with no line total.
     private static let wrappedUnitRegex = try! NSRegularExpression(
@@ -255,24 +284,63 @@ struct RegexReceiptParser: ReceiptParsing {
         return displayName(split)
     }
 
-    private func detectTotal(in lines: [String]) -> Decimal? {
+    /// The printed total. Several lines can claim it ("TOTAL", "Take-Out
+    /// Total", the VAT summary's "Total"), and OCR can misread one of them
+    /// (39.00 as 39.20), so when the items are known the candidate that equals
+    /// their sum wins. Otherwise the last plain total line is used.
+    private func detectTotal(in lines: [String], itemSum: Decimal?) -> Decimal? {
         var total: Decimal?
+        var candidates: [Decimal] = []
         for (index, raw) in lines.enumerated() {
             let line = raw.trimmingCharacters(in: .whitespacesAndNewlines)
             let lower = line.lowercased()
             guard !lower.contains("subtotal"), !lower.contains("sub total"),
-                  Self.totalKeywords.contains(where: { lower.contains($0) }),
-                  // "TOTAL PAYMENT 1900.00" is the cash handed over, not the bill.
-                  !Self.notTheTotal.contains(where: { lower.contains($0) }) else { continue }
+                  Self.totalKeywords.contains(where: { lower.contains($0) }) else { continue }
+            let amounts = allAmounts(in: line)
+            candidates += amounts
+            // OCR can merge the label column: "TOTAL AMOUNT TO BE PAID Cash
+            // Tendered Change 200.00 200.00 0.00". Amounts follow the labels'
+            // order, so a total named first owns the first amount.
+            if let first = amounts.first, amounts.count > 1, Self.leadsWithTotal(lower) {
+                total = first
+                continue
+            }
+            // "TOTAL PAYMENT 1900.00" is the cash handed over, not the bill.
+            guard !Self.notTheTotal.contains(where: { lower.contains($0) }) else { continue }
             if let amount = lastAmount(in: line) {
                 total = amount
             } else if let amount = adjacentLoneAmount(index, in: lines) {
                 // The label and amount landed on separate lines — common when
                 // Vision reads the right-aligned amount column on its own.
                 total = amount
+                candidates.append(amount)
             }
         }
+        if let itemSum, itemSum > 0, total != itemSum, candidates.contains(itemSum) {
+            return itemSum
+        }
         return total
+    }
+
+    /// Money amounts on a line, in order, including whole pesos after a
+    /// currency mark ("TOTAL P39").
+    private func allAmounts(in line: String) -> [Decimal] {
+        let ns = line as NSString
+        return Self.anyAmountRegex.matches(in: line, range: NSRange(location: 0, length: ns.length)).compactMap {
+            let group = $0.range(at: 1).location != NSNotFound ? 1 : 2
+            return Money.parse(ns.substring(with: $0.range(at: group)), currency: currencyCode)
+        }
+    }
+
+    private static let anyAmountRegex = try! NSRegularExpression(
+        pattern: #"(?:(?<![\d.,])(\d[\d,]*\.\d{2})(?![\d])|(?<![A-Za-z])(?:php|p|₱)\s?(\d{1,6})(?![\d.,]))"#,
+        options: .caseInsensitive)
+
+    /// The line starts with a total label, before any payment label.
+    static func leadsWithTotal(_ lower: String) -> Bool {
+        guard let totalAt = lower.range(of: "total")?.lowerBound else { return false }
+        let payment = notTheTotal.compactMap { lower.range(of: $0)?.lowerBound }.min()
+        return payment.map { totalAt < $0 } ?? false
     }
 
     /// The amount immediately below (preferred) or above a label-only line, if
@@ -352,9 +420,26 @@ struct RegexReceiptParser: ReceiptParsing {
         guard let priceRange = lastPriceRange(in: line),
               let price = Money.parse(String(line[priceRange]), currency: currencyCode) else { return nil }
 
+        // A zero-priced line is a summary ("Change 0.00") or a voided item,
+        // not a purchase; free items say so ("FREE Camote Fries").
+        guard price > 0 || line.lowercased().contains("free") else { return nil }
+
         var name = String(line[line.startIndex..<priceRange.lowerBound])
         var quantity = Decimal(1)
         var unitPrice = price
+
+        // "1 BFF SSF BBQ 206.00 206.00": price and total columns. The first
+        // amount is the unit price. OCR can split it ("53 1.00" for 53.00), so
+        // any number fragments right before the total are column residue too.
+        if let m = firstMatch(Self.priceColumnRegex, in: name) {
+            // With fragments the real unit price is unknown: keep the total.
+            let split = name[m.whole].trimmingCharacters(in: .whitespaces).contains(" ")
+            if !split, let unit = Money.parse(m.value, currency: currencyCode), unit > 0,
+               integralQuotient(price, unit) != nil {
+                unitPrice = unit
+            }
+            name.removeSubrange(m.whole)
+        }
 
         // "@33.50" / "$34.50": the printed marker is the unit price (the trailing
         // amount on the line is the extended line total).
@@ -659,6 +744,7 @@ struct RegexReceiptParser: ReceiptParsing {
         "qty", "quantity", "item count", "items sold", "no of items",
         "bagger", "cashier", "invoice", "receipt", "order", "authcode", "auth",
         "customer", "cust", "address", "terminal", "pos", "min", "trans",
+        "void", "voided", "cancelled", "refund",
     ]
 
     /// Noise words that are also product or brand words.
@@ -681,6 +767,11 @@ struct RegexReceiptParser: ReceiptParsing {
         return (try! NSRegularExpression(pattern: pattern, options: [.caseInsensitive]),
                 NSRegularExpression.escapedTemplate(for: $0.1))
     }
+
+    /// A unit-price column before the line total, with any stray number
+    /// fragments: " 160.00", " 53 1.00".
+    private static let priceColumnRegex = try! NSRegularExpression(
+        pattern: #"(?:\s+\d{1,5})*\s+(\d[\d,]*\.\d{2})\s*$"#)
 
     private static let amountRegex = try! NSRegularExpression(pattern: #"\d[\d,]*(?:\.\d{1,2})?"#)
     /// The trailing two-decimal price.

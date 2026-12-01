@@ -7,14 +7,18 @@ struct ClassifierService {
     private let store: Merchant?
     private let merchant: String?
     private let names: NameChooser
+    private let personal: PersonalClassifier
 
     /// - Parameters:
     ///   - merchant: the receipt's store name as saved, used to find past
     ///     purchases from the same store; defaults to the directory name.
     ///   - names: picks the display name; pass a chooser with the user's
     ///     purchase history to reuse past names.
+    ///   - personal: the model trained on the phone from your saved receipts.
     init(classifier: ItemClassifier, overrides: [Override], categories: [Category] = [],
-         store: Merchant? = nil, merchant: String? = nil, names: NameChooser = NameChooser()) {
+         store: Merchant? = nil, merchant: String? = nil, names: NameChooser = NameChooser(),
+         personal: PersonalClassifier = .empty) {
+        self.personal = personal
         self.classifier = classifier
         self.overrides = overrides
         self.categories = categories
@@ -25,7 +29,7 @@ struct ClassifierService {
 
     /// Where a category came from.
     enum Source: Equatable {
-        case learned, store, history, catalog, keyword, specialty, model, storeGuess, unknown
+        case learned, store, history, personal, catalog, keyword, specialty, model, storeGuess, unknown
     }
 
     struct Resolution {
@@ -50,6 +54,7 @@ struct ClassifierService {
     /// 2. a store whose every purchase is one category (restaurant → dining,
     ///    fuel station → transport, telco/utility → bills);
     /// 3. what this item was the last time you bought it here;
+    /// 3b. the personal model trained on your saved receipts (`PersonalClassifier`);
     /// 4. the catalog product's category, when the name match is confident;
     /// 5. medicine: a drug strength or dosage form (`looksLikeMedicine`);
     /// 6. the curated keyword map;
@@ -84,6 +89,12 @@ struct ClassifierService {
         }
         if let id = store?.forced { return result(builtIn(id), .store) }
         if let category = choice.category { return result(category, .history) }
+        // What your own receipts taught the on-phone model.
+        if let guess = personal.predict(lookup + " " + (printed ?? name), storeKind: store?.kind.rawValue,
+                                        storeKey: merchant.map(ItemKey.normalize)),
+           let category = categories.first(where: { $0.id == guess.category }) {
+            return result(category, .personal)
+        }
         if let id = choice.catalogCategory { return result(builtIn(id), .catalog) }
 
         if Self.looksLikeMedicine(printed ?? name, decoded: lookup, store: store?.kind) {

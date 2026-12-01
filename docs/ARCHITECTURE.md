@@ -77,19 +77,39 @@ goes down this list and stops at the first answer:
 | 1 | **Your correction** (always wins) | you once set "Gleegrtea" to Personal Care |
 | 2 | **Store that sells one thing** | anything at McDonald's → Dining; Shell → Transport & Fuel; Globe → Bills & Load |
 | 3 | **Past purchase** at this store | same item last week |
-| 4 | **Catalog product**, when the name match is confident | "Jack n Jill Dewberry..." → Groceries |
-| 5 | **Medicine** (a strength like 50MG or 75MCG, or a dosage form like TAB, CAP, INJ outside clothing and toy shops) | "FUNZELA TAB 50MG" → Health |
-| 6 | **Keyword map** (high-precision brands and staples; stays silent when words disagree, except that a processed-food word beats a produce word) | "corned beef", "Banana Catsup" → Groceries |
-| 7 | **Specialty shop** | Uniqlo → Clothing & Fashion; Pet Express → Pets |
-| 8 | **CoreML model**, weighed by what the store sells, used at ≥ 0.5 confidence | "Natal Plus Cap" at a pharmacy → Health |
-| 9 | **Store's likely category** (a guess: flagged "Needs a look") | a pharmacy line → Health |
-| 10 | **Other** (flagged "Needs a look") | |
+| 4 | **Your personal model**, trained on the phone from your saved receipts (below) | you fixed two Century Tuna items to Groceries, so a third follows |
+| 5 | **Catalog product**, when the name match is confident | "Jack n Jill Dewberry..." → Groceries |
+| 6 | **Medicine** (a strength like 50MG or 75MCG, or a dosage form like TAB, CAP, INJ outside clothing and toy shops) | "FUNZELA TAB 50MG" → Health |
+| 7 | **Keyword map** (high-precision brands and staples; stays silent when words disagree, except that a processed-food word beats a produce word) | "corned beef", "Banana Catsup" → Groceries |
+| 8 | **Specialty shop** | Uniqlo → Clothing & Fashion; Pet Express → Pets |
+| 9 | **CoreML model**, weighed by what the store sells, used at ≥ 0.5 confidence | "Natal Plus Cap" at a pharmacy → Health |
+| 10 | **Store's likely category** (a guess: flagged "Needs a look") | a pharmacy line → Health |
+| 11 | **Other** (flagged "Needs a look") | |
 
-Step 8 is Bayes' rule with the store as the prior: the model's probabilities
+Step 9 is Bayes' rule with the store as the prior: the model's probabilities
 are multiplied by rough shares of what each kind of store sells
 ([`StorePrior.swift`](../MoneyLens/Classify/StorePrior.swift)). A lone keyword
 ("pork" in "Hunts Pork Beans") gives way when the weighed model is at least
 0.7 sure of something else.
+
+### Learning from your receipts
+
+The bundled CoreML model is fixed: CreateML text classifiers can only be
+trained on a Mac. So the app keeps a second, personal model
+([`PersonalClassifier`](../MoneyLens/Classify/PersonalClassifier.swift)) that
+**retrains from scratch on the phone every time a receipt is scanned**, from
+every saved item whose category is settled:
+
+- it learns from the item's words and the store, so a fix generalises to the
+  same brand and to similar items, not just the exact printed text;
+- items you corrected or renamed count three times as much as ones you saved
+  as the app guessed;
+- your latest correction relabels every older saved copy of that item;
+- it answers only when it is at least 75% sure and has seen the words at
+  least twice (weighted), so one odd purchase can't take over.
+
+It is a naive Bayes classifier, small and fast enough to rebuild from
+thousands of items in milliseconds. Nothing leaves the phone.
 
 The store knowledge is in
 [`MerchantDirectory.swift`](../MoneyLens/Classify/MerchantDirectory.swift)

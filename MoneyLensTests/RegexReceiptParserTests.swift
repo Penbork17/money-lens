@@ -330,3 +330,42 @@ final class RegexReceiptParserTests: XCTestCase {
         XCTAssertFalse(RegexReceiptParser.looksLikeRestaurant(["VATable Sales 857.14", "Vegetable Oil 1L 95.00"]))
     }
 }
+
+/// Layouts from real receipts, as text, so they run without OCR.
+final class ReceiptLayoutTests: XCTestCase {
+    let parser = RegexReceiptParser(currencyCode: "PHP")
+
+    func testPriceAndTotalColumns() throws {
+        let r = try parser.parse(lines: [
+            "MCDONALD'S", "QTY ITEM PRICE TOTAL",
+            "2 Hashbrown 53.00 106.00", "1 BFF SSF BBQ 206.00 206.00",
+            "VOIDED: 1 Regular Fries 50.00", "Take-Out Total 312.00", "Change 0.00",
+        ])
+        XCTAssertEqual(r.total, 312)
+        XCTAssertEqual(r.lines.map(\.unitPrice), [53, 206])
+        XCTAssertEqual(r.lines.map(\.quantity), [2, 1])
+        XCTAssertFalse(r.lines.contains { $0.name.contains("53") || $0.name.contains("Fries") })
+    }
+
+    func testCurrencyPrefixAndPumpLine() throws {
+        let r = try parser.parse(lines: [
+            "PETRON", "Petron XTRA ADVANCE Php200.00", "6.3291 @ Php31.60",
+            "TOTAL AMOUNT TO BE PAID Cash (PHP) Tendered Change Php200.00 Php200.00 Php0.00",
+        ])
+        XCTAssertEqual(r.total, 200)
+        XCTAssertEqual(r.lines.count, 1)
+        XCTAssertEqual(r.lines.first?.name, "Petron Xtra Advance")
+    }
+
+    func testTotalMatchingItemsBeatsMisreadTotal() throws {
+        let r = try parser.parse(lines: [
+            "UNCLE JOHN'S", "MACTYPEWRTSHR25S 39.00 V", "CASH TOTAL P39 P100", "Total 39.20",
+        ])
+        XCTAssertEqual(r.total, 39)
+    }
+
+    func testZeroPricedLinesAreNotItems() throws {
+        let r = try parser.parse(lines: ["STORE", "Rice 50.00", "Chang!? 0.00", "FREE Camote Fries 0.00", "TOTAL 50.00"])
+        XCTAssertEqual(r.lines.map(\.name), ["Rice", "Free Camote Fries"])
+    }
+}

@@ -9,6 +9,7 @@ category. All three print their scores; none of them change the app.
 | `PipelineBenchmarkTests` | photo → straighten → OCR → parse → name → category, end to end | the 89 photos in `MoneyLensTests/Fixtures` |
 | `NameEvalTests` | short form → name ("GVSCN DA SUS" → Gaviscon Suspension) | `Training/name_eval.csv`, 167 labelled lines |
 | `HoldoutEvalTests` | typed line → category | `Training/holdout_eval.csv`, 164 lines |
+| `RealReceiptTests` | full-resolution phone photos: totals, item prices, items adding up | `MoneyLensTests/Fixtures/RealReceipts` (McDonald's, Petron, Uncle John's) |
 
 Run them:
 
@@ -97,6 +98,27 @@ show coverage rather than generalisation.
 - A processed-food word beats a produce word: "Papa Banana Catsup", "Potato
   Crisp" and "Chicken Sotanghon" are Groceries, not Fresh Market.
 - Kitchen and storage ware (tray, basin, canister, dipper, tong...) is Household.
+
+## Update (2026-12-01): real phone photos
+
+Three full-resolution receipts broke in ways the thumbnails didn't show:
+price and total columns left the unit price in the item name, "Change 0.00"
+became an item, "Php200.00" kept its "Php", a fuel pump line ("6.3291 @
+Php31.60") became an item, OCR merged "TOTAL AMOUNT TO BE PAID" with the cash
+and change labels, and a misread "Total 39.20" beat the real total. All three
+now parse with the right total and items that add up to it. Fixes: a price
+column before the total is the unit price; zero-priced and VOIDED lines are
+not items; currency marks are stripped; a "measure @ price" line belongs to
+the item above; and when several lines claim the total, the one equal to the
+items' sum wins.
+
+| Holdout photos | Before | After |
+|---|---|---|
+| Labelled lines found | 62.8% | 64.0% |
+| Items add up to the total | 15.0% | 17.5% |
+| Category right, of all labelled lines | 58.5% | 59.8% |
+
+Curation photos: lines found 74.4% → 81.4%.
 
 ## Read these numbers with care
 

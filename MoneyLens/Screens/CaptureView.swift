@@ -279,14 +279,18 @@ struct CaptureView: View {
     private func makeReceipt(from parsed: ParsedReceipt, total: Decimal, rawText: String, imageFilename: String, currencyCode: String) -> Receipt {
         let overrides = (try? context.fetch(FetchDescriptor<Override>())) ?? []
         let categories = (try? context.fetch(FetchDescriptor<Category>())) ?? []
-        let history = PurchaseHistory(receipts: (try? context.fetch(FetchDescriptor<Receipt>())) ?? [])
+        let saved = (try? context.fetch(FetchDescriptor<Receipt>())) ?? []
+        let history = PurchaseHistory(receipts: saved)
+        // Retrained from your receipts on every scan, so your latest fixes count.
+        let personal = PersonalClassifier(receipts: saved, overrides: overrides)
         let classifier = ClassifierService(
             classifier: CoreMLItemClassifier.loadFromBundle() ?? FallbackItemClassifier(),
             overrides: overrides,
             categories: categories,
             store: parsed.store,
             merchant: parsed.merchant,
-            names: NameChooser(history: history)
+            names: NameChooser(history: history),
+            personal: personal
         )
         let lineItems = parsed.lines.map { line in
             let resolved = classifier.resolve(line.name, printed: line.printedText, unitPrice: line.unitPrice)

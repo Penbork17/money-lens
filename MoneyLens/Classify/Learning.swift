@@ -48,7 +48,7 @@ enum Learning {
         let store = merchant.flatMap { MerchantDirectory.find(name: $0, learned: learned) }
         let service = ClassifierService(classifier: CoreMLItemClassifier.loadFromBundle() ?? FallbackItemClassifier(),
                                         overrides: overrides, categories: categories,
-                                        store: store, merchant: merchant)
+                                        store: store, merchant: merchant, personal: personalModel(context, overrides))
         let resolved = service.resolve(name)
         item.category = resolved.category
         item.needsReview = resolved.source == .storeGuess || resolved.source == .unknown
@@ -92,7 +92,8 @@ enum Learning {
         let overrides = (try? context.fetch(FetchDescriptor<Override>())) ?? []
         let categories = (try? context.fetch(FetchDescriptor<Category>())) ?? []
         let service = ClassifierService(classifier: CoreMLItemClassifier.loadFromBundle() ?? FallbackItemClassifier(),
-                                        overrides: overrides, categories: categories, store: learned.merchant)
+                                        overrides: overrides, categories: categories, store: learned.merchant,
+                                        personal: personalModel(context, overrides))
         for item in receipt.lineItems where OverrideStore.match(name: item.learningName, overrides: overrides)?.category == nil {
             let resolved = service.resolve(item.learningName)
             item.category = resolved.category
@@ -101,6 +102,12 @@ enum Learning {
         if receipt.lineItems.isEmpty {
             receipt.receiptCategory = service.receiptCategory(merchant: name)
         }
+    }
+
+    /// The on-phone model, trained on every saved receipt.
+    static func personalModel(_ context: ModelContext, _ overrides: [Override]) -> PersonalClassifier {
+        PersonalClassifier(receipts: (try? context.fetch(FetchDescriptor<Receipt>())) ?? [],
+                           overrides: overrides)
     }
 
     /// Whether the receipt's store is one the app knows (built-in or learned).

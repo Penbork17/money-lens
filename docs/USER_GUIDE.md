@@ -46,7 +46,11 @@ Review shows what Money Lens found. Check it, fix anything wrong, then tap
   receipts from there are sorted automatically.
 
 **Every fix teaches the app.** Change an item's name or category once, and
-the next receipt that prints the same thing gets it right. You can see and
+the next receipt that prints the same thing gets it right. Money Lens also
+retrains a small personal model on your phone from everything you save, so a
+fix carries over to similar items: correct two Century Tuna flavours and the
+third one follows. Saving a receipt without changes counts too, just less than
+a correction. You can see and
 undo what it learned in Settings.
 
 Receipts with no item list (a hospital bill, a repair, a service) are saved
