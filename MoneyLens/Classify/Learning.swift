@@ -107,7 +107,8 @@ enum Learning {
     /// The on-phone model, trained on every saved receipt.
     static func personalModel(_ context: ModelContext, _ overrides: [Override]) -> PersonalClassifier {
         PersonalClassifier(receipts: (try? context.fetch(FetchDescriptor<Receipt>())) ?? [],
-                           overrides: overrides)
+                           overrides: overrides,
+                           archived: (try? context.fetch(FetchDescriptor<TrainingExample>())) ?? [])
     }
 
     /// Whether the receipt's store is one the app knows (built-in or learned).

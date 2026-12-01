@@ -104,6 +104,11 @@ a receipt to open it in Review and edit it.
 - **Learned from you**: every name and category the app learned from your
   fixes. Swipe to forget one.
 - **Stores you taught**: shops you identified in Review.
+- **Start over → Delete all receipts**: deletes every receipt, its items and
+  photo, and sets your totals back to zero. It can't be undone. What Money
+  Lens learned is kept: your fixes, the stores you taught, and what the
+  personal model learned from those receipts, so it keeps sorting items the
+  way you taught it. Categories and budgets stay too.
 
 ## The 17 categories
 

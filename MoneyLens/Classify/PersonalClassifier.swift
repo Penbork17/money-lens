@@ -63,23 +63,39 @@ struct PersonalClassifier {
         }
     }
 
-    /// Trains on saved receipts. What you taught (`overrides`) is the label
-    /// for every saved copy of that item, so a correction also relabels the
-    /// receipts you saved before making it.
-    init(receipts: [Receipt], overrides: [Override]) {
-        var taught: [String: String] = [:]
-        for override in overrides { if let id = override.category?.id { taught[override.itemKey] = id } }
-        let examples = receipts.flatMap { receipt in
-            receipt.lineItems.compactMap { item -> Example? in
+    /// Trains on saved receipts plus what was kept from receipts you
+    /// deleted (`archived`). What you taught (`overrides`) is the label for
+    /// every copy of that item, so a correction also relabels examples
+    /// learned before it.
+    init(receipts: [Receipt], overrides: [Override], archived: [TrainingExample] = []) {
+        let taught = Self.taught(overrides)
+        let kept = archived.map { example in
+            Example(text: example.text, storeKind: example.storeKind, storeKey: example.storeKey,
+                    category: taught[example.itemKey] ?? example.categoryID,
+                    corrected: example.corrected || taught[example.itemKey] != nil)
+        }
+        self.init(examples: kept + Self.examples(from: receipts, overrides: overrides).map(\.example))
+    }
+
+    /// Learning examples from saved receipts, each with its item key.
+    static func examples(from receipts: [Receipt], overrides: [Override]) -> [(itemKey: String, example: Example)] {
+        let taught = taught(overrides)
+        return receipts.flatMap { receipt in
+            receipt.lineItems.compactMap { item -> (String, Example)? in
                 let key = ItemKey.normalize(item.learningName)
                 let renamed = item.printedName.map { ItemKey.normalize($0) != ItemKey.normalize(item.name) } ?? false
                 guard let id = taught[key] ?? (item.needsReview ? nil : item.category?.id) else { return nil }
-                return Example(text: item.learningName + " " + item.name, storeKind: receipt.storeKind,
-                               storeKey: ItemKey.normalize(receipt.merchant), category: id,
-                               corrected: taught[key] != nil || renamed)
+                return (key, Example(text: item.learningName + " " + item.name, storeKind: receipt.storeKind,
+                                     storeKey: ItemKey.normalize(receipt.merchant), category: id,
+                                     corrected: taught[key] != nil || renamed))
             }
         }
-        self.init(examples: examples)
+    }
+
+    private static func taught(_ overrides: [Override]) -> [String: String] {
+        var taught: [String: String] = [:]
+        for override in overrides { if let id = override.category?.id { taught[override.itemKey] = id } }
+        return taught
     }
 
     func predict(_ text: String, storeKind: String?, storeKey: String?) -> Prediction? {

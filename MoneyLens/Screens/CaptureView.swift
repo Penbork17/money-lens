@@ -282,7 +282,8 @@ struct CaptureView: View {
         let saved = (try? context.fetch(FetchDescriptor<Receipt>())) ?? []
         let history = PurchaseHistory(receipts: saved)
         // Retrained from your receipts on every scan, so your latest fixes count.
-        let personal = PersonalClassifier(receipts: saved, overrides: overrides)
+        let personal = PersonalClassifier(receipts: saved, overrides: overrides,
+                                          archived: (try? context.fetch(FetchDescriptor<TrainingExample>())) ?? [])
         let classifier = ClassifierService(
             classifier: CoreMLItemClassifier.loadFromBundle() ?? FallbackItemClassifier(),
             overrides: overrides,

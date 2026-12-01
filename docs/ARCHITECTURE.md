@@ -111,6 +111,12 @@ every saved item whose category is settled:
 It is a naive Bayes classifier, small and fast enough to rebuild from
 thousands of items in milliseconds. Nothing leaves the phone.
 
+"Delete all receipts" in Settings
+([`SettingsStore.deleteAllReceipts`](../MoneyLens/Model/SettingsStore.swift))
+first copies what each item taught into `TrainingExample` records, then
+deletes the receipts and photos. The personal model trains on those kept
+examples plus any receipts saved since, so a reset never loses learning.
+
 The store knowledge is in
 [`MerchantDirectory.swift`](../MoneyLens/Classify/MerchantDirectory.swift)
 (~280 Philippine chains, by brand and by operating-company name). Garbled
@@ -138,6 +144,7 @@ All SwiftData `@Model`s, registered in
 | `Override` | something the user taught about a printed item: its category and optionally a better name |
 | `LearnedStore` | a store the user identified that the directory doesn't know |
 | `Budget` | a monthly limit, overall or per category |
+| `TrainingExample` | what the personal model learned from an item, kept after its receipt is deleted |
 
 ### Rules the code keeps
 

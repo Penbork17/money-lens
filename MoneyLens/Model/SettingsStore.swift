@@ -45,6 +45,28 @@ enum SettingsStore {
         return "\"" + text.replacingOccurrences(of: "\"", with: "\"\"") + "\""
     }
 
+    /// Deletes every receipt, its items and its photo, and starts the totals
+    /// from zero. What the app learned is kept: your corrections and renames,
+    /// the stores you taught, and everything the personal model learned from
+    /// these receipts (saved as `TrainingExample`s first). Categories and
+    /// budgets are settings and stay too. Returns how many receipts went.
+    @discardableResult
+    static func deleteAllReceipts(into context: ModelContext, imageStore: ImageStore = ImageStore()) -> Int {
+        let receipts = (try? context.fetch(FetchDescriptor<Receipt>())) ?? []
+        let overrides = (try? context.fetch(FetchDescriptor<Override>())) ?? []
+        for (key, example) in PersonalClassifier.examples(from: receipts, overrides: overrides) {
+            context.insert(TrainingExample(text: example.text, itemKey: key, storeKind: example.storeKind,
+                                           storeKey: example.storeKey, categoryID: example.category,
+                                           corrected: example.corrected))
+        }
+        for receipt in receipts {
+            if let filename = receipt.imageFilename { try? imageStore.delete(filename: filename) }
+            context.delete(receipt)   // its line items cascade
+        }
+        try? context.save()
+        return receipts.count
+    }
+
     @discardableResult
     static func addCategory(name: String, into context: ModelContext) -> Category? {
         let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)

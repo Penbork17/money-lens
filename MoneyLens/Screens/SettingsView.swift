@@ -11,6 +11,7 @@ struct SettingsView: View {
     @State private var historyCap = AppSettings.shared.historyCap
     @State private var newCategoryName = ""
     @State private var pendingHistoryCap: Int?
+    @State private var confirmDeleteAll = false
 
     private let currencies = ["PHP", "USD", "EUR", "GBP", "JPY", "AUD", "CAD", "CNY", "SGD", "HKD"]
     private let capOptions = [0, 20, 50, 100]
@@ -19,6 +20,7 @@ struct SettingsView: View {
     @AppStorage("appearance") private var appearance: AppAppearance = .system
     @Query(sort: \LearnedStore.name) private var learnedStores: [LearnedStore]
     @Query private var budgets: [Budget]
+    @Query private var trainingExamples: [TrainingExample]
 
     var body: some View {
         List {
@@ -223,6 +225,43 @@ struct SettingsView: View {
                 }
                 .listRowBackground(Theme.color.surface)
             }
+
+            Section {
+                Button(role: .destructive) { confirmDeleteAll = true } label: {
+                    HStack(spacing: 12) {
+                        Image(systemName: "trash")
+                            .font(.system(size: 15, weight: .semibold))
+                            .frame(width: 34, height: 34)
+                            .background(Theme.color.surfaceAlt, in: Circle())
+                        Text("Delete all receipts")
+                            .font(Jost.body())
+                        Spacer()
+                    }
+                    .frame(minHeight: 44)
+                }
+                .foregroundStyle(receipts.isEmpty ? Theme.color.secondary : Theme.color.danger)
+                .disabled(receipts.isEmpty)
+                .accessibilityIdentifier("Delete all receipts")
+                .confirmationDialog(
+                    "Delete all \(receipts.count) receipt\(receipts.count == 1 ? "" : "s")?",
+                    isPresented: $confirmDeleteAll,
+                    titleVisibility: .visible
+                ) {
+                    Button("Delete all receipts", role: .destructive) {
+                        SettingsStore.deleteAllReceipts(into: context, imageStore: imageStore)
+                    }
+                    Button("Cancel", role: .cancel) {}
+                } message: {
+                    Text("Your receipts, their items and photos are deleted and your totals start from zero. This can't be undone. What Money Lens learned from them stays, so it keeps sorting your items the way you taught it.")
+                }
+            } header: {
+                header("Start over")
+            } footer: {
+                Text(learningFooter)
+                    .font(Jost.caption(size: 13))
+                    .foregroundStyle(Theme.color.secondary)
+            }
+            .listRowBackground(Theme.color.surface)
         }
         .listStyle(.insetGrouped)
         .themedBackground()
@@ -271,6 +310,19 @@ struct SettingsView: View {
             control()
         }
         .frame(minHeight: 44)
+    }
+
+    /// What survives a reset, in plain words.
+    private var learningFooter: String {
+        let learned = trainingExamples.count + PersonalClassifier.examples(from: receipts, overrides: overrides).count
+        let fixes = overrides.count
+        var kept: [String] = []
+        if learned > 0 { kept.append("what it learned from \(learned) item\(learned == 1 ? "" : "s")") }
+        if fixes > 0 { kept.append("your \(fixes) fix\(fixes == 1 ? "" : "es")") }
+        kept.append("your categories and budgets")
+        let list = kept.count == 1 ? kept[0]
+            : kept.dropLast().joined(separator: ", ") + " and " + kept.last!
+        return "Deletes receipts only. Money Lens keeps \(list)."
     }
 
     private var imageCount: Int {

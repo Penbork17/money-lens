@@ -18,7 +18,7 @@ struct MoneyLensApp: App {
                 .tint(Theme.color.tabTint)
                 .buttonStyle(PressableButtonStyle())
                 .preferredColorScheme(appearance.colorScheme)
-                .modelContainer(for: [Receipt.self, LineItem.self, Category.self, Override.self, LearnedStore.self, Budget.self])
+                .modelContainer(for: [Receipt.self, LineItem.self, Category.self, Override.self, LearnedStore.self, Budget.self, TrainingExample.self])
         }
     }
 
